@@ -73,6 +73,17 @@ h1, h2, h3 { font-family: "Manrope", sans-serif; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
 .tags span { padding: 8px 12px; border: 1px solid #d5e3df; border-radius: 30px; color: #547076; font-size: 11px; font-weight: 700; letter-spacing: .06em; }
 
+.profile-section { padding: 88px 0; background: #f7faf8; }
+.profile-grid { display: grid; grid-template-columns: 43% 57%; gap: 64px; }
+.profile-section h2 { margin: 28px 0 20px; font-size: clamp(40px, 4.5vw, 58px); line-height: 1.06; letter-spacing: -.05em; }
+.profile-intro { max-width: 470px; color: #60747a; font-size: 15px; line-height: 1.8; }
+.profile-links { display: grid; gap: 12px; margin-top: 28px; }
+.profile-links a { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-top: 1px solid #d5e1de; color: var(--ocean); font-size: 13px; font-weight: 700; }
+.profile-details { border-top: 1px solid #d5e1de; }
+.profile-details > div { padding: 20px 0; border-bottom: 1px solid #d5e1de; }
+.profile-details small { color: #8a9a9d; font-size: 9px; font-weight: 800; letter-spacing: .16em; }
+.profile-details p { margin: 8px 0 0; color: #52696e; font-size: 14px; line-height: 1.7; }
+
 .analysis { padding: 100px 0; background: var(--pale); }
 .analysis-grid { display: grid; grid-template-columns: 44% 56%; align-items: center; }
 .analysis-copy { padding-right: 62px; }
@@ -154,8 +165,10 @@ footer { padding: 42px 0; background: #082d3a; color: var(--white); }
   .hero-copy { position: relative; z-index: 3; }
   .hero h1 { font-size: clamp(48px, 14vw, 72px); }
   .hero-visual { position: absolute; right: -40px; opacity: .22; }
-  .intro-grid, .analysis-grid, .currents .analysis-grid, .sources-grid { grid-template-columns: 1fr; }
+  .intro-grid, .profile-grid, .analysis-grid, .currents .analysis-grid, .sources-grid { grid-template-columns: 1fr; }
   .intro-grid { gap: 28px; }
+  .profile-section { padding: 72px 0; }
+  .profile-grid { gap: 32px; }
   .intro h2 { font-size: 46px; }
   .analysis { padding: 72px 0; }
   .analysis-copy, .currents .analysis-copy { padding: 0; }
