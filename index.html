@@ -1,203 +1,264 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portfólio pessoal de João Pacule sobre oceanografia operacional no Canal de Moçambique">
-  <title>João Pacule | Portfólio de Oceanografia</title>
+  <meta name="description" content="Marineink Service — marine science, ocean data and coastal insight by João Pacule.">
+  <meta name="theme-color" content="#f5f9fb">
+  <title>Marineink Service | João Pacule</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="hero" id="inicio">
-    <nav class="nav container" aria-label="Navegação principal">
-      <a class="brand" href="#inicio" aria-label="Portfólio de João Pacule - início">
+  <header id="home">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Marineink Service home">
         <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 56 56"><path d="M28 7v42M10 20c8 0 13 4 18 11 5-7 10-11 18-11M12 39c7-1 12 1 16 5 4-4 9-6 16-5M20 14c3 2 6 5 8 9 2-4 5-7 8-9"/></svg>
+          <svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="25"/><path d="M9 29c7-8 13 8 20 0s13 8 19 0M12 37c6-6 11 6 17 0s11 6 16 0M16 20c4-5 8 5 12 0s8 5 12 0"/></svg>
         </span>
-        <span><b>João Pacule</b><small>Portfólio oceânico</small></span>
+        <span><b>Marineink</b><small>Service</small></span>
       </a>
-      <button class="menu-button" type="button" aria-label="Abrir menu" aria-expanded="false">
+      <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false">
         <span></span><span></span>
       </button>
       <div class="nav-links">
-        <a class="active" href="#inicio">Início</a>
-        <a href="#perfil">Perfil</a>
-        <a href="#analise1">SST</a>
-        <a href="#analise2">Correntes</a>
-        <a href="#derrame">Derrame</a>
-        <a href="#fontes">Fontes</a>
+        <a href="#home" data-i18n="navHome">Home</a>
+        <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#research" data-i18n="navResearch">Research</a>
+        <a href="#sources" data-i18n="navSources">Data sources</a>
+        <a href="#workspace" data-i18n="navWorkspace">Workspace</a>
+      </div>
+      <div class="nav-actions">
+        <button class="language-toggle" type="button" aria-label="Switch language">PT</button>
+        <a class="button button-small" href="#workspace" data-i18n="navContact">Submit data</a>
       </div>
     </nav>
 
-    <div class="hero-grid container">
-      <div class="hero-copy">
-        <p class="eyebrow"><span></span> Portfólio pessoal · Oceanografia</p>
-        <h1>O oceano informa.<br><em>Eu interpreto.</em></h1>
-        <p class="lead">Sou João Pacule, estudante de Marine Science na Universidade Eduardo Mondlane. Este espaço reúne as minhas análises oceanográficas do Canal de Moçambique.</p>
-        <p class="student-meta">Marine Science <span>•</span> Universidade Eduardo Mondlane <span>•</span> 2026</p>
-        <div class="hero-actions">
-          <a class="button primary" href="#analise1">Explorar análises <span>↓</span></a>
-          <a class="button text" href="#derrame">Ver resposta a derrames <span>→</span></a>
+    <section class="hero">
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="coast coast-far"></div>
+        <div class="coast coast-near"></div>
+        <div class="sea-lines"></div>
+        <div class="hero-coordinate">25°58′ S<br>32°35′ E</div>
+      </div>
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span><span data-i18n="heroEyebrow">MARINE SCIENCE · OCEAN DATA · COASTAL INSIGHT</span></p>
+          <h1 data-i18n="heroTitle">Making ocean data<br><em>matter for coasts.</em></h1>
+          <p class="lead" data-i18n="heroLead">I’m João Pacule — an Oceanography MSc student and Marine Geology graduate exploring the ocean through real, well-documented data.</p>
+          <div class="credentials">
+            <span data-i18n="credentialMSc">MSc student · Oceanography</span>
+            <span data-i18n="credentialBSc">BSc · Marine Geology</span>
+          </div>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#research"><span data-i18n="heroCta">Explore my research</span><span aria-hidden="true">→</span></a>
+            <a class="button button-quiet" href="#about"><span data-i18n="heroMore">Meet João</span><span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Abstract coastal data visualization">
+          <div class="visual-orbit orbit-one"></div>
+          <div class="visual-orbit orbit-two"></div>
+          <div class="data-card">
+            <div class="data-card-top"><span class="pulse"></span><span data-i18n="visualLive">OCEAN OBSERVATION</span><span class="data-card-code">MZ / 01</span></div>
+            <svg class="wave-chart" viewBox="0 0 420 150" role="img" aria-label="Abstract wave and data lines">
+              <path class="chart-grid" d="M0 30H420M0 75H420M0 120H420M70 0V150M140 0V150M210 0V150M280 0V150M350 0V150"/>
+              <path class="chart-wave chart-wave-a" d="M0 96C34 89 40 56 74 66S117 119 151 94 189 42 220 65 262 118 294 83 331 44 358 61 391 100 420 54"/>
+              <path class="chart-wave chart-wave-b" d="M0 118C40 126 43 90 81 95S120 128 157 112 192 82 226 91 267 123 300 107 342 76 377 88 402 108 420 97"/>
+              <circle cx="358" cy="61" r="5"/>
+            </svg>
+            <div class="data-card-bottom"><span data-i18n="visualCaption">From observations to insight</span><span>↗</span></div>
+          </div>
+          <div class="visual-chip"><span>01</span><span data-i18n="visualChip">Mozambique Channel</span></div>
         </div>
       </div>
-      <div class="hero-visual" aria-label="Ilustração do fluxo Sensor-Dado-Informação-Decisão">
-        <div class="orb orb-one"></div>
-        <div class="orb orb-two"></div>
-        <div class="flow-card">
-          <div class="flow-line"></div>
-          <div class="flow-item"><span>01</span><div><small>Sensor</small><b>Satélite</b></div></div>
-          <div class="flow-item"><span>02</span><div><small>Dado</small><b>SST / U / V</b></div></div>
-          <div class="flow-item"><span>03</span><div><small>Informação</small><b>Previsão</b></div></div>
-          <div class="flow-item"><span>04</span><div><small>Decisão</small><b>Ação segura</b></div></div>
-        </div>
-      </div>
-    </div>
+      <div class="hero-bottom container"><span data-i18n="heroBottom">INDEPENDENT RESEARCH · MOZAMBIQUE</span><span data-i18n="scrollHint">SCROLL TO EXPLORE ↓</span></div>
+    </section>
   </header>
 
   <main>
-    <section class="intro container" aria-label="Sobre o autor">
-      <div class="section-index">01 <span>/ Sobre mim</span></div>
-      <div class="intro-grid">
-        <h2>Aprender com o mar.<br>Partilhar o que observo.</h2>
+    <section class="about-section section-pad" id="about">
+      <div class="container about-grid">
         <div>
-          <p>Criei este portfólio para documentar o meu trabalho na disciplina de Oceanografia Operacional. Aqui apresento perguntas, dados, gráficos e interpretações sobre a costa de Moçambique, com fontes para que cada análise possa ser consultada.</p>
-          <div class="tags"><span>GOOS</span><span>Argo</span><span>Copernicus</span><span>IOOS</span></div>
+          <p class="section-label"><span>01</span><span data-i18n="aboutLabel">ABOUT</span></p>
+          <h2 data-i18n="aboutTitle">Curiosity guided<br>by evidence.</h2>
+        </div>
+        <div class="about-copy">
+          <p class="about-lead" data-i18n="aboutLead">I’m João Pacule, currently pursuing a Master’s degree in Oceanography, with a Bachelor’s degree in Marine Geology.</p>
+          <p data-i18n="aboutText">Marineink Service is my space to share processed ocean and coastal data as clear, reproducible analyses. I work with satellite observations, geospatial tools and marine datasets to explore questions relevant to Mozambique’s coasts.</p>
+          <div class="about-tags"><span>Oceanography</span><span>Marine Geology</span><span>Remote Sensing</span><span>Coastal Data</span></div>
         </div>
       </div>
     </section>
 
-    <section class="profile-section" id="perfil">
-      <div class="container profile-grid">
-        <div>
-          <div class="section-index">02 <span>/ Perfil profissional</span></div>
-          <h2>Ciência marinha<br>em Moçambique.</h2>
-          <p class="profile-intro">Segundo o perfil público do OceanExpert, João Pacule é investigador em Ciências Marinhas associado ao Instituto Oceanográfico de Moçambique, em Maputo. O registo informa que foi atualizado em setembro de 2024.</p>
-          <div class="profile-links">
-            <a href="https://oceanexpert.org/expert/59498" target="_blank" rel="noopener">Perfil OceanExpert <span>↗</span></a>
-            <a href="https://www.webofscience.com/wos/author/record/108484" target="_blank" rel="noopener">ResearcherID 108484 · Web of Science <span>↗</span></a>
-          </div>
-        </div>
-        <div class="profile-details">
-          <div><small>ÁREAS</small><p>Oceanografia física · Geologia e geofísica marinha · Engenharia marinha e costeira</p></div>
-          <div><small>REGIÃO DE ESTUDO</small><p>Canal de Moçambique</p></div>
-          <div><small>FERRAMENTAS E COMPETÊNCIAS</small><p>ArcGIS · QGIS · ENVI · ESA SNAP · Google Earth Engine · Python básico · processamento de dados de satélite e bases de dados</p></div>
-          <div><small>IDIOMAS DE TRABALHO</small><p>Português · Inglês</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="analysis" id="analise1">
-      <div class="container analysis-grid">
-        <div class="analysis-copy">
-          <div class="section-index">03 <span>/ Análise 1</span></div>
-          <p class="kicker">Temperatura superficial do mar</p>
-          <h2>Onde a costa<br>fica mais quente?</h2>
-          <p class="question">A água está mais quente a norte ou a sul da costa de Moçambique?</p>
-          <div class="finding">
-            <span class="finding-number">27,3°</span>
-            <p><b>Ilha de Moçambique</b><br>Média máxima em novembro</p>
-          </div>
-          <p class="body-copy">Existe um gradiente sul–norte claro. A água quente transfere energia para a atmosfera, influencia a pesca e pode favorecer a formação de ciclones.</p>
-          <p class="limitation"><b>Limitação:</b> Nuvens podem ocultar a superfície. Por isso usamos satélite, estações costeiras e bóias.</p>
-        </div>
-        <div class="chart-panel">
-          <div class="chart-head">
-            <div><small>SST MÉDIA</small><b>Novembro 2026</b></div>
-            <div class="legend"><span></span> Temperatura °C</div>
-          </div>
-          <canvas id="grafSST" width="720" height="420" aria-label="Gráfico da temperatura média do mar"></canvas>
-          <div class="chart-note">Dados de referência costeira</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="analysis currents" id="analise2">
-      <div class="container analysis-grid reverse">
-        <div class="chart-panel dark-chart">
-          <div class="chart-head">
-            <div><small>CLOROFILA-A</small><b>Padrões regionais</b></div>
-            <div class="legend"><span></span> mg/m³</div>
-          </div>
-          <canvas id="grafChl" width="720" height="420" aria-label="Gráfico da concentração de clorofila"></canvas>
-          <div class="chart-note">Visualização referencial dos locais observados</div>
-        </div>
-        <div class="analysis-copy">
-          <div class="section-index">04 <span>/ Análise 2</span></div>
-          <p class="kicker">Correntes e clorofila</p>
-          <h2>Para onde vai a água?<br>Para onde vai a vida?</h2>
-          <p class="question">Correntes U/V transportam partículas, nutrientes e informação ao longo do Canal.</p>
-          <div class="stats-row">
-            <div><span>~15</span><small>Sv de transporte</small></div>
-            <div><span>1,5</span><small>m/s — superfície</small></div>
-          </div>
-          <p class="body-copy"><b>A Corrente de Moçambique</b> segue para sul. Os turbilhões arrastam água costeira rica em clorofila da Plataforma de Sofala para o largo.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="spill" id="derrame">
+    <section class="research-section section-pad" id="research">
       <div class="container">
-        <div class="section-index">05 <span>/ Resposta operacional</span></div>
-        <div class="spill-head">
-          <h2>Derrame de petróleo:<br>quem precisa de quê?</h2>
-          <p>A informação certa, à pessoa certa, no momento certo.</p>
+        <div class="section-heading">
+          <div>
+            <p class="section-label"><span>02</span><span data-i18n="researchLabel">RESEARCH & ANALYSIS</span></p>
+            <h2 data-i18n="researchTitle">Evidence from the ocean.</h2>
+          </div>
+          <p data-i18n="researchIntro">Published analyses, with their methods, source datasets and visual results.</p>
         </div>
-        <div class="stakeholder-grid">
-          <article>
-            <div class="stake-icon">01</div>
-            <h3>INAHINA</h3>
-            <p>Posição e extensão da mancha, vento, correntes, ondas e previsão de 24–72 h para emitir avisos às autoridades.</p>
-          </article>
-          <article>
-            <div class="stake-icon">02</div>
-            <h3>Empresa petrolífera</h3>
-            <p>Deriva prevista, zonas sensíveis, janelas de mar calmo e meios de contenção para planejar a resposta.</p>
-          </article>
-          <article>
-            <div class="stake-icon">03</div>
-            <h3>Comunidade piscatória</h3>
-            <p>A mancha chegará à minha zona? Posso sair para pescar? Onde é seguro? Informação simples e a tempo.</p>
-          </article>
-          <article>
-            <div class="stake-icon">04</div>
-            <h3>Administração Marítima</h3>
-            <p>Risco para portos e rotas, permitindo decidir encerrar áreas ou alterar caminhos de navegação.</p>
-          </article>
+        <div class="analysis-grid" id="published-analyses" aria-live="polite">
+          <div class="empty-state">
+            <span class="empty-icon" aria-hidden="true">↗</span>
+            <h3 data-i18n="emptyTitle">Research is being prepared.</h3>
+            <p data-i18n="emptyText">Published analyses will appear here with their data sources, methods, charts and files.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="sources" id="fontes">
-      <div class="container sources-grid">
+    <section class="sources-section section-pad" id="sources">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-label"><span>03</span><span data-i18n="sourcesLabel">DATA SOURCES</span></p>
+            <h2 data-i18n="sourcesTitle">Start with trusted data.</h2>
+          </div>
+          <p data-i18n="sourcesIntro">Explore these portals to find, download and cite datasets for your own analysis.</p>
+        </div>
+        <div class="source-grid">
+          <a class="source-card" href="https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=download#manage-licences" target="_blank" rel="noopener">
+            <span class="source-number">01 / ATMOSPHERE</span><span class="source-arrow">↗</span>
+            <h3>Copernicus Climate Data Store</h3>
+            <p data-i18n="sourceCds">ERA5 reanalysis and climate variables. Review the licence and cite the dataset.</p>
+            <span class="source-domain">cds.climate.copernicus.eu</span>
+          </a>
+          <a class="source-card" href="https://urs.earthdata.nasa.gov/" target="_blank" rel="noopener">
+            <span class="source-number">02 / EARTH OBSERVATION</span><span class="source-arrow">↗</span>
+            <h3>NASA Earthdata</h3>
+            <p data-i18n="sourceNasa">Earth-observation data access and account management for NASA datasets.</p>
+            <span class="source-domain">urs.earthdata.nasa.gov</span>
+          </a>
+          <a class="source-card" href="https://data.marine.copernicus.eu/products?disc=facets" target="_blank" rel="noopener">
+            <span class="source-number">03 / OCEAN</span><span class="source-arrow">↗</span>
+            <h3>Copernicus Marine</h3>
+            <p data-i18n="sourceMarine">Marine observations and model products for physical and biogeochemical analysis.</p>
+            <span class="source-domain">data.marine.copernicus.eu</span>
+          </a>
+          <a class="source-card" href="https://earthexplorer.usgs.gov/" target="_blank" rel="noopener">
+            <span class="source-number">04 / LAND & COAST</span><span class="source-arrow">↗</span>
+            <h3>USGS EarthExplorer</h3>
+            <p data-i18n="sourceUsgs">Search and download satellite imagery and geospatial datasets.</p>
+            <span class="source-domain">earthexplorer.usgs.gov</span>
+          </a>
+        </div>
+        <p class="source-note" data-i18n="sourceNote">Some portals require an account. Always record the product name, version, time period, access date and licence with your analysis.</p>
+      </div>
+    </section>
+
+    <section class="workflow-section section-pad">
+      <div class="container workflow-grid">
         <div>
-          <div class="section-index">06 <span>/ Fontes</span></div>
-          <h2>Dados, método<br>e referências.</h2>
+          <p class="section-label"><span>04</span><span data-i18n="workflowLabel">FROM DATA TO INSIGHT</span></p>
+          <h2 data-i18n="workflowTitle">A clear trail from<br>source to result.</h2>
         </div>
-        <div class="source-list">
-          <a href="https://marine.copernicus.eu" target="_blank" rel="noopener"><span>01</span><b>Copernicus Marine Service</b><small>Dados oceânicos operacionais</small></a>
-          <a href="https://argo.ucsd.edu" target="_blank" rel="noopener"><span>02</span><b>Argo e GOOS</b><small>Observação global dos oceanos</small></a>
-          <a href="https://www.noaa.gov" target="_blank" rel="noopener"><span>03</span><b>NOAA / IOOS</b><small>Monitorização costeira</small></a>
-          <a href="https://sentinels.copernicus.eu" target="_blank" rel="noopener"><span>04</span><b>Sentinel / Copernicus</b><small>Clorofila e observação por satélite</small></a>
+        <div class="workflow-steps">
+          <article><span>01</span><div><h3 data-i18n="stepOneTitle">Source</h3><p data-i18n="stepOneText">Choose and cite an authoritative dataset.</p></div></article>
+          <article><span>02</span><div><h3 data-i18n="stepTwoTitle">Process</h3><p data-i18n="stepTwoText">Document methods, variables and time range.</p></div></article>
+          <article><span>03</span><div><h3 data-i18n="stepThreeTitle">Interpret</h3><p data-i18n="stepThreeText">Explain the finding, uncertainty and limitations.</p></div></article>
+          <article><span>04</span><div><h3 data-i18n="stepFourTitle">Share</h3><p data-i18n="stepFourText">Publish charts, maps, tables and supporting files.</p></div></article>
         </div>
-        <p class="method-note"><b>Nota sobre os dados:</b> Os gráficos usam valores de referência presentes no material-base, não um conjunto bruto fornecido ou verificado. Antes de os apresentar como resultados observados, substitua-os por dados descarregados do Copernicus Marine, indique o período e cite o produto utilizado.</p>
+      </div>
+    </section>
+
+    <section class="workspace-section section-pad" id="workspace">
+      <div class="container workspace-grid">
+        <div class="workspace-copy">
+          <p class="section-label"><span>05</span><span data-i18n="workspaceLabel">RESEARCH WORKSPACE</span></p>
+          <h2 data-i18n="workspaceTitle">Your next analysis<br>starts here.</h2>
+          <p data-i18n="workspaceIntro">Sign in to add a bilingual analysis and upload processed figures, maps, tables or supporting data files.</p>
+          <p class="privacy-note" data-i18n="privacyNote">Only the site owner can sign in. Files attached to a published analysis are publicly accessible. Do not upload private or restricted data.</p>
+        </div>
+        <div class="workspace-panel">
+          <div id="backend-status" class="notice" role="status" data-i18n="backendMissing">The upload workspace needs Supabase configuration. See the setup guide in the public repository.</div>
+          <form id="login-form" class="login-form">
+            <h3 data-i18n="loginTitle">Owner sign in</h3>
+            <label for="login-email" data-i18n="emailLabel">Email</label>
+            <input id="login-email" type="email" autocomplete="username" required>
+            <label for="login-password" data-i18n="passwordLabel">Password</label>
+            <input id="login-password" type="password" autocomplete="current-password" required>
+            <button class="button button-primary" type="submit" data-i18n="loginButton">Sign in securely</button>
+            <p id="login-feedback" class="form-feedback" aria-live="polite"></p>
+          </form>
+
+          <div id="workspace-editor" hidden>
+            <div class="editor-heading">
+              <div><h3 data-i18n="editorTitle">Analysis editor</h3><p id="signed-in-user"></p></div>
+              <button id="sign-out" class="button button-outline" type="button" data-i18n="signOut">Sign out</button>
+            </div>
+            <form id="analysis-form">
+              <input id="analysis-id" type="hidden">
+              <div class="form-section-title" data-i18n="formBasics">Analysis details</div>
+              <label for="title-en" data-i18n="titleEn">Title (English)</label>
+              <input id="title-en" maxlength="160" required>
+              <label for="title-pt" data-i18n="titlePt">Title (Português)</label>
+              <input id="title-pt" maxlength="160" required>
+              <div class="form-row">
+                <div><label for="period" data-i18n="periodLabel">Period</label><input id="period" placeholder="e.g. Jan–Mar 2026"></div>
+                <div><label for="location" data-i18n="locationLabel">Study area</label><input id="location" placeholder="e.g. Mozambique Channel"></div>
+              </div>
+              <label for="summary-en" data-i18n="summaryEn">Summary (English)</label>
+              <textarea id="summary-en" rows="3" maxlength="1000" required></textarea>
+              <label for="summary-pt" data-i18n="summaryPt">Summary (Português)</label>
+              <textarea id="summary-pt" rows="3" maxlength="1000" required></textarea>
+              <label for="question-en" data-i18n="questionEn">Research question (English)</label>
+              <input id="question-en" maxlength="300">
+              <label for="question-pt" data-i18n="questionPt">Research question (Português)</label>
+              <input id="question-pt" maxlength="300">
+              <label for="methods-en" data-i18n="methodsEn">Data and methods (English)</label>
+              <textarea id="methods-en" rows="3" maxlength="2000" required></textarea>
+              <label for="methods-pt" data-i18n="methodsPt">Data and methods (Português)</label>
+              <textarea id="methods-pt" rows="3" maxlength="2000" required></textarea>
+              <label for="results-en" data-i18n="resultsEn">Findings (English)</label>
+              <textarea id="results-en" rows="4" maxlength="3000" required></textarea>
+              <label for="results-pt" data-i18n="resultsPt">Findings (Português)</label>
+              <textarea id="results-pt" rows="4" maxlength="3000" required></textarea>
+              <div class="form-row">
+                <div><label for="source-name" data-i18n="sourceNameLabel">Dataset / product</label><input id="source-name" maxlength="200" required></div>
+                <div><label for="source-url" data-i18n="sourceUrlLabel">Dataset URL</label><input id="source-url" type="url" required></div>
+              </div>
+              <p id="existing-files" class="existing-files" hidden></p>
+              <label for="analysis-files" data-i18n="filesLabel">Figures, maps, tables and supporting files</label>
+              <input id="analysis-files" type="file" accept=".png,.jpg,.jpeg,.webp,.tif,.tiff,.pdf,.csv,.xlsx,.nc" multiple>
+              <small class="upload-hint" data-i18n="filesHint">Up to 8 files, 50 MB each. Attachments are public when uploaded; use only data you are allowed to share.</small>
+              <div class="form-row publish-row">
+                <div><label for="publish-status" data-i18n="statusLabel">Visibility</label>
+                  <select id="publish-status"><option value="draft" data-i18n="draftOption">Draft</option><option value="published" data-i18n="publishedOption">Publish publicly</option></select>
+                </div>
+                <button class="button button-primary" type="submit" data-i18n="saveAnalysis">Save analysis</button>
+              </div>
+              <button id="cancel-edit" class="button button-outline cancel-edit" type="button" hidden data-i18n="cancelEdit">Cancel edit</button>
+              <p id="editor-feedback" class="form-feedback" aria-live="polite"></p>
+            </form>
+            <div class="my-analyses">
+              <h4 data-i18n="myAnalyses">My analyses</h4>
+              <div id="owner-analyses"></div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="container footer-grid">
-      <div class="brand footer-brand">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 56 56"><path d="M28 7v42M10 20c8 0 13 4 18 11 5-7 10-11 18-11M12 39c7-1 12 1 16 5 4-4 9-6 16-5M20 14c3 2 6 5 8 9 2-4 5-7 8-9"/></svg>
-        </span>
-        <span><b>João Pacule</b><small>Portfólio oceânico</small></span>
-      </div>
-      <p><a href="mailto:joao.pacule@uem.ac.mz">joao.pacule@uem.ac.mz</a><br>Marine Science · Universidade Eduardo Mondlane · 2026</p>
+      <a class="brand footer-brand" href="#home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="25"/><path d="M9 29c7-8 13 8 20 0s13 8 19 0M12 37c6-6 11 6 17 0s11 6 16 0M16 20c4-5 8 5 12 0s8 5 12 0"/></svg></span>
+        <span><b>Marineink</b><small>Service</small></span>
+      </a>
+      <p><b>João Pacule</b><br><span data-i18n="footerCredentials">MSc student in Oceanography · BSc in Marine Geology</span></p>
+      <a class="footer-email" href="mailto:joao.pacule@uem.ac.mz">joao.pacule@uem.ac.mz</a>
+      <span class="copyright">© 2026 Marineink Service</span>
     </div>
   </footer>
+
+  <script src="supabase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="script.js"></script>
 </body>
 </html>
