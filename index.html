@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfólio pessoal de João Pacule sobre oceanografia operacional no Canal de Moçambique">
+  <title>João Pacule | Portfólio de Oceanografia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero" id="inicio">
+    <nav class="nav container" aria-label="Navegação principal">
+      <a class="brand" href="#inicio" aria-label="Portfólio de João Pacule - início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 56 56"><path d="M28 7v42M10 20c8 0 13 4 18 11 5-7 10-11 18-11M12 39c7-1 12 1 16 5 4-4 9-6 16-5M20 14c3 2 6 5 8 9 2-4 5-7 8-9"/></svg>
+        </span>
+        <span><b>João Pacule</b><small>Portfólio oceânico</small></span>
+      </a>
+      <button class="menu-button" type="button" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+      <div class="nav-links">
+        <a class="active" href="#inicio">Início</a>
+        <a href="#analise1">SST</a>
+        <a href="#analise2">Correntes</a>
+        <a href="#derrame">Derrame</a>
+        <a href="#fontes">Fontes</a>
+      </div>
+    </nav>
+
+    <div class="hero-grid container">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> Portfólio pessoal · Oceanografia</p>
+        <h1>O oceano informa.<br><em>Eu interpreto.</em></h1>
+        <p class="lead">Sou João Pacule, estudante de Marine Science na Universidade Eduardo Mondlane. Este espaço reúne as minhas análises oceanográficas do Canal de Moçambique.</p>
+        <p class="student-meta">Marine Science <span>•</span> Universidade Eduardo Mondlane <span>•</span> 2026</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#analise1">Explorar análises <span>↓</span></a>
+          <a class="button text" href="#derrame">Ver resposta a derrames <span>→</span></a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Ilustração do fluxo Sensor-Dado-Informação-Decisão">
+        <div class="orb orb-one"></div>
+        <div class="orb orb-two"></div>
+        <div class="flow-card">
+          <div class="flow-line"></div>
+          <div class="flow-item"><span>01</span><div><small>Sensor</small><b>Satélite</b></div></div>
+          <div class="flow-item"><span>02</span><div><small>Dado</small><b>SST / U / V</b></div></div>
+          <div class="flow-item"><span>03</span><div><small>Informação</small><b>Previsão</b></div></div>
+          <div class="flow-item"><span>04</span><div><small>Decisão</small><b>Ação segura</b></div></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro container" aria-label="Sobre o autor">
+      <div class="section-index">01 <span>/ Sobre mim</span></div>
+      <div class="intro-grid">
+        <h2>Aprender com o mar.<br>Partilhar o que observo.</h2>
+        <div>
+          <p>Criei este portfólio para documentar o meu trabalho na disciplina de Oceanografia Operacional. Aqui apresento perguntas, dados, gráficos e interpretações sobre a costa de Moçambique, com fontes para que cada análise possa ser consultada.</p>
+          <div class="tags"><span>GOOS</span><span>Argo</span><span>Copernicus</span><span>IOOS</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="analysis" id="analise1">
+      <div class="container analysis-grid">
+        <div class="analysis-copy">
+          <div class="section-index">02 <span>/ Análise 1</span></div>
+          <p class="kicker">Temperatura superficial do mar</p>
+          <h2>Onde a costa<br>fica mais quente?</h2>
+          <p class="question">A água está mais quente a norte ou a sul da costa de Moçambique?</p>
+          <div class="finding">
+            <span class="finding-number">27,3°</span>
+            <p><b>Ilha de Moçambique</b><br>Média máxima em novembro</p>
+          </div>
+          <p class="body-copy">Existe um gradiente sul–norte claro. A água quente transfere energia para a atmosfera, influencia a pesca e pode favorecer a formação de ciclones.</p>
+          <p class="limitation"><b>Limitação:</b> Nuvens podem ocultar a superfície. Por isso usamos satélite, estações costeiras e bóias.</p>
+        </div>
+        <div class="chart-panel">
+          <div class="chart-head">
+            <div><small>SST MÉDIA</small><b>Novembro 2026</b></div>
+            <div class="legend"><span></span> Temperatura °C</div>
+          </div>
+          <canvas id="grafSST" width="720" height="420" aria-label="Gráfico da temperatura média do mar"></canvas>
+          <div class="chart-note">Dados de referência costeira</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="analysis currents" id="analise2">
+      <div class="container analysis-grid reverse">
+        <div class="chart-panel dark-chart">
+          <div class="chart-head">
+            <div><small>CLOROFILA-A</small><b>Padrões regionais</b></div>
+            <div class="legend"><span></span> mg/m³</div>
+          </div>
+          <canvas id="grafChl" width="720" height="420" aria-label="Gráfico da concentração de clorofila"></canvas>
+          <div class="chart-note">Visualização referencial dos locais observados</div>
+        </div>
+        <div class="analysis-copy">
+          <div class="section-index">03 <span>/ Análise 2</span></div>
+          <p class="kicker">Correntes e clorofila</p>
+          <h2>Para onde vai a água?<br>Para onde vai a vida?</h2>
+          <p class="question">Correntes U/V transportam partículas, nutrientes e informação ao longo do Canal.</p>
+          <div class="stats-row">
+            <div><span>~15</span><small>Sv de transporte</small></div>
+            <div><span>1,5</span><small>m/s — superfície</small></div>
+          </div>
+          <p class="body-copy"><b>A Corrente de Moçambique</b> segue para sul. Os turbilhões arrastam água costeira rica em clorofila da Plataforma de Sofala para o largo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="spill" id="derrame">
+      <div class="container">
+        <div class="section-index">04 <span>/ Resposta operacional</span></div>
+        <div class="spill-head">
+          <h2>Derrame de petróleo:<br>quem precisa de quê?</h2>
+          <p>A informação certa, à pessoa certa, no momento certo.</p>
+        </div>
+        <div class="stakeholder-grid">
+          <article>
+            <div class="stake-icon">01</div>
+            <h3>INAHINA</h3>
+            <p>Posição e extensão da mancha, vento, correntes, ondas e previsão de 24–72 h para emitir avisos às autoridades.</p>
+          </article>
+          <article>
+            <div class="stake-icon">02</div>
+            <h3>Empresa petrolífera</h3>
+            <p>Deriva prevista, zonas sensíveis, janelas de mar calmo e meios de contenção para planejar a resposta.</p>
+          </article>
+          <article>
+            <div class="stake-icon">03</div>
+            <h3>Comunidade piscatória</h3>
+            <p>A mancha chegará à minha zona? Posso sair para pescar? Onde é seguro? Informação simples e a tempo.</p>
+          </article>
+          <article>
+            <div class="stake-icon">04</div>
+            <h3>Administração Marítima</h3>
+            <p>Risco para portos e rotas, permitindo decidir encerrar áreas ou alterar caminhos de navegação.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sources" id="fontes">
+      <div class="container sources-grid">
+        <div>
+          <div class="section-index">05 <span>/ Fontes</span></div>
+          <h2>Dados, método<br>e referências.</h2>
+        </div>
+        <div class="source-list">
+          <a href="https://marine.copernicus.eu" target="_blank" rel="noopener"><span>01</span><b>Copernicus Marine Service</b><small>Dados oceânicos operacionais</small></a>
+          <a href="https://argo.ucsd.edu" target="_blank" rel="noopener"><span>02</span><b>Argo e GOOS</b><small>Observação global dos oceanos</small></a>
+          <a href="https://www.noaa.gov" target="_blank" rel="noopener"><span>03</span><b>NOAA / IOOS</b><small>Monitorização costeira</small></a>
+          <a href="https://sentinels.copernicus.eu" target="_blank" rel="noopener"><span>04</span><b>Sentinel / Copernicus</b><small>Clorofila e observação por satélite</small></a>
+        </div>
+        <p class="method-note"><b>Nota sobre os dados:</b> Os gráficos usam valores de referência presentes no material-base, não um conjunto bruto fornecido ou verificado. Antes de os apresentar como resultados observados, substitua-os por dados descarregados do Copernicus Marine, indique o período e cite o produto utilizado.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="brand footer-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 56 56"><path d="M28 7v42M10 20c8 0 13 4 18 11 5-7 10-11 18-11M12 39c7-1 12 1 16 5 4-4 9-6 16-5M20 14c3 2 6 5 8 9 2-4 5-7 8-9"/></svg>
+        </span>
+        <span><b>João Pacule</b><small>Portfólio oceânico</small></span>
+      </div>
+      <p><a href="mailto:joao.pacule@uem.ac.mz">joao.pacule@uem.ac.mz</a><br>Marine Science · Universidade Eduardo Mondlane · 2026</p>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
