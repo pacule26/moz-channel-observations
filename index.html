@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -350,8 +351,8 @@
             <ul id="gezani-analysis-warnings" class="gezani-analysis-warnings"></ul>
             <div class="gezani-visual-grid">
               <section class="gezani-visual-card" aria-labelledby="gezani-map-title">
-                <h5 id="gezani-map-title" data-i18n="gezaniMapTitle">Spatial fields</h5>
-                <p data-i18n="gezaniMapIntro">Explore gridded phase composites across the Mozambique Channel.</p>
+                <h5 id="gezani-map-title" data-i18n="gezaniMapTitle">Spatial distribution · Mozambique Channel</h5>
+                <p data-i18n="gezaniMapIntro">Real OpenStreetMap basemap. Choose an ocean variable and event phase to view its source-grid distribution.</p>
                 <div class="gezani-visual-controls">
                   <label for="gezani-map-variable"><span data-i18n="gezaniMapVariable">Map variable</span>
                     <select id="gezani-map-variable">
@@ -369,7 +370,7 @@
                     </select>
                   </label>
                 </div>
-                <canvas id="gezani-map-canvas" width="1000" height="560" role="img" aria-label="Gridded ocean field map"></canvas>
+                <div id="gezani-map" role="region" aria-label="Map of the Mozambique Channel"></div>
                 <p id="gezani-map-caption" class="gezani-visual-caption"></p>
                 <div id="gezani-map-legend" class="gezani-map-legend"></div>
               </section>
@@ -618,6 +619,7 @@
     </div>
   </footer>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="supabase-config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="script.js"></script>

@@ -144,6 +144,9 @@ h1, h2, h3, h4 { font-family: "Manrope", sans-serif; }
 .gezani-visual-controls label, .gezani-series-variable { display: grid; gap: 5px; color: #526d79; font-size: 9px; font-weight: 700; }
 .gezani-visual-controls select, .gezani-series-variable select { max-width: 100%; min-height: 35px; padding: 6px 28px 6px 9px; border: 1px solid #cbd9de; border-radius: 3px; background: #fff; color: var(--navy); font-size: 10px; }
 .gezani-visual-card canvas { display: block; width: 100%; height: auto; border: 1px solid #e1eaed; background: #fff; }
+#gezani-map { width: 100%; min-height: 340px; height: clamp(340px, 42vw, 480px); border: 1px solid #e1eaed; background: #dceef2; }
+#gezani-map .leaflet-control-attribution { font-size: 8px; }
+#gezani-map .leaflet-control-zoom a { color: var(--navy); }
 .gezani-visual-caption { min-height: 16px; margin: 8px 0 !important; font-size: 9px !important; }
 .gezani-map-legend { display: grid; gap: 6px; }
 .gezani-legend-gradient { height: 10px; border-radius: 2px; background: linear-gradient(90deg, #e9f6f8, #4eb1be, #f3cc68, #cb5b43); }
@@ -415,6 +418,7 @@ footer { padding: 32px 0; background: #07263d; color: white; }
   .section-heading > p { max-width: 500px; }
   .analysis-grid { grid-template-columns: 1fr; }
   .gezani-visual-grid { grid-template-columns: 1fr; }
+  #gezani-map { min-height: 310px; height: 360px; }
   .gezani-case { padding: 20px; }
   .gezani-case-header { flex-direction: column; gap: 14px; }
   .gezani-facts, .gezani-grid { grid-template-columns: 1fr; }

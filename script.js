@@ -61,13 +61,14 @@ const translations = {
     gezaniAnalysisLoadError: "Could not load the automated ocean analysis.",
     gezaniAnalysisComplete: "Retrieved {date} UTC · Available point/product combinations: {available}/{total}.",
     gezaniAnalysisPartial: "Partial result retrieved {date} UTC · Available point/product combinations: {available}/{total}. Check the per-source gaps below.",
-    gezaniMapTitle: "Spatial fields", gezaniMapIntro: "Explore gridded phase composites across the Mozambique Channel.",
+    gezaniMapTitle: "Spatial distribution · Mozambique Channel", gezaniMapIntro: "Real OpenStreetMap basemap. Choose an ocean variable and event phase to view its source-grid distribution.",
     gezaniMapVariable: "Map variable", gezaniSeriesVariable: "Series variable",
     gezaniMapSst: "Sea-surface temperature (°C)", gezaniMapCurrent: "Current speed (m s⁻¹)",
     gezaniMapChlorophyll: "Chlorophyll-a (mg m⁻³)", gezaniMapWaves: "Maximum significant wave height (m)",
     gezaniSeriesTitle: "Event time series", gezaniSeriesIntro: "Daily values at the four reference points from 8–18 February 2026.",
-    gezaniVisualNote: "Maps show gridded model/reanalysis composites, not direct observations. Product resolution differs, the map has no coastline or bathymetry layer, and shaded values should not be interpreted as exact shoreline conditions.",
-    gezaniMapUnavailable: "Regional grid data are not included in this snapshot. Run the updated data workflow to generate the map.",
+    gezaniVisualNote: "Basemap: © OpenStreetMap contributors. Coastlines, islands and place names show real geography; coloured cells are values from the named gridded data products, not direct observations. Bathymetry is not shown, and grid resolution differs by product.",
+    gezaniMapUnavailable: "This snapshot has no regional data layer yet. The basemap still shows the real Mozambique Channel; run the updated workflow to add source-grid values.",
+    gezaniMapLibraryUnavailable: "The interactive basemap could not load. Check the internet connection; no substitute or estimated geography is shown.",
     gezaniSeriesUnavailable: "Daily series are not included in this snapshot. Run the updated data workflow to generate the chart.",
     gezaniMapCaption: "{source} · {phase} phase · approximate grid spacing {resolution}°.",
     gezaniMapNoValues: "No valid values for this variable and phase.",
@@ -247,13 +248,14 @@ const translations = {
     gezaniAnalysisLoadError: "Não foi possível carregar a análise oceânica automatizada.",
     gezaniAnalysisComplete: "Dados obtidos em {date} UTC · Combinações ponto/produto disponíveis: {available}/{total}.",
     gezaniAnalysisPartial: "Resultado parcial obtido em {date} UTC · Combinações ponto/produto disponíveis: {available}/{total}. Consulte as lacunas por fonte abaixo.",
-    gezaniMapTitle: "Campos espaciais", gezaniMapIntro: "Explore as médias por fase numa grelha ao longo do Canal de Moçambique.",
+    gezaniMapTitle: "Distribuição espacial · Canal de Moçambique", gezaniMapIntro: "Mapa-base real do OpenStreetMap. Escolha uma variável oceânica e uma fase do evento para ver a distribuição na grelha da fonte.",
     gezaniMapVariable: "Variável do mapa", gezaniSeriesVariable: "Variável da série",
     gezaniMapSst: "Temperatura da superfície do mar (°C)", gezaniMapCurrent: "Velocidade da corrente (m s⁻¹)",
     gezaniMapChlorophyll: "Clorofila-a (mg m⁻³)", gezaniMapWaves: "Altura máxima significativa das ondas (m)",
     gezaniSeriesTitle: "Séries temporais do evento", gezaniSeriesIntro: "Valores diários nos quatro pontos de referência, de 8 a 18 de fevereiro de 2026.",
-    gezaniVisualNote: "Os mapas mostram médias de modelos/reanálises em grelha, não observações diretas. A resolução varia entre produtos; não há linha de costa nem batimetria. Os valores não representam condições exatas junto à costa.",
-    gezaniMapUnavailable: "Este instantâneo não inclui dados regionais em grelha. Execute o workflow de dados atualizado para gerar o mapa.",
+    gezaniVisualNote: "Mapa-base: © contribuidores do OpenStreetMap. As linhas costeiras, ilhas e localidades representam geografia real; as células coloridas são valores dos produtos em grelha identificados, não observações diretas. Não é mostrada batimetria e a resolução varia entre produtos.",
+    gezaniMapUnavailable: "Este instantâneo ainda não tem a camada regional de dados. O mapa-base continua a mostrar o Canal de Moçambique real; execute o workflow atualizado para acrescentar valores das grelhas.",
+    gezaniMapLibraryUnavailable: "Não foi possível carregar o mapa-base interativo. Verifique a ligação à internet; não será mostrada geografia estimada ou substituta.",
     gezaniSeriesUnavailable: "Este instantâneo não inclui séries diárias. Execute o workflow de dados atualizado para gerar o gráfico.",
     gezaniMapCaption: "{source} · fase {phase} · espaçamento aproximado da grelha: {resolution}°.",
     gezaniMapNoValues: "Sem valores válidos para esta variável e fase.",
@@ -606,6 +608,11 @@ const gezaniVisualVariables = {
 };
 
 const gezaniSeriesColours = ["#087da1", "#18a5a4", "#d46b45", "#7d6aaf"];
+let gezaniMapInstance = null;
+let gezaniGridLayer = null;
+let gezaniStationLayer = null;
+let gezaniGridRenderer = null;
+let gezaniMapTileError = false;
 
 function gezaniValueColour(value, minimum, maximum) {
   const stops = [
@@ -643,49 +650,94 @@ function gezaniCellEdges(axis, index, lowerBound, upperBound) {
 }
 
 function renderGezaniMap() {
-  const canvas = document.getElementById("gezani-map-canvas");
+  const mapElement = document.getElementById("gezani-map");
   const caption = document.getElementById("gezani-map-caption");
   const legend = document.getElementById("gezani-map-legend");
   const variable = gezaniVisualVariables[document.getElementById("gezani-map-variable")?.value];
   const phase = document.getElementById("gezani-map-phase")?.value || "PRE";
-  if (!canvas || !caption || !legend || !variable) return;
+  if (!mapElement || !caption || !legend || !variable) return;
 
   legend.replaceChildren();
+  if (!window.L) {
+    caption.textContent = t("gezaniMapLibraryUnavailable");
+    mapElement.textContent = t("gezaniMapLibraryUnavailable");
+    mapElement.setAttribute("aria-label", t("gezaniMapLibraryUnavailable"));
+    return;
+  }
+  mapElement.setAttribute("aria-label", t("gezaniMapTitle"));
+  if (!gezaniMapInstance) {
+    gezaniMapInstance = L.map(mapElement, {
+      preferCanvas: true,
+      scrollWheelZoom: false
+    });
+    const tileLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
+      minZoom: 3,
+      maxZoom: 12
+    }).addTo(gezaniMapInstance);
+    tileLayer.on("tileerror", () => {
+      gezaniMapTileError = true;
+      caption.textContent = t("gezaniMapTileError");
+    });
+    gezaniGridLayer = L.layerGroup().addTo(gezaniMapInstance);
+    gezaniStationLayer = L.layerGroup().addTo(gezaniMapInstance);
+    gezaniGridRenderer = L.canvas({ padding: 0.5 });
+    gezaniMapInstance.fitBounds([[-26, 30], [-10, 42]], { padding: [8, 8] });
+    window.requestAnimationFrame(() => gezaniMapInstance.invalidateSize());
+  }
+
+  if (gezaniMapTileError) {
+    caption.textContent = t("gezaniMapTileError");
+    return;
+  }
+
   const grid = gezaniOceanSnapshot?.maps?.[variable.source]?.grid;
   const matrix = gezaniOceanSnapshot?.maps?.[variable.source]?.phases?.[phase]?.[variable.mapField];
   const latitudes = grid?.latitudes;
   const longitudes = grid?.longitudes;
+  gezaniGridLayer.clearLayers();
+  gezaniStationLayer.clearLayers();
+
+  const stations = Array.isArray(gezaniOceanSnapshot?.stations) ? gezaniOceanSnapshot.stations : [];
+  for (const [index, station] of stations.entries()) {
+    const coordinates = station.requested_coordinates;
+    if (!coordinates || !Number.isFinite(coordinates.latitude) || !Number.isFinite(coordinates.longitude)) continue;
+    L.circleMarker([coordinates.latitude, coordinates.longitude], {
+      color: "#ffffff",
+      fillColor: gezaniSeriesColours[index % gezaniSeriesColours.length],
+      fillOpacity: 1,
+      radius: 5,
+      weight: 1.5
+    })
+      .bindTooltip(station.name || "—", { direction: "top" })
+      .addTo(gezaniStationLayer);
+  }
+
+  const stationLegend = document.createElement("div");
+  stationLegend.className = "gezani-map-stations";
+  for (const [index, station] of stations.entries()) {
+    const item = document.createElement("span");
+    const marker = document.createElement("i");
+    marker.style.backgroundColor = gezaniSeriesColours[index % gezaniSeriesColours.length];
+    item.append(marker, document.createTextNode(station.name || "—"));
+    stationLegend.append(item);
+  }
+  legend.append(stationLegend);
+
   if (!Array.isArray(latitudes) || !Array.isArray(longitudes) || !Array.isArray(matrix)) {
     caption.textContent = t("gezaniMapUnavailable");
-    canvas.setAttribute("aria-label", t("gezaniMapUnavailable"));
-    gezaniCanvasMessage(canvas, t("gezaniMapUnavailable"));
     return;
   }
 
   const values = matrix.flat().filter(value => Number.isFinite(value));
   if (!values.length) {
     caption.textContent = t("gezaniMapNoValues");
-    canvas.setAttribute("aria-label", t("gezaniMapNoValues"));
-    gezaniCanvasMessage(canvas, t("gezaniMapNoValues"));
     return;
   }
 
-  const context = canvas.getContext("2d");
-  if (!context) return;
-  const width = canvas.width;
-  const height = canvas.height;
-  const margin = { top: 24, right: 28, bottom: 58, left: 66 };
-  const plotWidth = width - margin.left - margin.right;
-  const plotHeight = height - margin.top - margin.bottom;
   const bounds = gezaniOceanSnapshot.study_area || { west: 30, east: 42, north: -10, south: -26 };
-  const x = longitude => margin.left + ((longitude - bounds.west) / (bounds.east - bounds.west)) * plotWidth;
-  const y = latitude => margin.top + ((bounds.north - latitude) / (bounds.north - bounds.south)) * plotHeight;
   const minimum = Math.min(...values);
   const maximum = Math.max(...values);
-
-  context.clearRect(0, 0, width, height);
-  context.fillStyle = "#e8f3f5";
-  context.fillRect(margin.left, margin.top, plotWidth, plotHeight);
 
   for (let row = 0; row < Math.min(latitudes.length, matrix.length); row += 1) {
     if (!Array.isArray(matrix[row])) continue;
@@ -694,59 +746,16 @@ function renderGezaniMap() {
       const value = matrix[row][column];
       if (!Number.isFinite(value)) continue;
       const [west, east] = gezaniCellEdges(longitudes, column, bounds.west, bounds.east);
-      context.fillStyle = gezaniValueColour(value, minimum, maximum);
-      context.fillRect(x(west), y(north), Math.max(1, x(east) - x(west) + 0.5), Math.max(1, y(south) - y(north) + 0.5));
+      const colour = gezaniValueColour(value, minimum, maximum);
+      L.rectangle([[south, west], [north, east]], {
+        color: colour,
+        fillColor: colour,
+        fillOpacity: 0.55,
+        weight: 0,
+        renderer: gezaniGridRenderer,
+        interactive: false
+      }).addTo(gezaniGridLayer);
     }
-  }
-
-  context.strokeStyle = "#ffffff";
-  context.lineWidth = 1;
-  context.fillStyle = "#526d79";
-  context.font = "13px sans-serif";
-  context.textAlign = "center";
-  context.textBaseline = "top";
-  for (let tick = 0; tick <= 4; tick += 1) {
-    const longitude = bounds.west + ((bounds.east - bounds.west) * tick) / 4;
-    const px = x(longitude);
-    context.beginPath();
-    context.moveTo(px, margin.top);
-    context.lineTo(px, margin.top + plotHeight);
-    context.stroke();
-    context.fillText(`${formatOceanNumber(longitude, 1)}°E`, px, margin.top + plotHeight + 10);
-  }
-  context.textAlign = "right";
-  context.textBaseline = "middle";
-  for (let tick = 0; tick <= 4; tick += 1) {
-    const latitude = bounds.north - ((bounds.north - bounds.south) * tick) / 4;
-    const py = y(latitude);
-    context.beginPath();
-    context.moveTo(margin.left, py);
-    context.lineTo(margin.left + plotWidth, py);
-    context.stroke();
-    context.fillText(`${formatOceanNumber(Math.abs(latitude), 1)}°S`, margin.left - 8, py);
-  }
-  context.fillStyle = "#304e5d";
-  context.textAlign = "center";
-  context.textBaseline = "bottom";
-  context.fillText(t("gezaniMapLongitude"), margin.left + plotWidth / 2, height - 4);
-  context.save();
-  context.translate(16, margin.top + plotHeight / 2);
-  context.rotate(-Math.PI / 2);
-  context.fillText(t("gezaniMapLatitude"), 0, 0);
-  context.restore();
-
-  for (const [index, station] of (gezaniOceanSnapshot.stations || []).entries()) {
-    const coordinates = station.requested_coordinates;
-    if (!coordinates) continue;
-    const px = x(coordinates.longitude);
-    const py = y(coordinates.latitude);
-    context.beginPath();
-    context.arc(px, py, 5, 0, Math.PI * 2);
-    context.fillStyle = gezaniSeriesColours[index % gezaniSeriesColours.length];
-    context.fill();
-    context.lineWidth = 2;
-    context.strokeStyle = "#ffffff";
-    context.stroke();
   }
 
   const phaseName = phase === "PRE" ? t("gezaniPhasePre") : phase === "POST" ? t("gezaniPhasePost") : t("gezaniPhaseCyclone");
@@ -758,7 +767,6 @@ function renderGezaniMap() {
     .replace("{source}", source)
     .replace("{phase}", phaseName)
     .replace("{resolution}", resolution);
-  canvas.setAttribute("aria-label", `${t(variable.label)} · ${phaseName}`);
 
   const gradient = document.createElement("div");
   gradient.className = "gezani-legend-gradient";
@@ -772,16 +780,6 @@ function renderGezaniMap() {
   high.textContent = `${formatOceanNumber(maximum, 3)} ${variable.unit}`;
   labels.append(low, missing, high);
   legend.append(gradient, labels);
-  const stationLegend = document.createElement("div");
-  stationLegend.className = "gezani-map-stations";
-  for (const [index, station] of (gezaniOceanSnapshot.stations || []).entries()) {
-    const item = document.createElement("span");
-    const marker = document.createElement("i");
-    marker.style.backgroundColor = gezaniSeriesColours[index % gezaniSeriesColours.length];
-    item.append(marker, document.createTextNode(station.name || "—"));
-    stationLegend.append(item);
-  }
-  legend.append(stationLegend);
 }
 
 function renderGezaniSeries() {
