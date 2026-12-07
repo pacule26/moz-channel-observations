@@ -1,16 +1,1133 @@
 {
   "schema_version": 1,
-  "status": "pending",
-  "generated_at": null,
+  "status": "complete",
+  "generated_at": "2026-12-07T08:59:43.104028Z",
   "study_period": {
     "start": "2026-02-01",
     "end": "2026-02-28"
   },
   "phases": {
-    "PRE": ["2026-02-08", "2026-02-09"],
-    "CYCLONE": ["2026-02-10", "2026-02-16"],
-    "POST": ["2026-02-17", "2026-02-18"]
+    "PRE": [
+      "2026-02-08",
+      "2026-02-09"
+    ],
+    "CYCLONE": [
+      "2026-02-10",
+      "2026-02-16"
+    ],
+    "POST": [
+      "2026-02-17",
+      "2026-02-18"
+    ]
+  },
+  "study_area": {
+    "west": 30,
+    "east": 42,
+    "north": -10,
+    "south": -26
+  },
+  "sources": {
+    "physical": {
+      "name": "Copernicus Marine GLORYS12V1",
+      "dataset_id": "cmems_mod_glo_phy_my_0.083deg_P1D-m",
+      "url": "https://data.marine.copernicus.eu/product/GLOBAL_MULTIYEAR_PHY_001_030/description",
+      "variables": [
+        "thetao",
+        "uo",
+        "vo"
+      ],
+      "sampling": "daily; depth nearest 0.5 m within the requested 0–1 m range"
+    },
+    "chlorophyll": {
+      "name": "NOAA CoastWatch VIIRS / OLCI DINEOF",
+      "dataset_id": "noaacwNPPN20S3ASCIDINEOF2kmDaily",
+      "url": "https://coastwatch.noaa.gov/erddap/info/noaacwNPPN20S3ASCIDINEOF2kmDaily/index.html",
+      "variable": "chlor_a",
+      "units": "mg m-3",
+      "limitation": "Daily gap-filled product; DINEOF may smooth short-lived features."
+    },
+    "waves": {
+      "name": "Copernicus Climate Change Service ERA5",
+      "dataset": "reanalysis-era5-single-levels",
+      "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels",
+      "variables": [
+        "significant wave height (swh)",
+        "mean wave period (mwp)"
+      ],
+      "sampling": "hourly; nearest valid grid cell to each reference point"
+    }
+  },
+  "wind_units": "m s-1",
+  "wave_units": "m",
+  "current_speed_note": "Mean current speed is the mean of pointwise vector magnitudes; vector-mean speed is computed from phase-mean U and V.",
+  "wave_peak_check": {
+    "hs_max_m": 5.03,
+    "time_utc": "2026-02-15T03:00:00Z",
+    "reference_station": "Xai-Xai",
+    "scope": "maximum among the four reference-point grid cells, not the full regional domain",
+    "reported_16_february_peak": "not_confirmed"
   },
   "warnings": [],
-  "stations": []
+  "stations": [
+    {
+      "name": "Beira",
+      "requested_coordinates": {
+        "latitude": -19.8,
+        "longitude": 34.9
+      },
+      "physical": {
+        "status": "ok",
+        "grid_coordinates": {
+          "latitude": -19.83333396911621,
+          "longitude": 34.91666793823242,
+          "distance_from_requested_km": 4.1
+        },
+        "phases": {
+          "PRE": {
+            "temperature_c": 29.55,
+            "u_mean_ms": 0.006,
+            "v_mean_ms": 0.041,
+            "mean_current_speed_ms": 0.041,
+            "vector_mean_speed_ms": 0.041,
+            "samples": 2
+          },
+          "CYCLONE": {
+            "temperature_c": 30.58,
+            "u_mean_ms": 0.006,
+            "v_mean_ms": 0.037,
+            "mean_current_speed_ms": 0.134,
+            "vector_mean_speed_ms": 0.038,
+            "samples": 7
+          },
+          "POST": {
+            "temperature_c": 29.53,
+            "u_mean_ms": -0.049,
+            "v_mean_ms": 0.021,
+            "mean_current_speed_ms": 0.156,
+            "vector_mean_speed_ms": 0.054,
+            "samples": 2
+          }
+        }
+      },
+      "chlorophyll": {
+        "status": "ok",
+        "grid_coordinates": {
+          "latitude": -19.822916,
+          "longitude": 34.90626,
+          "distance_from_requested_km": 2.63
+        },
+        "phases": {
+          "PRE": {
+            "mean_mg_m3": 6.356,
+            "samples": 2
+          },
+          "CYCLONE": {
+            "mean_mg_m3": 10.651,
+            "samples": 7
+          },
+          "POST": {
+            "mean_mg_m3": 13.001,
+            "samples": 2
+          }
+        },
+        "source_url": "https://coastwatch.noaa.gov/erddap/griddap/noaacwNPPN20S3ASCIDINEOF2kmDaily.csv?chlor_a%5B(2026-02-08T12:00:00Z):1:(2026-02-18T12:00:00Z)%5D%5B(0.0)%5D%5B(-19.6000):1:(-20.0000)%5D%5B(34.7000):1:(35.1000)%5D",
+        "search_radius_km": 22.3
+      },
+      "waves": {
+        "status": "ok",
+        "grid_coordinates": {
+          "latitude": -20.0,
+          "longitude": 35.0,
+          "distance_from_requested_km": 24.6
+        },
+        "phases": {
+          "PRE": {
+            "hs_max_m": 0.96,
+            "time_utc": "2026-02-08T18:00:00Z",
+            "mean_wave_period_s": 5.08
+          },
+          "CYCLONE": {
+            "hs_max_m": 2.28,
+            "time_utc": "2026-02-15T20:00:00Z",
+            "mean_wave_period_s": 6.41
+          },
+          "POST": {
+            "hs_max_m": 1.88,
+            "time_utc": "2026-02-17T00:00:00Z",
+            "mean_wave_period_s": 7.1
+          }
+        },
+        "february_max": {
+          "hs_max_m": 2.28,
+          "time_utc": "2026-02-15T20:00:00Z",
+          "mean_wave_period_s": 6.41
+        },
+        "daily_max_hs": [
+          {
+            "date": "2026-02-01",
+            "hs_max_m": 0.88,
+            "time_utc": "2026-02-01T03:00:00Z",
+            "mean_wave_period_s": 5.92
+          },
+          {
+            "date": "2026-02-02",
+            "hs_max_m": 0.83,
+            "time_utc": "2026-02-02T00:00:00Z",
+            "mean_wave_period_s": 5.76
+          },
+          {
+            "date": "2026-02-03",
+            "hs_max_m": 0.81,
+            "time_utc": "2026-02-03T19:00:00Z",
+            "mean_wave_period_s": 4.84
+          },
+          {
+            "date": "2026-02-04",
+            "hs_max_m": 0.77,
+            "time_utc": "2026-02-04T00:00:00Z",
+            "mean_wave_period_s": 4.99
+          },
+          {
+            "date": "2026-02-05",
+            "hs_max_m": 0.94,
+            "time_utc": "2026-02-05T23:00:00Z",
+            "mean_wave_period_s": 4.91
+          },
+          {
+            "date": "2026-02-06",
+            "hs_max_m": 0.93,
+            "time_utc": "2026-02-06T00:00:00Z",
+            "mean_wave_period_s": 4.99
+          },
+          {
+            "date": "2026-02-07",
+            "hs_max_m": 1.06,
+            "time_utc": "2026-02-07T19:00:00Z",
+            "mean_wave_period_s": 5.24
+          },
+          {
+            "date": "2026-02-08",
+            "hs_max_m": 0.96,
+            "time_utc": "2026-02-08T18:00:00Z",
+            "mean_wave_period_s": 5.08
+          },
+          {
+            "date": "2026-02-09",
+            "hs_max_m": 0.8,
+            "time_utc": "2026-02-09T00:00:00Z",
+            "mean_wave_period_s": 5.47
+          },
+          {
+            "date": "2026-02-10",
+            "hs_max_m": 0.83,
+            "time_utc": "2026-02-10T18:00:00Z",
+            "mean_wave_period_s": 5.19
+          },
+          {
+            "date": "2026-02-11",
+            "hs_max_m": 0.81,
+            "time_utc": "2026-02-11T16:00:00Z",
+            "mean_wave_period_s": 6.07
+          },
+          {
+            "date": "2026-02-12",
+            "hs_max_m": 0.96,
+            "time_utc": "2026-02-12T23:00:00Z",
+            "mean_wave_period_s": 7.09
+          },
+          {
+            "date": "2026-02-13",
+            "hs_max_m": 1.17,
+            "time_utc": "2026-02-13T08:00:00Z",
+            "mean_wave_period_s": 7.59
+          },
+          {
+            "date": "2026-02-14",
+            "hs_max_m": 1.09,
+            "time_utc": "2026-02-14T00:00:00Z",
+            "mean_wave_period_s": 5.24
+          },
+          {
+            "date": "2026-02-15",
+            "hs_max_m": 2.28,
+            "time_utc": "2026-02-15T20:00:00Z",
+            "mean_wave_period_s": 6.41
+          },
+          {
+            "date": "2026-02-16",
+            "hs_max_m": 2.25,
+            "time_utc": "2026-02-16T00:00:00Z",
+            "mean_wave_period_s": 6.7
+          },
+          {
+            "date": "2026-02-17",
+            "hs_max_m": 1.88,
+            "time_utc": "2026-02-17T00:00:00Z",
+            "mean_wave_period_s": 7.1
+          },
+          {
+            "date": "2026-02-18",
+            "hs_max_m": 1.16,
+            "time_utc": "2026-02-18T00:00:00Z",
+            "mean_wave_period_s": 8.54
+          },
+          {
+            "date": "2026-02-19",
+            "hs_max_m": 1.06,
+            "time_utc": "2026-02-19T00:00:00Z",
+            "mean_wave_period_s": 8.31
+          },
+          {
+            "date": "2026-02-20",
+            "hs_max_m": 0.89,
+            "time_utc": "2026-02-20T23:00:00Z",
+            "mean_wave_period_s": 4.53
+          },
+          {
+            "date": "2026-02-21",
+            "hs_max_m": 1.13,
+            "time_utc": "2026-02-21T22:00:00Z",
+            "mean_wave_period_s": 4.8
+          },
+          {
+            "date": "2026-02-22",
+            "hs_max_m": 1.1,
+            "time_utc": "2026-02-22T00:00:00Z",
+            "mean_wave_period_s": 4.91
+          },
+          {
+            "date": "2026-02-23",
+            "hs_max_m": 0.97,
+            "time_utc": "2026-02-23T00:00:00Z",
+            "mean_wave_period_s": 5.43
+          },
+          {
+            "date": "2026-02-24",
+            "hs_max_m": 0.96,
+            "time_utc": "2026-02-24T20:00:00Z",
+            "mean_wave_period_s": 4.74
+          },
+          {
+            "date": "2026-02-25",
+            "hs_max_m": 0.97,
+            "time_utc": "2026-02-25T23:00:00Z",
+            "mean_wave_period_s": 4.86
+          },
+          {
+            "date": "2026-02-26",
+            "hs_max_m": 0.98,
+            "time_utc": "2026-02-26T00:00:00Z",
+            "mean_wave_period_s": 4.88
+          },
+          {
+            "date": "2026-02-27",
+            "hs_max_m": 0.78,
+            "time_utc": "2026-02-27T00:00:00Z",
+            "mean_wave_period_s": 4.76
+          },
+          {
+            "date": "2026-02-28",
+            "hs_max_m": 0.69,
+            "time_utc": "2026-02-28T22:00:00Z",
+            "mean_wave_period_s": 4.2
+          }
+        ]
+      }
+    },
+    {
+      "name": "Inhambane/Tofo",
+      "requested_coordinates": {
+        "latitude": -23.9,
+        "longitude": 35.5
+      },
+      "physical": {
+        "status": "ok",
+        "grid_coordinates": {
+          "latitude": -23.91666603088379,
+          "longitude": 35.58333206176758,
+          "distance_from_requested_km": 8.68
+        },
+        "phases": {
+          "PRE": {
+            "temperature_c": 28.25,
+            "u_mean_ms": -0.104,
+            "v_mean_ms": -0.09,
+            "mean_current_speed_ms": 0.142,
+            "vector_mean_speed_ms": 0.137,
+            "samples": 2
+          },
+          "CYCLONE": {
+            "temperature_c": 28.07,
+            "u_mean_ms": 0.023,
+            "v_mean_ms": 0.414,
+            "mean_current_speed_ms": 0.437,
+            "vector_mean_speed_ms": 0.414,
+            "samples": 7
+          },
+          "POST": {
+            "temperature_c": 27.38,
+            "u_mean_ms": 0.131,
+            "v_mean_ms": 0.477,
+            "mean_current_speed_ms": 0.495,
+            "vector_mean_speed_ms": 0.494,
+            "samples": 2
+          }
+        }
+      },
+      "chlorophyll": {
+        "status": "ok",
+        "grid_coordinates": {
+          "latitude": -23.906252,
+          "longitude": 35.53126,
+          "distance_from_requested_km": 3.26
+        },
+        "phases": {
+          "PRE": {
+            "mean_mg_m3": 0.325,
+            "samples": 2
+          },
+          "CYCLONE": {
+            "mean_mg_m3": 0.741,
+            "samples": 7
+          },
+          "POST": {
+            "mean_mg_m3": 1.264,
+            "samples": 2
+          }
+        },
+        "source_url": "https://coastwatch.noaa.gov/erddap/griddap/noaacwNPPN20S3ASCIDINEOF2kmDaily.csv?chlor_a%5B(2026-02-08T12:00:00Z):1:(2026-02-18T12:00:00Z)%5D%5B(0.0)%5D%5B(-23.7000):1:(-24.1000)%5D%5B(35.3000):1:(35.7000)%5D",
+        "search_radius_km": 22.3
+      },
+      "waves": {
+        "status": "ok",
+        "grid_coordinates": {
+          "latitude": -24.0,
+          "longitude": 35.5,
+          "distance_from_requested_km": 11.13
+        },
+        "phases": {
+          "PRE": {
+            "hs_max_m": 1.12,
+            "time_utc": "2026-02-09T06:00:00Z",
+            "mean_wave_period_s": 6.16
+          },
+          "CYCLONE": {
+            "hs_max_m": 3.24,
+            "time_utc": "2026-02-15T17:00:00Z",
+            "mean_wave_period_s": 8.61
+          },
+          "POST": {
+            "hs_max_m": 2.48,
+            "time_utc": "2026-02-17T00:00:00Z",
+            "mean_wave_period_s": 8.61
+          }
+        },
+        "february_max": {
+          "hs_max_m": 3.24,
+          "time_utc": "2026-02-15T17:00:00Z",
+          "mean_wave_period_s": 8.61
+        },
+        "daily_max_hs": [
+          {
+            "date": "2026-02-01",
+            "hs_max_m": 1.15,
+            "time_utc": "2026-02-01T00:00:00Z",
+            "mean_wave_period_s": 6.42
+          },
+          {
+            "date": "2026-02-02",
+            "hs_max_m": 1.0,
+            "time_utc": "2026-02-02T00:00:00Z",
+            "mean_wave_period_s": 6.13
+          },
+          {
+            "date": "2026-02-03",
+            "hs_max_m": 0.92,
+            "time_utc": "2026-02-03T15:00:00Z",
+            "mean_wave_period_s": 6.73
+          },
+          {
+            "date": "2026-02-04",
+            "hs_max_m": 0.9,
+            "time_utc": "2026-02-04T00:00:00Z",
+            "mean_wave_period_s": 6.23
+          },
+          {
+            "date": "2026-02-05",
+            "hs_max_m": 0.9,
+            "time_utc": "2026-02-05T16:00:00Z",
+            "mean_wave_period_s": 6.05
+          },
+          {
+            "date": "2026-02-06",
+            "hs_max_m": 0.96,
+            "time_utc": "2026-02-06T21:00:00Z",
+            "mean_wave_period_s": 5.92
+          },
+          {
+            "date": "2026-02-07",
+            "hs_max_m": 0.97,
+            "time_utc": "2026-02-07T23:00:00Z",
+            "mean_wave_period_s": 6.28
+          },
+          {
+            "date": "2026-02-08",
+            "hs_max_m": 1.07,
+            "time_utc": "2026-02-08T23:00:00Z",
+            "mean_wave_period_s": 5.99
+          },
+          {
+            "date": "2026-02-09",
+            "hs_max_m": 1.12,
+            "time_utc": "2026-02-09T06:00:00Z",
+            "mean_wave_period_s": 6.16
+          },
+          {
+            "date": "2026-02-10",
+            "hs_max_m": 1.21,
+            "time_utc": "2026-02-10T23:00:00Z",
+            "mean_wave_period_s": 7.43
+          },
+          {
+            "date": "2026-02-11",
+            "hs_max_m": 1.26,
+            "time_utc": "2026-02-11T07:00:00Z",
+            "mean_wave_period_s": 8.06
+          },
+          {
+            "date": "2026-02-12",
+            "hs_max_m": 1.67,
+            "time_utc": "2026-02-12T05:00:00Z",
+            "mean_wave_period_s": 9.79
+          },
+          {
+            "date": "2026-02-13",
+            "hs_max_m": 3.22,
+            "time_utc": "2026-02-13T22:00:00Z",
+            "mean_wave_period_s": 8.0
+          },
+          {
+            "date": "2026-02-14",
+            "hs_max_m": 3.02,
+            "time_utc": "2026-02-14T00:00:00Z",
+            "mean_wave_period_s": 8.01
+          },
+          {
+            "date": "2026-02-15",
+            "hs_max_m": 3.24,
+            "time_utc": "2026-02-15T17:00:00Z",
+            "mean_wave_period_s": 8.61
+          },
+          {
+            "date": "2026-02-16",
+            "hs_max_m": 3.06,
+            "time_utc": "2026-02-16T00:00:00Z",
+            "mean_wave_period_s": 8.57
+          },
+          {
+            "date": "2026-02-17",
+            "hs_max_m": 2.48,
+            "time_utc": "2026-02-17T00:00:00Z",
+            "mean_wave_period_s": 8.61
+          },
+          {
+            "date": "2026-02-18",
+            "hs_max_m": 1.86,
+            "time_utc": "2026-02-18T00:00:00Z",
+            "mean_wave_period_s": 9.81
+          },
+          {
+            "date": "2026-02-19",
+            "hs_max_m": 1.37,
+            "time_utc": "2026-02-19T00:00:00Z",
+            "mean_wave_period_s": 8.95
+          },
+          {
+            "date": "2026-02-20",
+            "hs_max_m": 1.01,
+            "time_utc": "2026-02-20T23:00:00Z",
+            "mean_wave_period_s": 5.85
+          },
+          {
+            "date": "2026-02-21",
+            "hs_max_m": 1.11,
+            "time_utc": "2026-02-21T21:00:00Z",
+            "mean_wave_period_s": 5.5
+          },
+          {
+            "date": "2026-02-22",
+            "hs_max_m": 1.14,
+            "time_utc": "2026-02-22T12:00:00Z",
+            "mean_wave_period_s": 5.63
+          },
+          {
+            "date": "2026-02-23",
+            "hs_max_m": 1.13,
+            "time_utc": "2026-02-23T00:00:00Z",
+            "mean_wave_period_s": 5.84
+          },
+          {
+            "date": "2026-02-24",
+            "hs_max_m": 1.02,
+            "time_utc": "2026-02-24T21:00:00Z",
+            "mean_wave_period_s": 6.43
+          },
+          {
+            "date": "2026-02-25",
+            "hs_max_m": 1.01,
+            "time_utc": "2026-02-25T00:00:00Z",
+            "mean_wave_period_s": 6.43
+          },
+          {
+            "date": "2026-02-26",
+            "hs_max_m": 0.85,
+            "time_utc": "2026-02-26T23:00:00Z",
+            "mean_wave_period_s": 6.92
+          },
+          {
+            "date": "2026-02-27",
+            "hs_max_m": 0.89,
+            "time_utc": "2026-02-27T21:00:00Z",
+            "mean_wave_period_s": 5.67
+          },
+          {
+            "date": "2026-02-28",
+            "hs_max_m": 0.86,
+            "time_utc": "2026-02-28T00:00:00Z",
+            "mean_wave_period_s": 5.86
+          }
+        ]
+      }
+    },
+    {
+      "name": "Xai-Xai",
+      "requested_coordinates": {
+        "latitude": -25.0,
+        "longitude": 33.6
+      },
+      "physical": {
+        "status": "ok",
+        "grid_coordinates": {
+          "latitude": -25.08333396911621,
+          "longitude": 33.75,
+          "distance_from_requested_km": 17.75
+        },
+        "phases": {
+          "PRE": {
+            "temperature_c": 28.24,
+            "u_mean_ms": -0.139,
+            "v_mean_ms": -0.177,
+            "mean_current_speed_ms": 0.225,
+            "vector_mean_speed_ms": 0.225,
+            "samples": 2
+          },
+          "CYCLONE": {
+            "temperature_c": 28.11,
+            "u_mean_ms": 0.02,
+            "v_mean_ms": 0.034,
+            "mean_current_speed_ms": 0.198,
+            "vector_mean_speed_ms": 0.039,
+            "samples": 7
+          },
+          "POST": {
+            "temperature_c": 27.1,
+            "u_mean_ms": -0.026,
+            "v_mean_ms": 0.041,
+            "mean_current_speed_ms": 0.15,
+            "vector_mean_speed_ms": 0.048,
+            "samples": 2
+          }
+        }
+      },
+      "chlorophyll": {
+        "status": "ok",
+        "grid_coordinates": {
+          "latitude": -25.031252,
+          "longitude": 33.65626,
+          "distance_from_requested_km": 6.66
+        },
+        "phases": {
+          "PRE": {
+            "mean_mg_m3": 3.905,
+            "samples": 2
+          },
+          "CYCLONE": {
+            "mean_mg_m3": 1.714,
+            "samples": 7
+          },
+          "POST": {
+            "mean_mg_m3": 1.906,
+            "samples": 2
+          }
+        },
+        "source_url": "https://coastwatch.noaa.gov/erddap/griddap/noaacwNPPN20S3ASCIDINEOF2kmDaily.csv?chlor_a%5B(2026-02-08T12:00:00Z):1:(2026-02-18T12:00:00Z)%5D%5B(0.0)%5D%5B(-24.8000):1:(-25.2000)%5D%5B(33.4000):1:(33.8000)%5D",
+        "search_radius_km": 22.3
+      },
+      "waves": {
+        "status": "ok",
+        "grid_coordinates": {
+          "latitude": -25.5,
+          "longitude": 33.5,
+          "distance_from_requested_km": 56.57
+        },
+        "phases": {
+          "PRE": {
+            "hs_max_m": 1.41,
+            "time_utc": "2026-02-08T20:00:00Z",
+            "mean_wave_period_s": 5.72
+          },
+          "CYCLONE": {
+            "hs_max_m": 5.03,
+            "time_utc": "2026-02-15T03:00:00Z",
+            "mean_wave_period_s": 8.76
+          },
+          "POST": {
+            "hs_max_m": 2.96,
+            "time_utc": "2026-02-17T00:00:00Z",
+            "mean_wave_period_s": 8.38
+          }
+        },
+        "february_max": {
+          "hs_max_m": 5.03,
+          "time_utc": "2026-02-15T03:00:00Z",
+          "mean_wave_period_s": 8.76
+        },
+        "daily_max_hs": [
+          {
+            "date": "2026-02-01",
+            "hs_max_m": 1.16,
+            "time_utc": "2026-02-01T00:00:00Z",
+            "mean_wave_period_s": 6.71
+          },
+          {
+            "date": "2026-02-02",
+            "hs_max_m": 1.21,
+            "time_utc": "2026-02-02T19:00:00Z",
+            "mean_wave_period_s": 5.81
+          },
+          {
+            "date": "2026-02-03",
+            "hs_max_m": 1.16,
+            "time_utc": "2026-02-03T18:00:00Z",
+            "mean_wave_period_s": 6.53
+          },
+          {
+            "date": "2026-02-04",
+            "hs_max_m": 1.09,
+            "time_utc": "2026-02-04T00:00:00Z",
+            "mean_wave_period_s": 6.71
+          },
+          {
+            "date": "2026-02-05",
+            "hs_max_m": 1.2,
+            "time_utc": "2026-02-05T21:00:00Z",
+            "mean_wave_period_s": 5.39
+          },
+          {
+            "date": "2026-02-06",
+            "hs_max_m": 1.16,
+            "time_utc": "2026-02-06T20:00:00Z",
+            "mean_wave_period_s": 4.97
+          },
+          {
+            "date": "2026-02-07",
+            "hs_max_m": 1.2,
+            "time_utc": "2026-02-07T23:00:00Z",
+            "mean_wave_period_s": 5.6
+          },
+          {
+            "date": "2026-02-08",
+            "hs_max_m": 1.41,
+            "time_utc": "2026-02-08T20:00:00Z",
+            "mean_wave_period_s": 5.72
+          },
+          {
+            "date": "2026-02-09",
+            "hs_max_m": 1.32,
+            "time_utc": "2026-02-09T21:00:00Z",
+            "mean_wave_period_s": 6.36
+          },
+          {
+            "date": "2026-02-10",
+            "hs_max_m": 1.61,
+            "time_utc": "2026-02-10T23:00:00Z",
+            "mean_wave_period_s": 7.86
+          },
+          {
+            "date": "2026-02-11",
+            "hs_max_m": 1.69,
+            "time_utc": "2026-02-11T20:00:00Z",
+            "mean_wave_period_s": 7.34
+          },
+          {
+            "date": "2026-02-12",
+            "hs_max_m": 1.58,
+            "time_utc": "2026-02-12T00:00:00Z",
+            "mean_wave_period_s": 7.55
+          },
+          {
+            "date": "2026-02-13",
+            "hs_max_m": 1.75,
+            "time_utc": "2026-02-13T21:00:00Z",
+            "mean_wave_period_s": 8.86
+          },
+          {
+            "date": "2026-02-14",
+            "hs_max_m": 4.53,
+            "time_utc": "2026-02-14T23:00:00Z",
+            "mean_wave_period_s": 8.16
+          },
+          {
+            "date": "2026-02-15",
+            "hs_max_m": 5.03,
+            "time_utc": "2026-02-15T03:00:00Z",
+            "mean_wave_period_s": 8.76
+          },
+          {
+            "date": "2026-02-16",
+            "hs_max_m": 3.96,
+            "time_utc": "2026-02-16T00:00:00Z",
+            "mean_wave_period_s": 8.34
+          },
+          {
+            "date": "2026-02-17",
+            "hs_max_m": 2.96,
+            "time_utc": "2026-02-17T00:00:00Z",
+            "mean_wave_period_s": 8.38
+          },
+          {
+            "date": "2026-02-18",
+            "hs_max_m": 2.35,
+            "time_utc": "2026-02-18T00:00:00Z",
+            "mean_wave_period_s": 9.82
+          },
+          {
+            "date": "2026-02-19",
+            "hs_max_m": 2.08,
+            "time_utc": "2026-02-19T00:00:00Z",
+            "mean_wave_period_s": 8.81
+          },
+          {
+            "date": "2026-02-20",
+            "hs_max_m": 1.51,
+            "time_utc": "2026-02-20T00:00:00Z",
+            "mean_wave_period_s": 7.02
+          },
+          {
+            "date": "2026-02-21",
+            "hs_max_m": 1.29,
+            "time_utc": "2026-02-21T00:00:00Z",
+            "mean_wave_period_s": 6.29
+          },
+          {
+            "date": "2026-02-22",
+            "hs_max_m": 1.28,
+            "time_utc": "2026-02-22T20:00:00Z",
+            "mean_wave_period_s": 5.93
+          },
+          {
+            "date": "2026-02-23",
+            "hs_max_m": 1.41,
+            "time_utc": "2026-02-23T20:00:00Z",
+            "mean_wave_period_s": 6.1
+          },
+          {
+            "date": "2026-02-24",
+            "hs_max_m": 1.61,
+            "time_utc": "2026-02-24T20:00:00Z",
+            "mean_wave_period_s": 5.74
+          },
+          {
+            "date": "2026-02-25",
+            "hs_max_m": 1.55,
+            "time_utc": "2026-02-25T20:00:00Z",
+            "mean_wave_period_s": 5.45
+          },
+          {
+            "date": "2026-02-26",
+            "hs_max_m": 1.47,
+            "time_utc": "2026-02-26T00:00:00Z",
+            "mean_wave_period_s": 5.77
+          },
+          {
+            "date": "2026-02-27",
+            "hs_max_m": 1.19,
+            "time_utc": "2026-02-27T20:00:00Z",
+            "mean_wave_period_s": 5.9
+          },
+          {
+            "date": "2026-02-28",
+            "hs_max_m": 1.37,
+            "time_utc": "2026-02-28T23:00:00Z",
+            "mean_wave_period_s": 5.57
+          }
+        ]
+      }
+    },
+    {
+      "name": "Maputo",
+      "requested_coordinates": {
+        "latitude": -25.9,
+        "longitude": 32.6
+      },
+      "physical": {
+        "status": "ok",
+        "grid_coordinates": {
+          "latitude": -26.0,
+          "longitude": 32.66666793823242,
+          "distance_from_requested_km": 12.98
+        },
+        "phases": {
+          "PRE": {
+            "temperature_c": 30.14,
+            "u_mean_ms": -0.005,
+            "v_mean_ms": -0.001,
+            "mean_current_speed_ms": 0.014,
+            "vector_mean_speed_ms": 0.006,
+            "samples": 2
+          },
+          "CYCLONE": {
+            "temperature_c": 29.85,
+            "u_mean_ms": -0.006,
+            "v_mean_ms": 0.017,
+            "mean_current_speed_ms": 0.026,
+            "vector_mean_speed_ms": 0.018,
+            "samples": 7
+          },
+          "POST": {
+            "temperature_c": 27.27,
+            "u_mean_ms": -0.01,
+            "v_mean_ms": -0.013,
+            "mean_current_speed_ms": 0.027,
+            "vector_mean_speed_ms": 0.017,
+            "samples": 2
+          }
+        }
+      },
+      "chlorophyll": {
+        "status": "ok",
+        "grid_coordinates": {
+          "latitude": -25.906252,
+          "longitude": 32.635418,
+          "distance_from_requested_km": 3.61
+        },
+        "phases": {
+          "PRE": {
+            "mean_mg_m3": 17.058,
+            "samples": 2
+          },
+          "CYCLONE": {
+            "mean_mg_m3": 5.616,
+            "samples": 7
+          },
+          "POST": {
+            "mean_mg_m3": 5.385,
+            "samples": 2
+          }
+        },
+        "source_url": "https://coastwatch.noaa.gov/erddap/griddap/noaacwNPPN20S3ASCIDINEOF2kmDaily.csv?chlor_a%5B(2026-02-08T12:00:00Z):1:(2026-02-18T12:00:00Z)%5D%5B(0.0)%5D%5B(-25.7000):1:(-26.1000)%5D%5B(32.4000):1:(32.8000)%5D",
+        "search_radius_km": 22.3
+      },
+      "waves": {
+        "status": "ok",
+        "grid_coordinates": {
+          "latitude": -26.0,
+          "longitude": 33.0,
+          "distance_from_requested_km": 41.57
+        },
+        "phases": {
+          "PRE": {
+            "hs_max_m": 1.22,
+            "time_utc": "2026-02-08T19:00:00Z",
+            "mean_wave_period_s": 5.19
+          },
+          "CYCLONE": {
+            "hs_max_m": 3.55,
+            "time_utc": "2026-02-15T01:00:00Z",
+            "mean_wave_period_s": 7.53
+          },
+          "POST": {
+            "hs_max_m": 2.13,
+            "time_utc": "2026-02-17T00:00:00Z",
+            "mean_wave_period_s": 7.76
+          }
+        },
+        "february_max": {
+          "hs_max_m": 3.55,
+          "time_utc": "2026-02-15T01:00:00Z",
+          "mean_wave_period_s": 7.53
+        },
+        "daily_max_hs": [
+          {
+            "date": "2026-02-01",
+            "hs_max_m": 0.9,
+            "time_utc": "2026-02-01T00:00:00Z",
+            "mean_wave_period_s": 6.05
+          },
+          {
+            "date": "2026-02-02",
+            "hs_max_m": 1.03,
+            "time_utc": "2026-02-02T19:00:00Z",
+            "mean_wave_period_s": 5.09
+          },
+          {
+            "date": "2026-02-03",
+            "hs_max_m": 0.93,
+            "time_utc": "2026-02-03T00:00:00Z",
+            "mean_wave_period_s": 5.6
+          },
+          {
+            "date": "2026-02-04",
+            "hs_max_m": 0.86,
+            "time_utc": "2026-02-04T00:00:00Z",
+            "mean_wave_period_s": 5.92
+          },
+          {
+            "date": "2026-02-05",
+            "hs_max_m": 1.0,
+            "time_utc": "2026-02-05T22:00:00Z",
+            "mean_wave_period_s": 4.91
+          },
+          {
+            "date": "2026-02-06",
+            "hs_max_m": 1.01,
+            "time_utc": "2026-02-06T20:00:00Z",
+            "mean_wave_period_s": 4.65
+          },
+          {
+            "date": "2026-02-07",
+            "hs_max_m": 1.05,
+            "time_utc": "2026-02-07T22:00:00Z",
+            "mean_wave_period_s": 5.02
+          },
+          {
+            "date": "2026-02-08",
+            "hs_max_m": 1.22,
+            "time_utc": "2026-02-08T19:00:00Z",
+            "mean_wave_period_s": 5.19
+          },
+          {
+            "date": "2026-02-09",
+            "hs_max_m": 1.09,
+            "time_utc": "2026-02-09T00:00:00Z",
+            "mean_wave_period_s": 5.76
+          },
+          {
+            "date": "2026-02-10",
+            "hs_max_m": 1.22,
+            "time_utc": "2026-02-10T23:00:00Z",
+            "mean_wave_period_s": 6.48
+          },
+          {
+            "date": "2026-02-11",
+            "hs_max_m": 1.34,
+            "time_utc": "2026-02-11T21:00:00Z",
+            "mean_wave_period_s": 6.14
+          },
+          {
+            "date": "2026-02-12",
+            "hs_max_m": 1.28,
+            "time_utc": "2026-02-12T00:00:00Z",
+            "mean_wave_period_s": 6.39
+          },
+          {
+            "date": "2026-02-13",
+            "hs_max_m": 1.36,
+            "time_utc": "2026-02-13T22:00:00Z",
+            "mean_wave_period_s": 8.34
+          },
+          {
+            "date": "2026-02-14",
+            "hs_max_m": 3.45,
+            "time_utc": "2026-02-14T23:00:00Z",
+            "mean_wave_period_s": 7.26
+          },
+          {
+            "date": "2026-02-15",
+            "hs_max_m": 3.55,
+            "time_utc": "2026-02-15T01:00:00Z",
+            "mean_wave_period_s": 7.53
+          },
+          {
+            "date": "2026-02-16",
+            "hs_max_m": 2.8,
+            "time_utc": "2026-02-16T00:00:00Z",
+            "mean_wave_period_s": 7.24
+          },
+          {
+            "date": "2026-02-17",
+            "hs_max_m": 2.13,
+            "time_utc": "2026-02-17T00:00:00Z",
+            "mean_wave_period_s": 7.76
+          },
+          {
+            "date": "2026-02-18",
+            "hs_max_m": 1.78,
+            "time_utc": "2026-02-18T19:00:00Z",
+            "mean_wave_period_s": 8.42
+          },
+          {
+            "date": "2026-02-19",
+            "hs_max_m": 1.63,
+            "time_utc": "2026-02-19T00:00:00Z",
+            "mean_wave_period_s": 8.17
+          },
+          {
+            "date": "2026-02-20",
+            "hs_max_m": 1.2,
+            "time_utc": "2026-02-20T00:00:00Z",
+            "mean_wave_period_s": 6.17
+          },
+          {
+            "date": "2026-02-21",
+            "hs_max_m": 1.07,
+            "time_utc": "2026-02-21T00:00:00Z",
+            "mean_wave_period_s": 5.62
+          },
+          {
+            "date": "2026-02-22",
+            "hs_max_m": 1.02,
+            "time_utc": "2026-02-22T17:00:00Z",
+            "mean_wave_period_s": 5.3
+          },
+          {
+            "date": "2026-02-23",
+            "hs_max_m": 1.19,
+            "time_utc": "2026-02-23T20:00:00Z",
+            "mean_wave_period_s": 5.35
+          },
+          {
+            "date": "2026-02-24",
+            "hs_max_m": 1.39,
+            "time_utc": "2026-02-24T20:00:00Z",
+            "mean_wave_period_s": 5.24
+          },
+          {
+            "date": "2026-02-25",
+            "hs_max_m": 1.39,
+            "time_utc": "2026-02-25T17:00:00Z",
+            "mean_wave_period_s": 4.97
+          },
+          {
+            "date": "2026-02-26",
+            "hs_max_m": 1.17,
+            "time_utc": "2026-02-26T00:00:00Z",
+            "mean_wave_period_s": 5.38
+          },
+          {
+            "date": "2026-02-27",
+            "hs_max_m": 0.94,
+            "time_utc": "2026-02-27T19:00:00Z",
+            "mean_wave_period_s": 5.38
+          },
+          {
+            "date": "2026-02-28",
+            "hs_max_m": 1.2,
+            "time_utc": "2026-02-28T23:00:00Z",
+            "mean_wave_period_s": 5.16
+          }
+        ]
+      }
+    }
+  ]
 }
