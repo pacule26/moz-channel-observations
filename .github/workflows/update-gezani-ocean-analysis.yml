@@ -1,0 +1,50 @@
+name: Update Gezani ocean diagnostics
+
+on:
+  schedule:
+    - cron: "43 7 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gezani-ocean-analysis
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install analysis dependencies
+        run: python -m pip install --requirement requirements-gezani.txt
+
+      - name: Run deterministic self-tests
+        run: python scripts/run_gezani_ocean_analysis.py --self-test
+
+      - name: Download datasets and calculate diagnostics
+        env:
+          COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.COPERNICUSMARINE_SERVICE_USERNAME }}
+          COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
+          CDS_API_KEY: ${{ secrets.CDS_API_KEY }}
+        run: python scripts/run_gezani_ocean_analysis.py
+
+      - name: Publish updated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/gezani-ocean-analysis.json
+          if git diff --cached --quiet; then
+            echo "Computed data are unchanged; no commit is needed."
+          else
+            git commit -m "Update automated Gezani ocean diagnostics"
+            git push
+          fi
