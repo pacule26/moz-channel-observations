@@ -23,6 +23,18 @@ const translations = {
     cycloneAlertUrgency: "Urgency", cycloneAlertCertainty: "Certainty", cycloneAlertAreas: "Areas",
     cycloneAlertExpires: "Expires",
     cycloneHistoryLink: "Open the Gezani historical case study",
+    cycloneHistoryTitle: "Automated historical tracks in the Mozambique Channel",
+    cycloneHistoryIntro: "This table is refreshed from NOAA NCEI IBTrACS v04r01 since 1980. It includes storms with at least one best-track position inside 30–42°E, 10–26°S. Wind estimates are kept separate by agency; distance is to nearest land, not specifically the Mozambique coast.",
+    cycloneHistoryLoading: "Loading the automated historical track summary…",
+    cycloneHistoryPending: "The historical track summary is waiting for its first automated run.",
+    cycloneHistoryLoadError: "Could not load the automated historical track summary.",
+    cycloneHistoryUpdated: "Updated {date} UTC · Systems with positions in the study area: {count}.",
+    cycloneHistoryCaption: "Cyclone positions and intensity within the study area",
+    cycloneHistorySeason: "Season", cycloneHistoryStorm: "Storm", cycloneHistoryPositions: "Positions in area",
+    cycloneHistoryPeriod: "Track period (UTC)", cycloneHistoryNearestLand: "Nearest land (km)",
+    cycloneHistoryWinds: "Peak wind (kt): WMO · Réunion · USA",
+    cycloneHistorySourceLabel: "Quantitative track source:",
+    cycloneHistorySourceNote: "Météo-France La Réunion retrospective reports are used for event context, not as the source of these computed track values.",
     cycloneInamType: "MOZAMBIQUE · ALERTS", cycloneInamText: "View current CAP warnings and the original alert text. The site checks the CAP feed hourly.",
     cycloneRsmcType: "SOUTHWEST INDIAN OCEAN · RSMC", cycloneRsmcText: "Regional cyclone activity, official advisories and forecast-track information.",
     cycloneJtwcType: "SUPPLEMENTARY · JTWC", cycloneJtwcText: "Supplementary tropical-cyclone warnings and forecast guidance; compare agency estimates and issue times.",
@@ -42,11 +54,32 @@ const translations = {
     gezaniWaveText: "The reported wave-energy peak on 16 February is kept separate from the 14 February coastal passage. Verify it against the selected wave dataset; the cyclone track alone cannot establish wave conditions.",
     gezaniLifecycleTitle: "Track is clipped to Mozambique",
     gezaniLifecycleText: "Positions outside 30–42°E and 10–26°S are omitted from the plot. IBTrACS v04r01 continues to 21 February 18 UTC; a 25 February dissipation date is not verified by this track file.",
-    gezaniDiagnosticsTitle: "Ocean diagnostics: calculation status",
-    gezaniDiagnosticsText: "No SST, current-speed or chlorophyll values are published yet. They must be calculated from the cited daily products for 1–28 February 2026, then compared across the event window before scientific interpretation.",
-    gezaniPhysicsVars: "— surface temperature and U/V currents; daily reanalysis.",
+    gezaniDiagnosticsTitle: "Automated ocean diagnostics",
+    gezaniDiagnosticsText: "A monthly workflow calculates temperature, currents, chlorophyll-a and wave statistics for the event phases. It publishes only values retrieved from the cited datasets and reports missing samples explicitly.",
+    gezaniAnalysisLoading: "Loading the automated ocean analysis…",
+    gezaniAnalysisPending: "The automated ocean analysis is waiting for its first workflow run.",
+    gezaniAnalysisLoadError: "Could not load the automated ocean analysis.",
+    gezaniAnalysisComplete: "Retrieved {date} UTC · Available point/product combinations: {available}/{total}.",
+    gezaniAnalysisPartial: "Partial result retrieved {date} UTC · Available point/product combinations: {available}/{total}. Check the per-source gaps below.",
+    gezaniPhysicalCaption: "Daily physical and chlorophyll means by phase",
+    gezaniWavesCaption: "ERA5 maximum Hs · time (UTC) · mean period at peak",
+    gezaniStation: "Reference point", gezaniPhase: "Phase",
+    gezaniPhasePre: "Before", gezaniPhaseCyclone: "Cyclone", gezaniPhasePost: "After",
+    gezaniMeanCurrent: "Mean speed", gezaniVectorMean: "Vector-mean speed", gezaniSamples: "Samples (physical / chl)",
+    gezaniBefore: "Before · 8–9 Feb", gezaniDuring: "Cyclone · 10–16 Feb",
+    gezaniAfter: "After · 17–18 Feb", gezaniFebruaryMax: "February maximum",
+    gezaniResultsNote: "U is eastward and V northward. Mean speed averages daily vector magnitudes; vector-mean speed is calculated from phase-mean U/V and can be lower when currents change direction. Actual grid coordinates, offsets and sample counts are shown. ERA5's comparison covers these four reference points only.",
+    gezaniPeakCheckConfirmed: "Among the four reference points, February's highest ERA5 Hs was {height} m at {date} ({station}); the reported 16 February peak is confirmed at these points.",
+    gezaniPeakCheckNotConfirmed: "Among the four reference points, February's highest ERA5 Hs was {height} m at {date} ({station}); this comparison does not confirm a 16 February maximum.",
+    gezaniPeakCheckUnavailable: "The February ERA5 peak comparison is unavailable because none of the reference points had valid wave data.",
+    gezaniPhysicsVars: "— daily surface temperature and U/V currents from a reanalysis.",
     gezaniChlVars: "— daily gap-filled chlorophyll-a, global 2 km; gap-filling can smooth short-lived features.",
-    gezaniWaveVars: "— candidate source to verify the reported wave-energy timing; product and variables must be recorded with the calculation.",
+    gezaniWaveVars: "— hourly significant wave height and mean wave period; nearest valid grid cell.",
+    gezaniRsmcTitle: "RSMC retrospective: 2025–2026 season",
+    gezaniRsmcSummary: "Météo-France La Réunion’s seasonal review counted 11 named storms (10 tropical and 1 subtropical); 6 reached tropical-cyclone status and 4 became intense tropical cyclones. For Gezani, it describes rapid intensification before landfall at Toamasina on 10 February, followed by re-intensification in the Mozambique Channel and a close passage near Inhambane on the night of 13–14 February, with significant but localized impacts. This is regional retrospective context; the plotted positions and agency-specific wind fields remain attributed to IBTrACS.",
+    gezaniRsmcSourceLabel: "RSMC retrospective source:",
+    gezaniRsmcSourceName: "Météo-France La Réunion, 2025–2026 cyclone-season review (5 May 2026)",
+    gezaniRsmcActivityLink: "Open the RSMC cyclone activity page",
     gezaniCorrectionTitle: "Best-track note",
     gezaniCorrectionText: "At Toamasina on 10 February 18 UTC, IBTrACS records WMO/RSMC 95 kt and USA 89 kt. Do not label this Category 4 without a separately verified agency source and scale.",
     gezaniSourceLabel: "Track source:", gezaniAccessDate: "accessed 7 December 2026",
@@ -162,6 +195,18 @@ const translations = {
     cycloneAlertUrgency: "Urgência", cycloneAlertCertainty: "Certeza", cycloneAlertAreas: "Áreas",
     cycloneAlertExpires: "Expira",
     cycloneHistoryLink: "Abrir o estudo histórico do ciclone Gezani",
+    cycloneHistoryTitle: "Trajetos históricos automáticos no Canal de Moçambique",
+    cycloneHistoryIntro: "Esta tabela é atualizada a partir do NOAA NCEI IBTrACS v04r01 desde 1980. Inclui ciclones com pelo menos uma posição do melhor trajeto entre 30–42°E e 10–26°S. Os ventos são apresentados separadamente por agência; a distância é até terra mais próxima, não especificamente à costa moçambicana.",
+    cycloneHistoryLoading: "A carregar o resumo automático dos trajetos históricos…",
+    cycloneHistoryPending: "O resumo dos trajetos históricos aguarda a primeira execução automática.",
+    cycloneHistoryLoadError: "Não foi possível carregar o resumo automático dos trajetos históricos.",
+    cycloneHistoryUpdated: "Atualizado em {date} UTC · Sistemas com posições na área de estudo: {count}.",
+    cycloneHistoryCaption: "Posições e intensidade dos ciclones na área de estudo",
+    cycloneHistorySeason: "Temporada", cycloneHistoryStorm: "Ciclone", cycloneHistoryPositions: "Posições na área",
+    cycloneHistoryPeriod: "Período do trajeto (UTC)", cycloneHistoryNearestLand: "Terra mais próxima (km)",
+    cycloneHistoryWinds: "Vento máximo (kt): WMO · Reunião · USA",
+    cycloneHistorySourceLabel: "Fonte quantitativa dos trajetos:",
+    cycloneHistorySourceNote: "Os relatórios retrospetivos da Météo-France La Réunion dão contexto aos eventos; não são a fonte destes valores calculados dos trajetos.",
     cycloneInamType: "MOÇAMBIQUE · ALERTAS", cycloneInamText: "Consulte os avisos CAP atuais e o texto original. O site verifica o feed CAP de hora a hora.",
     cycloneRsmcType: "SUDOESTE DO OCEANO ÍNDICO · RSMC", cycloneRsmcText: "Atividade ciclónica regional, avisos oficiais e informação sobre trajetórias previstas.",
     cycloneJtwcType: "COMPLEMENTAR · JTWC", cycloneJtwcText: "Avisos e orientação de previsão complementar; compare as estimativas das agências e as horas de emissão.",
@@ -181,11 +226,32 @@ const translations = {
     gezaniWaveText: "O pico de energia das ondas referido para 16 de fevereiro é mantido separado da passagem costeira de 14 de fevereiro. Deve ser verificado com o conjunto de dados de ondas escolhido; o trajeto do ciclone, por si só, não determina as condições das ondas.",
     gezaniLifecycleTitle: "Trajeto limitado à área de Moçambique",
     gezaniLifecycleText: "As posições fora de 30–42°E e 10–26°S foram omitidas do gráfico. O IBTrACS v04r01 prossegue até 21 de fevereiro às 18 UTC; este ficheiro não confirma uma data de dissipação em 25 de fevereiro.",
-    gezaniDiagnosticsTitle: "Diagnóstico oceânico: estado dos cálculos",
-    gezaniDiagnosticsText: "Ainda não são publicados valores de SST, velocidade das correntes ou clorofila. Estes devem ser calculados a partir dos produtos diários citados para 1–28 de fevereiro de 2026 e comparados durante a janela do evento antes da interpretação científica.",
-    gezaniPhysicsVars: "— temperatura superficial e correntes U/V; reanálise diária.",
+    gezaniDiagnosticsTitle: "Diagnóstico oceânico automatizado",
+    gezaniDiagnosticsText: "Um workflow mensal calcula temperatura, correntes, clorofila-a e estatísticas de ondas para as fases do evento. Publica apenas valores obtidos nas fontes citadas e assinala explicitamente as amostras em falta.",
+    gezaniAnalysisLoading: "A carregar a análise oceânica automatizada…",
+    gezaniAnalysisPending: "A análise oceânica automatizada aguarda a primeira execução do workflow.",
+    gezaniAnalysisLoadError: "Não foi possível carregar a análise oceânica automatizada.",
+    gezaniAnalysisComplete: "Dados obtidos em {date} UTC · Combinações ponto/produto disponíveis: {available}/{total}.",
+    gezaniAnalysisPartial: "Resultado parcial obtido em {date} UTC · Combinações ponto/produto disponíveis: {available}/{total}. Consulte as lacunas por fonte abaixo.",
+    gezaniPhysicalCaption: "Médias diárias físicas e de clorofila por fase",
+    gezaniWavesCaption: "Hs máximo ERA5 · hora (UTC) · período médio no pico",
+    gezaniStation: "Ponto de referência", gezaniPhase: "Fase",
+    gezaniPhasePre: "Antes", gezaniPhaseCyclone: "Ciclone", gezaniPhasePost: "Depois",
+    gezaniMeanCurrent: "Velocidade média", gezaniVectorMean: "Velocidade da corrente média vetorial", gezaniSamples: "Amostras (física / clorofila)",
+    gezaniBefore: "Antes · 8–9 fev.", gezaniDuring: "Ciclone · 10–16 fev.",
+    gezaniAfter: "Depois · 17–18 fev.", gezaniFebruaryMax: "Máximo de fevereiro",
+    gezaniResultsNote: "U representa a direção para este e V para norte. A velocidade média é a média das magnitudes diárias; a velocidade da corrente média vetorial é calculada a partir das médias de U/V por fase e pode ser menor quando a corrente muda de direção. São mostrados as coordenadas efetivas, os desvios e as amostras. A comparação ERA5 abrange apenas estes quatro pontos.",
+    gezaniPeakCheckConfirmed: "Entre os quatro pontos de referência, o maior Hs ERA5 de fevereiro foi {height} m às {date} ({station}); o pico referido em 16 de fevereiro é confirmado nestes pontos.",
+    gezaniPeakCheckNotConfirmed: "Entre os quatro pontos de referência, o maior Hs ERA5 de fevereiro foi {height} m às {date} ({station}); esta comparação não confirma um máximo em 16 de fevereiro.",
+    gezaniPeakCheckUnavailable: "A comparação do pico ERA5 de fevereiro não está disponível porque nenhum ponto de referência teve dados de ondas válidos.",
+    gezaniPhysicsVars: "— temperatura superficial e correntes U/V diárias de uma reanálise.",
     gezaniChlVars: "— clorofila-a diária interpolada, global a 2 km; o preenchimento de lacunas pode suavizar sinais de curta duração.",
-    gezaniWaveVars: "— fonte candidata para verificar o momento referido para o pico de energia das ondas; o produto e as variáveis devem ser registados no cálculo.",
+    gezaniWaveVars: "— altura significativa das ondas e período médio horários; célula de grelha válida mais próxima.",
+    gezaniRsmcTitle: "Retrospectiva do RSMC: temporada 2025–2026",
+    gezaniRsmcSummary: "A revisão sazonal da Météo-France La Réunion contabilizou 11 tempestades nomeadas (10 tropicais e 1 subtropical); 6 atingiram o estágio de ciclone tropical e 4 tornaram-se ciclones tropicais intensos. Sobre Gezani, descreve uma rápida intensificação antes do landfall em Toamasina, a 10 de fevereiro, seguida de reintensificação no Canal de Moçambique e passagem próxima de Inhambane na noite de 13 para 14 de fevereiro, com impactos significativos mas localizados. Este é contexto retrospetivo regional; as posições do gráfico e os campos de vento por agência continuam atribuídos ao IBTrACS.",
+    gezaniRsmcSourceLabel: "Fonte da retrospectiva do RSMC:",
+    gezaniRsmcSourceName: "Météo-France La Réunion, balanço da temporada ciclónica 2025–2026 (5 de maio de 2026)",
+    gezaniRsmcActivityLink: "Abrir a página de atividade ciclónica do RSMC",
     gezaniCorrectionTitle: "Nota sobre o melhor trajeto",
     gezaniCorrectionText: "Em Toamasina, a 10 de fevereiro às 18 UTC, o IBTrACS regista 95 kt no campo WMO/RSMC e 89 kt no campo USA. Não classificar como Categoria 4 sem confirmar separadamente a agência e a escala utilizadas.",
     gezaniSourceLabel: "Fonte do trajeto:", gezaniAccessDate: "consultado em 7 de dezembro de 2026",
@@ -286,6 +352,12 @@ let language = "en";
 let cycloneFeedSnapshot = null;
 let cycloneFeedError = "";
 let cycloneFeedLoading = false;
+let cycloneHistorySnapshot = null;
+let cycloneHistoryError = "";
+let cycloneHistoryLoading = false;
+let gezaniOceanSnapshot = null;
+let gezaniOceanError = "";
+let gezaniOceanLoading = false;
 let client = null;
 let session = null;
 let backendProblem = "";
@@ -386,6 +458,276 @@ function createCycloneAlertCard(alert) {
     article.append(link);
   }
   return article;
+}
+
+function formatCycloneHistoryDate(value) {
+  const text = String(value || "").trim();
+  const normalized = text.includes("T")
+    ? (/Z$|[+-]\d{2}:\d{2}$/.test(text) ? text : `${text}Z`)
+    : `${text.replace(" ", "T")}Z`;
+  const date = new Date(normalized);
+  if (!Number.isFinite(date.getTime())) return "—";
+  return new Intl.DateTimeFormat(language === "pt" ? "pt-PT" : "en-GB", {
+    dateStyle: "medium",
+    timeStyle: "short",
+    timeZone: "UTC"
+  }).format(date);
+}
+
+function formatHistoryWind(peak) {
+  if (!peak || !Number.isFinite(Number(peak.value))) return "—";
+  return `${Math.round(Number(peak.value))}`;
+}
+
+function renderCycloneHistory() {
+  const status = document.getElementById("cyclone-history-status");
+  const tableBody = document.getElementById("cyclone-history-table-body");
+  if (!status || !tableBody) return;
+
+  tableBody.replaceChildren();
+  if (cycloneHistoryLoading && !cycloneHistorySnapshot) {
+    status.textContent = t("cycloneHistoryLoading");
+    return;
+  }
+  if (!cycloneHistorySnapshot) {
+    status.textContent = cycloneHistoryError
+      ? `${t("cycloneHistoryLoadError")} ${cycloneHistoryError}`
+      : t("cycloneHistoryPending");
+    return;
+  }
+  if (cycloneHistorySnapshot.status === "pending") {
+    status.textContent = t("cycloneHistoryPending");
+    return;
+  }
+
+  const storms = cycloneHistorySnapshot.storms;
+  status.textContent = t("cycloneHistoryUpdated")
+    .replace("{date}", formatCycloneHistoryDate(cycloneHistorySnapshot.generated_at))
+    .replace("{count}", String(storms.length));
+  if (cycloneHistoryError) status.textContent += ` ${cycloneHistoryError}`;
+
+  for (const storm of storms) {
+    const row = document.createElement("tr");
+    const values = [
+      storm.season,
+      storm.name,
+      storm.positions_in_area,
+      `${formatCycloneHistoryDate(storm.first_position)} – ${formatCycloneHistoryDate(storm.last_position)}`,
+      storm.nearest_land && Number.isFinite(Number(storm.nearest_land.km))
+        ? new Intl.NumberFormat(language === "pt" ? "pt-PT" : "en-GB", { maximumFractionDigits: 0 })
+          .format(Number(storm.nearest_land.km))
+        : "—",
+      [
+        formatHistoryWind(storm.peak_wind_kts?.wmo),
+        formatHistoryWind(storm.peak_wind_kts?.reunion),
+        formatHistoryWind(storm.peak_wind_kts?.usa)
+      ].join(" · ")
+    ];
+    for (const value of values) {
+      const cell = document.createElement("td");
+      cell.textContent = String(value ?? "—");
+      row.append(cell);
+    }
+    tableBody.append(row);
+  }
+}
+
+function formatOceanNumber(value, digits = 2) {
+  if (value === null || value === undefined || !Number.isFinite(Number(value))) return "—";
+  return new Intl.NumberFormat(language === "pt" ? "pt-PT" : "en-GB", {
+    maximumFractionDigits: digits
+  }).format(Number(value));
+}
+
+function formatOceanGridLocation(product) {
+  const coordinates = product?.grid_coordinates;
+  if (product?.status !== "ok" || !coordinates) return "—";
+  const lat = formatOceanNumber(coordinates.latitude, 3);
+  const lon = formatOceanNumber(coordinates.longitude, 3);
+  const distance = formatOceanNumber(coordinates.distance_from_requested_km, 1);
+  return `${lat}°, ${lon}° (${distance} km)`;
+}
+
+function formatOceanPeak(peak) {
+  if (!peak || peak.hs_max_m === null || peak.hs_max_m === undefined) return "—";
+  const height = `${formatOceanNumber(peak.hs_max_m, 2)} m`;
+  const timestamp = formatCycloneHistoryDate(peak.time_utc);
+  const period = peak.mean_wave_period_s === null || peak.mean_wave_period_s === undefined
+    ? ""
+    : ` · ${formatOceanNumber(peak.mean_wave_period_s, 1)} s`;
+  return `${height} · ${timestamp}${period}`;
+}
+
+function renderGezaniOceanAnalysis() {
+  const status = document.getElementById("gezani-analysis-status");
+  const physicalBody = document.getElementById("gezani-physical-table-body");
+  const waveBody = document.getElementById("gezani-wave-table-body");
+  const peakStatus = document.getElementById("gezani-wave-peak-check");
+  const warningList = document.getElementById("gezani-analysis-warnings");
+  if (!status || !physicalBody || !waveBody || !peakStatus || !warningList) return;
+
+  physicalBody.replaceChildren();
+  waveBody.replaceChildren();
+  warningList.replaceChildren();
+
+  if (gezaniOceanLoading && !gezaniOceanSnapshot) {
+    status.textContent = t("gezaniAnalysisLoading");
+    peakStatus.textContent = "";
+    return;
+  }
+  if (!gezaniOceanSnapshot) {
+    status.textContent = gezaniOceanError
+      ? `${t("gezaniAnalysisLoadError")} ${gezaniOceanError}`
+      : t("gezaniAnalysisPending");
+    peakStatus.textContent = "";
+    return;
+  }
+  if (gezaniOceanSnapshot.status === "pending") {
+    status.textContent = t("gezaniAnalysisPending");
+    peakStatus.textContent = "";
+    return;
+  }
+
+  const stations = gezaniOceanSnapshot.stations;
+  const products = ["physical", "chlorophyll", "waves"];
+  const available = stations.reduce(
+    (count, station) => count + products.filter(product => station[product]?.status === "ok").length,
+    0
+  );
+  const statusKey = gezaniOceanSnapshot.status === "complete"
+    ? "gezaniAnalysisComplete"
+    : "gezaniAnalysisPartial";
+  status.textContent = t(statusKey)
+    .replace("{date}", formatCycloneHistoryDate(gezaniOceanSnapshot.generated_at))
+    .replace("{available}", String(available))
+    .replace("{total}", String(stations.length * products.length));
+
+  const phaseLabels = {
+    PRE: t("gezaniPhasePre"),
+    CYCLONE: t("gezaniPhaseCyclone"),
+    POST: t("gezaniPhasePost")
+  };
+  const phaseKeys = ["PRE", "CYCLONE", "POST"];
+  for (const station of stations) {
+    for (const phase of phaseKeys) {
+      const physical = station.physical?.phases?.[phase] || {};
+      const chlorophyll = station.chlorophyll?.phases?.[phase] || {};
+      const row = document.createElement("tr");
+      const stationCell = document.createElement("td");
+      stationCell.append(document.createTextNode(station.name || "—"));
+      const locations = document.createElement("small");
+      locations.textContent = `GLORYS: ${formatOceanGridLocation(station.physical)} · NOAA: ${formatOceanGridLocation(station.chlorophyll)}`;
+      stationCell.append(locations);
+      row.append(stationCell);
+
+      const values = [
+        phaseLabels[phase],
+        formatOceanNumber(physical.temperature_c, 2),
+        formatOceanNumber(physical.u_mean_ms, 3),
+        formatOceanNumber(physical.v_mean_ms, 3),
+        formatOceanNumber(physical.mean_current_speed_ms, 3),
+        formatOceanNumber(physical.vector_mean_speed_ms, 3),
+        formatOceanNumber(chlorophyll.mean_mg_m3, 3),
+        `${physical.samples ?? "—"} / ${chlorophyll.samples ?? "—"}`
+      ];
+      for (const value of values) {
+        const cell = document.createElement("td");
+        cell.textContent = String(value);
+        row.append(cell);
+      }
+      physicalBody.append(row);
+    }
+
+    const waveRow = document.createElement("tr");
+    const waveStation = document.createElement("td");
+    waveStation.append(document.createTextNode(station.name || "—"));
+    const waveLocation = document.createElement("small");
+    waveLocation.textContent = `ERA5: ${formatOceanGridLocation(station.waves)}`;
+    waveStation.append(waveLocation);
+    waveRow.append(waveStation);
+    for (const phase of phaseKeys) {
+      const cell = document.createElement("td");
+      cell.textContent = formatOceanPeak(station.waves?.phases?.[phase]);
+      waveRow.append(cell);
+    }
+    const februaryCell = document.createElement("td");
+    februaryCell.textContent = formatOceanPeak(station.waves?.february_max);
+    waveRow.append(februaryCell);
+    waveBody.append(waveRow);
+  }
+
+  const peak = gezaniOceanSnapshot.wave_peak_check;
+  if (!peak) {
+    peakStatus.textContent = t("gezaniPeakCheckUnavailable");
+  } else {
+    const key = peak.reported_16_february_peak === "confirmed"
+      ? "gezaniPeakCheckConfirmed"
+      : "gezaniPeakCheckNotConfirmed";
+    peakStatus.textContent = t(key)
+      .replace("{height}", formatOceanNumber(peak.hs_max_m, 2))
+      .replace("{date}", formatCycloneHistoryDate(peak.time_utc))
+      .replace("{station}", peak.reference_station || "—");
+  }
+
+  for (const warning of gezaniOceanSnapshot.warnings || []) {
+    const item = document.createElement("li");
+    item.textContent = warning;
+    warningList.append(item);
+  }
+  if (gezaniOceanError) status.textContent += ` ${gezaniOceanError}`;
+}
+
+async function loadGezaniOceanAnalysis() {
+  if (gezaniOceanLoading) return;
+  gezaniOceanLoading = true;
+  gezaniOceanError = "";
+  renderGezaniOceanAnalysis();
+
+  try {
+    const url = new URL("./data/gezani-ocean-analysis.json", window.location.href);
+    url.searchParams.set("refresh", String(Date.now()));
+    const response = await fetch(url, { cache: "no-store" });
+    if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
+    const snapshot = await response.json();
+    if (
+      !snapshot ||
+      !["pending", "complete", "partial"].includes(snapshot.status) ||
+      !Array.isArray(snapshot.stations) ||
+      !Array.isArray(snapshot.warnings)
+    ) {
+      throw new Error("The published ocean-analysis data has an unexpected format.");
+    }
+    gezaniOceanSnapshot = snapshot;
+  } catch (error) {
+    gezaniOceanError = error instanceof Error ? error.message : String(error);
+  } finally {
+    gezaniOceanLoading = false;
+    renderGezaniOceanAnalysis();
+  }
+}
+
+async function loadCycloneHistory() {
+  if (cycloneHistoryLoading) return;
+  cycloneHistoryLoading = true;
+  cycloneHistoryError = "";
+  renderCycloneHistory();
+
+  try {
+    const url = new URL("./data/cyclone-history.json", window.location.href);
+    url.searchParams.set("refresh", String(Date.now()));
+    const response = await fetch(url, { cache: "no-store" });
+    if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
+    const snapshot = await response.json();
+    if (!snapshot || !["pending", "ok"].includes(snapshot.status) || !Array.isArray(snapshot.storms)) {
+      throw new Error("The published historical cyclone summary has an unexpected format.");
+    }
+    cycloneHistorySnapshot = snapshot;
+  } catch (error) {
+    cycloneHistoryError = error instanceof Error ? error.message : String(error);
+  } finally {
+    cycloneHistoryLoading = false;
+    renderCycloneHistory();
+  }
 }
 
 function renderCycloneWatch() {
@@ -501,6 +843,8 @@ function setLanguage(nextLanguage) {
   renderOperationalDashboard();
   renderOperationalStatus();
   renderCycloneWatch();
+  renderCycloneHistory();
+  renderGezaniOceanAnalysis();
 }
 
 function updateBackendStatus() {
@@ -1378,6 +1722,8 @@ initializeBackend();
 setLanguage("en");
 loadOperationalData();
 loadCycloneFeed();
+loadCycloneHistory();
+loadGezaniOceanAnalysis();
 window.setInterval(loadOperationalData, 30 * 60 * 1000);
 window.setInterval(loadCycloneFeed, 15 * 60 * 1000);
 if (client) {

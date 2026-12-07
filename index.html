@@ -344,17 +344,84 @@
             </div>
           </div>
           <section class="gezani-diagnostics">
-            <h4 data-i18n="gezaniDiagnosticsTitle">Ocean diagnostics: calculation status</h4>
-            <p data-i18n="gezaniDiagnosticsText">No SST, current-speed or chlorophyll values are published yet. They must be calculated from the cited daily products for 1–28 February 2026, then compared across the event window before scientific interpretation.</p>
+            <h4 data-i18n="gezaniDiagnosticsTitle">Automated ocean diagnostics</h4>
+            <p data-i18n="gezaniDiagnosticsText">The monthly workflow calculates temperature, currents, chlorophyll-a and wave statistics for the event phases. It publishes only values retrieved from the cited datasets and reports missing samples explicitly.</p>
+            <p id="gezani-analysis-status" class="gezani-analysis-status" role="status" aria-live="polite" data-i18n="gezaniAnalysisLoading">Loading the automated ocean analysis…</p>
+            <ul id="gezani-analysis-warnings" class="gezani-analysis-warnings"></ul>
+            <div class="gezani-results-table-wrap">
+              <table class="gezani-results-table">
+                <caption data-i18n="gezaniPhysicalCaption">Daily physical and chlorophyll means by phase</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" data-i18n="gezaniStation">Reference point</th>
+                    <th scope="col" data-i18n="gezaniPhase">Phase</th>
+                    <th scope="col">SST (°C)</th>
+                    <th scope="col">U (m s⁻¹)</th>
+                    <th scope="col">V (m s⁻¹)</th>
+                    <th scope="col" data-i18n="gezaniMeanCurrent">Mean speed (m s⁻¹)</th>
+                    <th scope="col" data-i18n="gezaniVectorMean">Vector-mean speed (m s⁻¹)</th>
+                    <th scope="col">Chl-a (mg m⁻³)</th>
+                    <th scope="col" data-i18n="gezaniSamples">Samples (physical / chl)</th>
+                  </tr>
+                </thead>
+                <tbody id="gezani-physical-table-body"></tbody>
+              </table>
+            </div>
+            <div class="gezani-results-table-wrap">
+              <table class="gezani-results-table">
+                <caption data-i18n="gezaniWavesCaption">ERA5 significant wave-height maxima (UTC)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" data-i18n="gezaniStation">Reference point</th>
+                    <th scope="col" data-i18n="gezaniBefore">Before · 8–9 Feb</th>
+                    <th scope="col" data-i18n="gezaniDuring">Cyclone · 10–16 Feb</th>
+                    <th scope="col" data-i18n="gezaniAfter">After · 17–18 Feb</th>
+                    <th scope="col" data-i18n="gezaniFebruaryMax">February maximum</th>
+                  </tr>
+                </thead>
+                <tbody id="gezani-wave-table-body"></tbody>
+              </table>
+            </div>
+            <p id="gezani-wave-peak-check" class="gezani-wave-peak-check"></p>
+            <p class="gezani-results-note" data-i18n="gezaniResultsNote">Grid coordinates can differ from the requested coastal points. The actual grid location, offset and sample count are shown where available. ERA5's regional comparison covers these four reference points only.</p>
             <ul>
               <li><a href="https://data.marine.copernicus.eu/product/GLOBAL_MULTIYEAR_PHY_001_030/description" target="_blank" rel="noopener">Copernicus Marine GLORYS12V1</a><span data-i18n="gezaniPhysicsVars">— surface temperature and U/V currents; daily reanalysis.</span></li>
               <li><a href="https://coastwatch.noaa.gov/erddap/info/noaacwNPPN20S3ASCIDINEOF2kmDaily/index.html" target="_blank" rel="noopener">NOAA CoastWatch VIIRS / OLCI DINEOF</a><span data-i18n="gezaniChlVars">— daily gap-filled chlorophyll-a, global 2 km; gap-filling can smooth short-lived features.</span></li>
-              <li><a href="https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=download#manage-licences" target="_blank" rel="noopener">Copernicus ERA5</a><span data-i18n="gezaniWaveVars">— candidate source to verify the reported wave-energy timing; product and variables must be recorded with the calculation.</span></li>
+              <li><a href="https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels" target="_blank" rel="noopener">Copernicus ERA5</a><span data-i18n="gezaniWaveVars">— hourly significant wave height and mean wave period; nearest valid grid cell.</span></li>
             </ul>
+          </section>
+          <section class="gezani-diagnostics gezani-rsmc-review">
+            <h4 data-i18n="gezaniRsmcTitle">RSMC retrospective: 2025–2026 season</h4>
+            <p data-i18n="gezaniRsmcSummary">Météo-France La Réunion’s seasonal review counted 11 named storms (10 tropical and 1 subtropical); 6 reached tropical-cyclone status and 4 became intense tropical cyclones. For Gezani, it describes rapid intensification before landfall at Toamasina on 10 February, followed by re-intensification in the Mozambique Channel and a close passage near Inhambane on the night of 13–14 February, with significant but localized impacts. This is regional retrospective context; the plotted positions and agency-specific wind fields remain attributed to IBTrACS.</p>
+            <p class="gezani-source"><span data-i18n="gezaniRsmcSourceLabel">RSMC retrospective source:</span> <a href="https://meteofrance.re/fr/actualites/bilan-de-la-saison-cyclonique-2025-2026" target="_blank" rel="noopener" data-i18n="gezaniRsmcSourceName">Météo-France La Réunion, 2025–2026 cyclone-season review (5 May 2026)</a>. <a href="https://meteofrance.re/fr/cyclone" target="_blank" rel="noopener" data-i18n="gezaniRsmcActivityLink">Open the RSMC cyclone activity page</a>.</p>
           </section>
           <p class="gezani-correction"><strong data-i18n="gezaniCorrectionTitle">Best-track note</strong> <span data-i18n="gezaniCorrectionText">At Toamasina on 10 February 18 UTC, IBTrACS records WMO/RSMC 95 kt and USA 89 kt. Do not label this Category 4 without a separately verified agency source and scale.</span></p>
           <p class="gezani-source"><span data-i18n="gezaniSourceLabel">Track source:</span> <a href="https://www.ncei.noaa.gov/products/international-best-track-archive" target="_blank" rel="noopener">NOAA NCEI International Best Track Archive for Climate Stewardship (IBTrACS v04r01)</a>, <span data-i18n="gezaniAccessDate">accessed 7 December 2026</span>. <span data-i18n="gezaniCitation">Coordinates and agency wind fields are attributed to the archive; agency estimates and wind averaging scales are not interchangeable.</span></p>
         </article>
+          <section class="cyclone-history-archive" aria-labelledby="cyclone-history-title">
+            <div class="cyclone-history-heading">
+              <h3 id="cyclone-history-title" data-i18n="cycloneHistoryTitle">Automated historical tracks in the Mozambique Channel</h3>
+              <p data-i18n="cycloneHistoryIntro">This table is refreshed from NOAA NCEI IBTrACS v04r01 since 1980. It includes storms with at least one best-track position inside 30–42°E, 10–26°S. Wind estimates are kept separate by agency; distance is to nearest land, not specifically the Mozambique coast.</p>
+            </div>
+            <p id="cyclone-history-status" class="cyclone-history-status" role="status" aria-live="polite" data-i18n="cycloneHistoryLoading">Loading the automated historical track summary…</p>
+            <div class="cyclone-history-table-wrap">
+              <table class="cyclone-history-table">
+                <caption data-i18n="cycloneHistoryCaption">Cyclone positions and intensity within the study area</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" data-i18n="cycloneHistorySeason">Season</th>
+                    <th scope="col" data-i18n="cycloneHistoryStorm">Storm</th>
+                    <th scope="col" data-i18n="cycloneHistoryPositions">Positions in area</th>
+                    <th scope="col" data-i18n="cycloneHistoryPeriod">Track period (UTC)</th>
+                    <th scope="col" data-i18n="cycloneHistoryNearestLand">Nearest land (km)</th>
+                    <th scope="col" data-i18n="cycloneHistoryWinds">Peak wind (kt): WMO · Réunion · USA</th>
+                  </tr>
+                </thead>
+                <tbody id="cyclone-history-table-body"></tbody>
+              </table>
+            </div>
+            <p class="cyclone-history-source"><span data-i18n="cycloneHistorySourceLabel">Quantitative track source:</span> <a href="https://www.ncei.noaa.gov/products/international-best-track-archive" target="_blank" rel="noopener">NOAA NCEI IBTrACS v04r01</a>. <span data-i18n="cycloneHistorySourceNote">Météo-France La Réunion retrospective reports are used for event context, not as the source of these computed track values.</span></p>
+          </section>
         <div class="analysis-grid" id="published-analyses" aria-live="polite">
           <div class="empty-state">
             <span class="empty-icon" aria-hidden="true">↗</span>

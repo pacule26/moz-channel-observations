@@ -133,10 +133,35 @@ h1, h2, h3, h4 { font-family: "Manrope", sans-serif; }
 .gezani-diagnostics { margin-top: 25px; padding: 18px 20px; background: #f5f9fa; }
 .gezani-diagnostics p { margin: 0 0 10px; }
 .gezani-diagnostics ul { display: grid; gap: 7px; margin: 0; padding-left: 17px; }
+.gezani-analysis-status, .gezani-wave-peak-check { color: var(--navy) !important; font-weight: 700; }
+.gezani-analysis-warnings:empty { display: none; }
+.gezani-analysis-warnings li { color: #805c27; }
+.gezani-results-table-wrap { overflow-x: auto; margin: 12px 0 18px; }
+.gezani-results-table { width: 100%; min-width: 1150px; border-collapse: collapse; text-align: left; }
+.gezani-results-table-wrap:last-of-type .gezani-results-table { min-width: 800px; }
+.gezani-results-table caption { padding: 0 0 8px; color: var(--navy); font-size: 10px; font-weight: 700; text-align: left; }
+.gezani-results-table th, .gezani-results-table td { padding: 8px 9px; border-bottom: 1px solid var(--line); color: #506a78; font-size: 9px; line-height: 1.5; white-space: nowrap; }
+.gezani-results-table th { background: white; color: var(--navy); font-weight: 800; }
+.gezani-results-table tbody tr:nth-child(even) { background: rgba(255,255,255,.62); }
+.gezani-results-table td small { display: block; max-width: 260px; color: var(--muted); font-size: 8px; white-space: normal; }
+.gezani-results-note { margin: 0 0 14px !important; }
 .gezani-diagnostics li a, .gezani-source a { color: #167c7d; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 .gezani-correction { margin: 17px 0 0; padding: 12px 14px; border-left: 3px solid #d5a35b; background: #fffaf0; }
 .gezani-correction strong { color: #795722; }
 .gezani-source { margin: 13px 0 0; }
+.cyclone-history-archive { margin: 0 0 28px; padding: 24px; border: 1px solid var(--line); background: white; }
+.cyclone-history-heading h3 { margin: 0 0 8px; color: var(--navy); font-family: "Manrope", sans-serif; font-size: 19px; }
+.cyclone-history-heading p, .cyclone-history-status, .cyclone-history-source { color: var(--muted); font-size: 10px; line-height: 1.7; }
+.cyclone-history-heading p { max-width: 860px; margin: 0; }
+.cyclone-history-status { margin: 16px 0 10px; }
+.cyclone-history-table-wrap { overflow-x: auto; }
+.cyclone-history-table { width: 100%; min-width: 850px; border-collapse: collapse; text-align: left; }
+.cyclone-history-table caption { padding: 0 0 9px; color: var(--navy); font-size: 10px; font-weight: 700; text-align: left; }
+.cyclone-history-table th, .cyclone-history-table td { padding: 9px 10px; border-bottom: 1px solid var(--line); color: #506a78; font-size: 9px; line-height: 1.5; white-space: nowrap; }
+.cyclone-history-table th { background: #f5f9fa; color: var(--navy); font-weight: 800; }
+.cyclone-history-table tbody tr:nth-child(even) { background: #fbfcfd; }
+.cyclone-history-source { margin: 12px 0 0; }
+.cyclone-history-source a { color: #167c7d; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 .empty-state { grid-column: 1 / -1; padding: 44px 26px; border: 1px dashed #bbd0d8; background: rgba(255,255,255,.68); text-align: center; }
 .empty-icon { width: 38px; height: 38px; display: inline-grid; place-items: center; border-radius: 50%; background: #e1f4f2; color: var(--teal); font-size: 18px; }
 .empty-state h3 { margin: 15px 0 7px; color: var(--navy); font-size: 18px; }
