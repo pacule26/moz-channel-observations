@@ -26,6 +26,7 @@
       <div class="nav-links">
         <a href="#home" data-i18n="navHome">Home</a>
         <a href="#operations" data-i18n="navOperations">Operations</a>
+        <a href="#cyclones" data-i18n="navCyclones">Cyclones</a>
         <a href="#about" data-i18n="navAbout">About</a>
         <a href="#research" data-i18n="navResearch">Research</a>
         <a href="#sources" data-i18n="navSources">Data sources</a>
@@ -195,10 +196,62 @@
       </div>
     </section>
 
+    <section class="cyclone-section section-pad" id="cyclones">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-label"><span>02</span><span data-i18n="cycloneLabel">CYCLONE WATCH</span></p>
+            <h2 data-i18n="cycloneTitle">Cyclone watch &amp; forecasts.</h2>
+          </div>
+          <p data-i18n="cycloneIntro">Source-linked monitoring for Mozambique and the southwest Indian Ocean. Marineink does not generate an independent cyclone track forecast.</p>
+        </div>
+        <div class="cyclone-watch-panel">
+          <div class="cyclone-feed-toolbar">
+            <div>
+              <p id="cyclone-feed-status" class="cyclone-feed-status" role="status" aria-live="polite" data-i18n="cycloneFeedLoading">Loading the INAM cyclone-alert snapshot…</p>
+              <p id="cyclone-feed-updated" class="cyclone-feed-updated" data-i18n="cycloneFeedWaiting">Waiting for the first automated source snapshot.</p>
+            </div>
+            <button id="cyclone-refresh" class="button button-outline" type="button" data-i18n="cycloneRefresh">Reload published snapshot</button>
+          </div>
+          <div class="cyclone-alert-list" id="cyclone-alert-list" aria-live="polite">
+            <p class="cyclone-feed-placeholder" data-i18n="cycloneFeedLoading">Loading the INAM cyclone-alert snapshot…</p>
+          </div>
+          <p class="cyclone-disclaimer"><strong data-i18n="cycloneDisclaimerTitle">How to use this panel</strong> <span data-i18n="cycloneDisclaimer">The hourly snapshot filters INAM CAP alerts for cyclone-related events. It may miss notices outside the latest feed entries; check INAM directly. RSMC La Réunion and JTWC publish the forecast bulletins and track guidance linked below. They remain the authorities for their products.</span></p>
+        </div>
+        <div class="cyclone-source-grid">
+          <a class="cyclone-source-card" href="https://inam.gov.mz/alertas/" target="_blank" rel="noopener">
+            <span class="cyclone-source-type" data-i18n="cycloneInamType">MOZAMBIQUE · ALERTS</span>
+            <h3>INAM — Alertas oficiais</h3>
+            <p data-i18n="cycloneInamText">View current CAP warnings and the original alert text. The site checks the CAP feed hourly.</p>
+            <span class="cyclone-source-link">inam.gov.mz/alertas/ ↗</span>
+          </a>
+          <a class="cyclone-source-card" href="https://meteofrance.re/fr/cyclone" target="_blank" rel="noopener">
+            <span class="cyclone-source-type" data-i18n="cycloneRsmcType">SOUTHWEST INDIAN OCEAN · RSMC</span>
+            <h3>Météo-France La Réunion</h3>
+            <p data-i18n="cycloneRsmcText">Regional cyclone activity, official advisories and forecast-track information.</p>
+            <span class="cyclone-source-link">meteofrance.re/fr/cyclone ↗</span>
+          </a>
+          <a class="cyclone-source-card" href="https://www.metoc.navy.mil/jtwc/jtwc.html" target="_blank" rel="noopener">
+            <span class="cyclone-source-type" data-i18n="cycloneJtwcType">SUPPLEMENTARY · JTWC</span>
+            <h3>Joint Typhoon Warning Center</h3>
+            <p data-i18n="cycloneJtwcText">Supplementary tropical-cyclone warnings and forecast guidance; compare agency estimates and issue times.</p>
+            <span class="cyclone-source-link">metoc.navy.mil/jtwc ↗</span>
+          </a>
+          <a class="cyclone-source-card" href="https://www.ncei.noaa.gov/products/international-best-track-archive" target="_blank" rel="noopener">
+            <span class="cyclone-source-type" data-i18n="cycloneIbtracsType">HISTORICAL · BEST TRACK</span>
+            <h3>NOAA NCEI IBTrACS</h3>
+            <p data-i18n="cycloneIbtracsText">Use the multi-agency archive for retrospective track analysis, not for current forecast guidance.</p>
+            <span class="cyclone-source-link">ncei.noaa.gov/products/ibtracs ↗</span>
+          </a>
+        </div>
+        <p class="cyclone-history-link"><a class="button button-outline" href="#research" data-i18n="cycloneHistoryLink">Open the Gezani historical case study</a></p>
+      </div>
+    </section>
+
     <section class="about-section section-pad" id="about">
       <div class="container about-grid">
         <div>
-          <p class="section-label"><span>02</span><span data-i18n="aboutLabel">ABOUT</span></p>
+          <p class="section-label"><span>03</span><span data-i18n="aboutLabel">ABOUT</span></p>
           <h2 data-i18n="aboutTitle">Curiosity guided<br>by evidence.</h2>
         </div>
         <div class="about-copy">
@@ -213,7 +266,7 @@
       <div class="container">
         <div class="section-heading">
           <div>
-            <p class="section-label"><span>03</span><span data-i18n="researchLabel">RESEARCH & ANALYSIS</span></p>
+            <p class="section-label"><span>04</span><span data-i18n="researchLabel">RESEARCH & ANALYSIS</span></p>
             <h2 data-i18n="researchTitle">Evidence from the ocean.</h2>
           </div>
           <p data-i18n="researchIntro">Published analyses, with their methods, source datasets and visual results.</p>
@@ -316,7 +369,7 @@
       <div class="container">
         <div class="section-heading">
           <div>
-            <p class="section-label"><span>04</span><span data-i18n="sourcesLabel">DATA SOURCES</span></p>
+            <p class="section-label"><span>05</span><span data-i18n="sourcesLabel">DATA SOURCES</span></p>
             <h2 data-i18n="sourcesTitle">Start with trusted data.</h2>
           </div>
           <p data-i18n="sourcesIntro">Explore these portals to find, download and cite datasets for your own analysis.</p>
@@ -354,7 +407,7 @@
     <section class="workflow-section section-pad">
       <div class="container workflow-grid">
         <div>
-          <p class="section-label"><span>05</span><span data-i18n="workflowLabel">FROM DATA TO INSIGHT</span></p>
+          <p class="section-label"><span>06</span><span data-i18n="workflowLabel">FROM DATA TO INSIGHT</span></p>
           <h2 data-i18n="workflowTitle">A clear trail from<br>source to result.</h2>
         </div>
         <div class="workflow-steps">
@@ -369,7 +422,7 @@
     <section class="workspace-section section-pad" id="workspace">
       <div class="container workspace-grid">
         <div class="workspace-copy">
-          <p class="section-label"><span>06</span><span data-i18n="workspaceLabel">RESEARCH WORKSPACE</span></p>
+          <p class="section-label"><span>07</span><span data-i18n="workspaceLabel">RESEARCH WORKSPACE</span></p>
           <h2 data-i18n="workspaceTitle">Your next analysis<br>starts here.</h2>
           <p data-i18n="workspaceIntro">Sign in to add a bilingual analysis and upload processed figures, maps, tables or supporting data files.</p>
           <p class="privacy-note" data-i18n="privacyNote">Only the site owner can sign in. Files attached to a published analysis are publicly accessible. Do not upload private or restricted data.</p>

@@ -218,6 +218,36 @@ h1, h2, h3, h4 { font-family: "Manrope", sans-serif; }
 .ops-method-note strong { color: #405e6c; }
 .ops-method-note a { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; }
 .ops-method-note p:last-child { grid-column: 1 / -1; }
+.cyclone-section { background: #f7fafb; }
+.cyclone-watch-panel { padding: 22px; border: 1px solid var(--line); background: white; }
+.cyclone-feed-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.cyclone-feed-status { margin: 0; color: var(--navy); font-size: 12px; font-weight: 800; line-height: 1.5; }
+.cyclone-feed-updated { margin: 5px 0 0; color: var(--muted); font-size: 9px; line-height: 1.6; }
+.cyclone-feed-toolbar .button { min-height: 38px; padding: 0 13px; font-size: 10px; }
+.cyclone-feed-toolbar .button:disabled { opacity: .6; cursor: wait; }
+.cyclone-alert-list { display: grid; gap: 12px; padding-top: 16px; }
+.cyclone-feed-placeholder { margin: 0; padding: 16px; border: 1px dashed #bbd0d8; color: var(--muted); font-size: 11px; line-height: 1.7; }
+.cyclone-alert-card { padding: 17px; border: 1px solid #e3c9b2; border-left: 4px solid #c66d3d; background: #fffaf6; }
+.cyclone-alert-event { margin: 0 0 5px; color: #9c512b; font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.cyclone-alert-card h3 { margin: 0 0 8px; color: var(--navy); font-family: "Manrope", sans-serif; font-size: 16px; }
+.cyclone-alert-description { max-width: 900px; margin: 0; color: #536d79; font-size: 11px; line-height: 1.7; white-space: pre-line; }
+.cyclone-alert-card dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 18px; margin: 14px 0; }
+.cyclone-alert-card dl > div { min-width: 0; }
+.cyclone-alert-card dt { color: var(--muted); font-size: 8px; font-weight: 800; text-transform: uppercase; }
+.cyclone-alert-card dd { margin: 3px 0 0; color: var(--navy); font-size: 10px; line-height: 1.5; overflow-wrap: anywhere; }
+.cyclone-alert-card > a { color: #167c7d; font-size: 10px; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+.cyclone-disclaimer { margin: 17px 0 0; padding: 13px 15px; border-left: 3px solid #d5a35b; background: #fffaf0; color: #725d36; font-size: 10px; line-height: 1.7; }
+.cyclone-disclaimer strong { color: #60491e; }
+.cyclone-source-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.cyclone-source-card { min-width: 0; display: flex; flex-direction: column; padding: 17px; border: 1px solid var(--line); background: white; text-decoration: none; transition: border-color .2s, transform .2s; }
+.cyclone-source-card:hover { transform: translateY(-2px); border-color: var(--teal); }
+.cyclone-source-card:focus-visible { outline: 3px solid rgba(24,165,164,.35); outline-offset: 2px; }
+.cyclone-source-type { color: var(--teal); font-size: 8px; font-weight: 800; letter-spacing: .1em; }
+.cyclone-source-card h3 { margin: 12px 0 7px; color: var(--navy); font-family: "Manrope", sans-serif; font-size: 13px; }
+.cyclone-source-card p { flex: 1; margin: 0 0 15px; color: var(--muted); font-size: 10px; line-height: 1.7; }
+.cyclone-source-link { color: #167c7d; font-size: 9px; font-weight: 800; overflow-wrap: anywhere; }
+.cyclone-history-link { margin: 16px 0 0; }
+.cyclone-history-link .button { min-height: 40px; }
 .analysis-card { overflow: hidden; border: 1px solid var(--line); background: var(--white); }
 .analysis-card-body { padding: 24px; }
 .analysis-card-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 14px; color: #77909b; font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
@@ -307,6 +337,7 @@ footer { padding: 32px 0; background: #07263d; color: white; }
   .data-card { padding: 16px; }
   .source-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .source-card { min-height: 205px; }
+  .cyclone-source-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ops-scenario-panel { grid-template-columns: 1fr 1fr; }
   .ops-scenario-result { grid-column: 1 / -1; padding: 13px 0 0; border-top: 1px solid #cadde1; border-left: 0; }
   .ops-brief-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -353,6 +384,11 @@ footer { padding: 32px 0; background: #07263d; color: white; }
   .ops-brief-heading { align-items: flex-start; flex-direction: column; }
   .ops-brief-heading > p { text-align: left; }
   .ops-brief-grid { grid-template-columns: 1fr; }
+  .cyclone-feed-toolbar { align-items: flex-start; flex-direction: column; }
+  .cyclone-feed-toolbar .button { width: 100%; }
+  .cyclone-source-grid { grid-template-columns: 1fr; }
+  .cyclone-watch-panel { padding: 16px; }
+  .cyclone-alert-card dl { grid-template-columns: 1fr; }
   .ops-method-note { grid-template-columns: 1fr; }
   .ops-method-note p:last-child { grid-column: auto; }
   .source-grid { gap: 9px; }

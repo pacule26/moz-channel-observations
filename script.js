@@ -1,6 +1,6 @@
 const translations = {
   en: {
-    navHome: "Home", navOperations: "Operations", navAbout: "About", navResearch: "Research", navSources: "Data sources", navWorkspace: "Workspace", navContact: "Submit data",
+    navHome: "Home", navOperations: "Operations", navCyclones: "Cyclones", navAbout: "About", navResearch: "Research", navSources: "Data sources", navWorkspace: "Workspace", navContact: "Submit data",
     heroEyebrow: "MARINE SCIENCE · OCEAN DATA · COASTAL INSIGHT", heroTitle: "Making ocean data<br><em>matter for coasts.</em>",
     heroLead: "I’m João Pacule — an Oceanography MSc student and Marine Geology graduate exploring the ocean through real, well-documented data.",
     credentialMSc: "MSc student · Oceanography", credentialBSc: "BSc · Marine Geology", heroCta: "Explore my research", heroMore: "Meet João",
@@ -8,6 +8,25 @@ const translations = {
     aboutLabel: "ABOUT", aboutTitle: "Curiosity guided<br>by evidence.",
     aboutLead: "I’m João Pacule, currently pursuing a Master’s degree in Oceanography, with a Bachelor’s degree in Marine Geology.",
     aboutText: "Marineink Service is my space to share processed ocean and coastal data as clear, reproducible analyses. I work with satellite observations, geospatial tools and marine datasets to explore questions relevant to Mozambique’s coasts.",
+    cycloneLabel: "CYCLONE WATCH", cycloneTitle: "Cyclone watch & forecasts.", cycloneIntro: "Source-linked monitoring for Mozambique and the southwest Indian Ocean. Marineink does not generate an independent cyclone track forecast.",
+    cycloneFeedLoading: "Loading the INAM cyclone-alert snapshot…", cycloneFeedWaiting: "Waiting for the first automated source snapshot.",
+    cycloneFeedPending: "The automated INAM snapshot is waiting for its first workflow run.",
+    cycloneFeedActive: "{count} active cyclone-related INAM CAP alert(s) found in the latest feed sample.",
+    cycloneFeedNone: "No active cyclone-specific CAP alert found in the latest INAM feed sample. This is not a forecast or a guarantee of no cyclone risk.",
+    cycloneFeedPartial: "The INAM feed could not be fully checked; results may be incomplete. Verify directly with INAM.",
+    cycloneFeedStale: "This INAM snapshot is older than three hours. Check the official source for updates.",
+    cycloneFeedLoadError: "Could not load the published INAM snapshot.",
+    cycloneFeedSnapshotTime: "Snapshot retrieved {snapshot}; INAM feed published {published} (UTC).",
+    cycloneRefresh: "Reload published snapshot", cycloneDisclaimerTitle: "How to use this panel",
+    cycloneDisclaimer: "The hourly snapshot filters INAM CAP alerts for cyclone-related events. It may miss notices outside the latest feed entries; check INAM directly. RSMC La Réunion and JTWC publish the forecast bulletins and track guidance linked below. They remain the authorities for their products.",
+    cycloneUnknownTime: "time unavailable", cycloneAlertSource: "Open original INAM alert", cycloneAlertEvent: "Event", cycloneAlertSeverity: "Severity",
+    cycloneAlertUrgency: "Urgency", cycloneAlertCertainty: "Certainty", cycloneAlertAreas: "Areas",
+    cycloneAlertExpires: "Expires",
+    cycloneHistoryLink: "Open the Gezani historical case study",
+    cycloneInamType: "MOZAMBIQUE · ALERTS", cycloneInamText: "View current CAP warnings and the original alert text. The site checks the CAP feed hourly.",
+    cycloneRsmcType: "SOUTHWEST INDIAN OCEAN · RSMC", cycloneRsmcText: "Regional cyclone activity, official advisories and forecast-track information.",
+    cycloneJtwcType: "SUPPLEMENTARY · JTWC", cycloneJtwcText: "Supplementary tropical-cyclone warnings and forecast guidance; compare agency estimates and issue times.",
+    cycloneIbtracsType: "HISTORICAL · BEST TRACK", cycloneIbtracsText: "Use the multi-agency archive for retrospective track analysis, not for current forecast guidance.",
     researchLabel: "RESEARCH & ANALYSIS", researchTitle: "Evidence from the ocean.", researchIntro: "Published analyses, with their methods, source datasets and visual results.",
     gezaniEyebrow: "EVENT CASE · TROPICAL CYCLONE GEZANI", gezaniTitle: "Mozambique Channel, 8–18 February 2026",
     gezaniIntro: "A Mozambique-focused reconstruction using the NOAA IBTrACS best-track archive. The spatial domain is 30–42°E, 10–26°S; positions outside it are shown only as context.",
@@ -120,7 +139,7 @@ const translations = {
     opsChartDescription: "Hourly wave-height and 10-metre wind model guidance for seven days."
   },
   pt: {
-    navHome: "Início", navOperations: "Operação", navAbout: "Sobre", navResearch: "Pesquisa", navSources: "Fontes de dados", navWorkspace: "Área de trabalho", navContact: "Enviar dados",
+    navHome: "Início", navOperations: "Operação", navCyclones: "Ciclones", navAbout: "Sobre", navResearch: "Pesquisa", navSources: "Fontes de dados", navWorkspace: "Área de trabalho", navContact: "Enviar dados",
     heroEyebrow: "CIÊNCIA MARINHA · DADOS OCEÂNICOS · CONHECIMENTO COSTEIRO", heroTitle: "Dados oceânicos<br><em>ao serviço da costa.</em>",
     heroLead: "Sou João Pacule — estudante de mestrado em Oceanografia e licenciado em Geologia Marinha. Exploro o oceano com dados reais e bem documentados.",
     credentialMSc: "Mestrando · Oceanografia", credentialBSc: "Licenciado · Geologia Marinha", heroCta: "Explorar pesquisas", heroMore: "Conhecer João",
@@ -128,6 +147,25 @@ const translations = {
     aboutLabel: "SOBRE", aboutTitle: "Curiosidade guiada<br>pela evidência.",
     aboutLead: "Sou João Pacule, atualmente estudante de mestrado em Oceanografia e licenciado em Geologia Marinha.",
     aboutText: "Marineink Service é o meu espaço para partilhar dados oceânicos e costeiros processados em análises claras e reproduzíveis. Trabalho com observações de satélite, ferramentas geoespaciais e conjuntos de dados marinhos para explorar questões relevantes para a costa de Moçambique.",
+    cycloneLabel: "VIGILÂNCIA DE CICLONES", cycloneTitle: "Vigilância e previsões de ciclones.", cycloneIntro: "Acompanhamento com ligação às fontes oficiais para Moçambique e o sudoeste do Oceano Índico. O Marineink não gera uma previsão independente da trajetória do ciclone.",
+    cycloneFeedLoading: "A carregar o resumo de alertas de ciclones do INAM…", cycloneFeedWaiting: "À espera da primeira atualização automática da fonte.",
+    cycloneFeedPending: "O resumo automático do INAM aguarda a primeira execução do workflow.",
+    cycloneFeedActive: "Foram encontrados {count} alerta(s) CAP ativo(s) do INAM relacionado(s) com ciclones nas entradas mais recentes do feed.",
+    cycloneFeedNone: "Não foi encontrado um alerta CAP ativo especificamente relacionado com ciclones nas entradas mais recentes do feed do INAM. Isto não é uma previsão nem garante ausência de risco.",
+    cycloneFeedPartial: "Não foi possível verificar completamente o feed do INAM; os resultados podem estar incompletos. Confirme diretamente com o INAM.",
+    cycloneFeedStale: "Este resumo do INAM tem mais de três horas. Consulte a fonte oficial para atualizações.",
+    cycloneFeedLoadError: "Não foi possível carregar o resumo publicado do INAM.",
+    cycloneFeedSnapshotTime: "Resumo obtido em {snapshot}; feed do INAM publicado em {published} (UTC).",
+    cycloneRefresh: "Recarregar resumo publicado", cycloneDisclaimerTitle: "Como usar este painel",
+    cycloneDisclaimer: "O resumo horário filtra alertas CAP do INAM relacionados com ciclones. Pode não incluir avisos fora das entradas mais recentes do feed; consulte diretamente o INAM. O RSMC La Réunion e o JTWC publicam os boletins e a orientação de trajetória nas ligações abaixo e são as autoridades para os respetivos produtos.",
+    cycloneUnknownTime: "hora indisponível", cycloneAlertSource: "Abrir alerta original do INAM", cycloneAlertEvent: "Evento", cycloneAlertSeverity: "Gravidade",
+    cycloneAlertUrgency: "Urgência", cycloneAlertCertainty: "Certeza", cycloneAlertAreas: "Áreas",
+    cycloneAlertExpires: "Expira",
+    cycloneHistoryLink: "Abrir o estudo histórico do ciclone Gezani",
+    cycloneInamType: "MOÇAMBIQUE · ALERTAS", cycloneInamText: "Consulte os avisos CAP atuais e o texto original. O site verifica o feed CAP de hora a hora.",
+    cycloneRsmcType: "SUDOESTE DO OCEANO ÍNDICO · RSMC", cycloneRsmcText: "Atividade ciclónica regional, avisos oficiais e informação sobre trajetórias previstas.",
+    cycloneJtwcType: "COMPLEMENTAR · JTWC", cycloneJtwcText: "Avisos e orientação de previsão complementar; compare as estimativas das agências e as horas de emissão.",
+    cycloneIbtracsType: "HISTÓRICO · MELHOR TRAJETO", cycloneIbtracsText: "Use o arquivo multiagência para análises retrospetivas do trajeto, não como orientação de previsão atual.",
     researchLabel: "PESQUISA E ANÁLISE", researchTitle: "Evidências do oceano.", researchIntro: "Análises publicadas, com os respetivos métodos, fontes de dados e resultados visuais.",
     gezaniEyebrow: "CASO DE EVENTO · CICLONE TROPICAL GEZANI", gezaniTitle: "Canal de Moçambique, 8–18 de fevereiro de 2026",
     gezaniIntro: "Reconstrução centrada em Moçambique, baseada no arquivo de melhores trajetos NOAA IBTrACS. A área espacial é 30–42°E, 10–26°S; as posições fora dela são apenas contexto.",
@@ -245,6 +283,9 @@ const menuButton = document.querySelector(".menu-button");
 const navLinks = document.querySelector(".nav-links");
 const languageButton = document.querySelector(".language-toggle");
 let language = "en";
+let cycloneFeedSnapshot = null;
+let cycloneFeedError = "";
+let cycloneFeedLoading = false;
 let client = null;
 let session = null;
 let backendProblem = "";
@@ -276,6 +317,173 @@ function t(key) {
   return translations[language][key] || translations.en[key] || key;
 }
 
+function formatCycloneUtc(value) {
+  const date = new Date(value);
+  if (!Number.isFinite(date.getTime())) return t("cycloneUnknownTime");
+  return `${new Intl.DateTimeFormat(language === "pt" ? "pt-PT" : "en-GB", {
+    dateStyle: "medium",
+    timeStyle: "short",
+    timeZone: "UTC"
+  }).format(date)} UTC`;
+}
+
+function safeInamAlertUrl(value) {
+  try {
+    const url = new URL(value);
+    if (url.protocol === "https:" && url.hostname === "inam.gov.mz") return url.href;
+  } catch {
+    return "";
+  }
+  return "";
+}
+
+function appendAlertDetail(list, labelKey, value) {
+  if (typeof value !== "string" || !value.trim()) return;
+  const row = document.createElement("div");
+  const term = document.createElement("dt");
+  const description = document.createElement("dd");
+  term.textContent = t(labelKey);
+  description.textContent = value.trim().slice(0, 500);
+  row.append(term, description);
+  list.append(row);
+}
+
+function createCycloneAlertCard(alert) {
+  const article = document.createElement("article");
+  article.className = "cyclone-alert-card";
+
+  const event = document.createElement("p");
+  event.className = "cyclone-alert-event";
+  event.textContent = alert.event || "INAM CAP";
+  article.append(event);
+
+  const heading = document.createElement("h3");
+  heading.textContent = alert.headline || alert.title || alert.event || "INAM CAP alert";
+  article.append(heading);
+
+  if (alert.description) {
+    const description = document.createElement("p");
+    description.className = "cyclone-alert-description";
+    description.textContent = alert.description.slice(0, 1800);
+    article.append(description);
+  }
+
+  const details = document.createElement("dl");
+  appendAlertDetail(details, "cycloneAlertSeverity", alert.severity);
+  appendAlertDetail(details, "cycloneAlertUrgency", alert.urgency);
+  appendAlertDetail(details, "cycloneAlertCertainty", alert.certainty);
+  appendAlertDetail(details, "cycloneAlertAreas", Array.isArray(alert.areas) ? alert.areas.join(", ") : "");
+  appendAlertDetail(details, "cycloneAlertExpires", alert.expires ? formatCycloneUtc(alert.expires) : "");
+  if (details.childElementCount) article.append(details);
+
+  const linkUrl = safeInamAlertUrl(alert.web_url);
+  if (linkUrl) {
+    const link = document.createElement("a");
+    link.href = linkUrl;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = t("cycloneAlertSource");
+    article.append(link);
+  }
+  return article;
+}
+
+function renderCycloneWatch() {
+  const status = document.getElementById("cyclone-feed-status");
+  const updated = document.getElementById("cyclone-feed-updated");
+  const list = document.getElementById("cyclone-alert-list");
+  const refresh = document.getElementById("cyclone-refresh");
+  if (!status || !updated || !list || !refresh) return;
+
+  refresh.disabled = cycloneFeedLoading;
+  list.replaceChildren();
+
+  if (cycloneFeedLoading && !cycloneFeedSnapshot) {
+    status.textContent = t("cycloneFeedLoading");
+    updated.textContent = t("cycloneFeedWaiting");
+    return;
+  }
+
+  if (!cycloneFeedSnapshot) {
+    status.textContent = t("cycloneFeedLoadError");
+    updated.textContent = cycloneFeedError || t("cycloneFeedWaiting");
+    const message = document.createElement("p");
+    message.className = "cyclone-feed-placeholder";
+    message.textContent = t("cycloneFeedLoadError");
+    list.append(message);
+    return;
+  }
+
+  const alerts = cycloneFeedSnapshot.alerts;
+  const fetchedAt = Date.parse(cycloneFeedSnapshot.fetched_at || "");
+  const stale = !Number.isFinite(fetchedAt) || Date.now() - fetchedAt > 3 * 60 * 60 * 1000;
+  const statusCode = cycloneFeedSnapshot.status;
+
+  if (statusCode === "pending") {
+    status.textContent = t("cycloneFeedPending");
+  } else if (cycloneFeedError) {
+    status.textContent = t("cycloneFeedLoadError");
+  } else if (stale) {
+    status.textContent = t("cycloneFeedStale");
+  } else if (statusCode === "partial") {
+    status.textContent = t("cycloneFeedPartial");
+  } else if (alerts.length) {
+    status.textContent = t("cycloneFeedActive").replace("{count}", String(alerts.length));
+  } else {
+    status.textContent = t("cycloneFeedNone");
+  }
+
+  if (cycloneFeedSnapshot.fetched_at) {
+    const published = cycloneFeedSnapshot.feed_updated_at
+      ? formatCycloneUtc(cycloneFeedSnapshot.feed_updated_at)
+      : t("cycloneUnknownTime");
+    updated.textContent = t("cycloneFeedSnapshotTime")
+      .replace("{snapshot}", formatCycloneUtc(cycloneFeedSnapshot.fetched_at))
+      .replace("{published}", published);
+    if (cycloneFeedError) updated.textContent += ` ${cycloneFeedError}`;
+  } else {
+    updated.textContent = cycloneFeedError || t("cycloneFeedWaiting");
+  }
+
+  if (alerts.length) {
+    alerts.forEach(alert => list.append(createCycloneAlertCard(alert)));
+  } else {
+    const empty = document.createElement("p");
+    empty.className = "cyclone-feed-placeholder";
+    if (statusCode === "pending") empty.textContent = t("cycloneFeedPending");
+    else if (statusCode === "partial") empty.textContent = t("cycloneFeedPartial");
+    else if (stale) empty.textContent = t("cycloneFeedStale");
+    else empty.textContent = t("cycloneFeedNone");
+    list.append(empty);
+  }
+}
+
+async function loadCycloneFeed() {
+  if (cycloneFeedLoading) return;
+  cycloneFeedLoading = true;
+  cycloneFeedError = "";
+  renderCycloneWatch();
+  const refresh = document.getElementById("cyclone-refresh");
+
+  try {
+    const url = new URL("./data/cyclone-watch.json", window.location.href);
+    url.searchParams.set("refresh", String(Date.now()));
+    const response = await fetch(url, { cache: "no-store" });
+    if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
+    const snapshot = await response.json();
+    if (!snapshot || !["pending", "ok", "partial"].includes(snapshot.status) || !Array.isArray(snapshot.alerts)) {
+      throw new Error("The published INAM snapshot has an unexpected format.");
+    }
+    cycloneFeedSnapshot = snapshot;
+  } catch (error) {
+    cycloneFeedError = error instanceof Error ? error.message : String(error);
+  } finally {
+    cycloneFeedLoading = false;
+    refresh.disabled = false;
+    renderCycloneWatch();
+  }
+}
+
 function setLanguage(nextLanguage) {
   language = nextLanguage;
   document.documentElement.lang = language;
@@ -292,6 +500,7 @@ function setLanguage(nextLanguage) {
   renderOwnerAnalyses();
   renderOperationalDashboard();
   renderOperationalStatus();
+  renderCycloneWatch();
 }
 
 function updateBackendStatus() {
@@ -1123,6 +1332,7 @@ navLinks.querySelectorAll("a").forEach(link => {
   });
 });
 languageButton.addEventListener("click", () => setLanguage(language === "en" ? "pt" : "en"));
+document.getElementById("cyclone-refresh").addEventListener("click", loadCycloneFeed);
 loginForm.addEventListener("submit", async event => {
   event.preventDefault();
   if (!client) {
@@ -1167,7 +1377,9 @@ document.getElementById("scenario-wind").addEventListener("input", () => {
 initializeBackend();
 setLanguage("en");
 loadOperationalData();
+loadCycloneFeed();
 window.setInterval(loadOperationalData, 30 * 60 * 1000);
+window.setInterval(loadCycloneFeed, 15 * 60 * 1000);
 if (client) {
   client.auth.getSession().then(({ data, error }) => {
     if (error) {

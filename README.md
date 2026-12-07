@@ -47,6 +47,15 @@ The public site is deployed from `main` / `/(root)` using GitHub Pages:
 
 The site also links to Copernicus Climate Data Store, NASA Earthdata, Copernicus Marine and USGS EarthExplorer. Check each portal's access requirements and licence, and cite the exact product, version, time period and retrieval date in every analysis.
 
+## Cyclone watch and official forecasts
+
+- The site reads the public [INAM CAP RSS feed](https://inam.gov.mz/api/cap/rss.xml) through a GitHub Actions workflow once per hour. The workflow downloads CAP XML for up to the 30 newest feed entries and includes only `Actual` `Alert`/`Update` messages that are unexpired and whose event text identifies a cyclone. CAP cancellations remove referenced alerts. The workflow writes only `data/cyclone-watch.json`.
+- The website reload button refreshes the latest published JSON snapshot; it does not force an immediate INAM request. GitHub's scheduled runs may be delayed. The panel marks snapshots older than three hours as stale and links to the INAM alerts portal for immediate verification.
+- To enable the workflow, upload `.github/workflows/update-cyclone-feed.yml`, `scripts/update-cyclone-feed.ps1` and `data/cyclone-watch.json` to the repository's `main` branch. In **Settings > Actions > General > Workflow permissions**, allow read/write access so the workflow can commit changes to the snapshot. The workflow runs on upload, hourly, or manually from **Actions > Update cyclone watch feed > Run workflow**.
+- The INAM CAP list is a filtered alert snapshot, not an independent forecast, and its feed may omit older still-valid notices. A zero-alert result does not mean there is no cyclone risk. Confirm current warnings directly with INAM.
+- The RSMC La Réunion / Météo-France and JTWC buttons open their official forecast pages. Their content is not scraped or rewritten because the sites do not permit cross-origin browser access; compare each agency's issue time, forecast period and wind scale. The site does not issue or modify an official warning.
+- NOAA NCEI IBTrACS is used for historical best-track review only, not for current forecast guidance.
+
 ## Gezani study case
 
 The research section includes a Mozambique-focused best-track plot for 8–18 February 2026. Its display bounds are 30–42°E and 10–26°S; positions outside those bounds are intentionally clipped. The study references Beira, Inhambane/Tofo, Xai-Xai and Maputo, with 1–28 February as the data context period.
@@ -58,4 +67,4 @@ The research section includes a Mozambique-focused best-track plot for 8–18 Fe
 - Candidate ocean-colour dataset: [NOAA CoastWatch DINEOF VIIRS/OLCI daily chlorophyll-a](https://coastwatch.noaa.gov/erddap/info/noaacwNPPN20S3ASCIDINEOF2kmDaily/index.html), a global 2 km gap-filled product. Gap-filling can smooth short-lived features.
 - Candidate wave verification: [Copernicus ERA5 single levels](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=download#manage-licences). Record the selected wave variable and product metadata before interpreting the reported 16 February peak.
 
-The site currently publishes only the IBTrACS track diagnostics. SST, current and chlorophyll values, maps and event composites have not yet been calculated from these products and are intentionally not reported. The 16 February wave peak remains a separate reported result pending verification; it is not inferred from the cyclone track.
+For the Gezani case, only the IBTrACS track diagnostics are published. SST, current and chlorophyll values, maps and event composites have not yet been calculated from these products and are intentionally not reported. The 16 February wave peak remains a separate reported result pending verification; it is not inferred from the cyclone track.
