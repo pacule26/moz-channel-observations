@@ -25,6 +25,7 @@
       </button>
       <div class="nav-links">
         <a href="#home" data-i18n="navHome">Home</a>
+        <a href="#operations" data-i18n="navOperations">Operations</a>
         <a href="#about" data-i18n="navAbout">About</a>
         <a href="#research" data-i18n="navResearch">Research</a>
         <a href="#sources" data-i18n="navSources">Data sources</a>
@@ -79,10 +80,89 @@
   </header>
 
   <main>
+    <section class="operations-section section-pad" id="operations">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-label"><span>01</span><span data-i18n="opsLabel">OPERATIONAL OCEANOGRAPHY</span></p>
+            <h2 data-i18n="opsTitle">Mozambique Channel<br>operational picture.</h2>
+          </div>
+          <p data-i18n="opsIntro">A regional screening built from current marine and weather model guidance for Nacala, Beira and Maputo.</p>
+        </div>
+        <div class="ops-toolbar">
+          <p id="ops-status" class="ops-status" role="status" aria-live="polite" data-i18n="opsLoading">Loading live model guidance…</p>
+          <div class="ops-toolbar-actions">
+            <span id="ops-updated" class="ops-updated" data-i18n="opsNotUpdated">Waiting for data</span>
+            <button id="ops-refresh" class="button button-outline" type="button" data-i18n="opsRefresh">Refresh data</button>
+          </div>
+        </div>
+        <div id="ops-locations" class="ops-location-grid" aria-live="polite">
+          <div class="ops-loading" data-i18n="opsLoading">Loading live model guidance…</div>
+        </div>
+        <div class="ops-detail-grid">
+          <section class="ops-panel ops-forecast-panel" aria-labelledby="ops-selected-location">
+            <div class="ops-panel-heading">
+              <div>
+                <p class="ops-kicker" data-i18n="opsSevenDay">SEVEN-DAY OUTLOOK</p>
+                <h3 id="ops-selected-location" data-i18n="opsSelectLocation">Select a coastal location</h3>
+              </div>
+              <span id="ops-grid-coordinate" class="ops-coordinate"></span>
+            </div>
+            <div id="ops-chart" class="ops-chart" role="img" aria-label="Seven-day model forecast for wave height and wind"></div>
+            <div class="ops-chart-legend">
+              <span><i class="legend-wave"></i><span data-i18n="opsWaveHeight">Significant wave height (m)</span></span>
+              <span><i class="legend-wind"></i><span data-i18n="opsWindSpeed">Wind at 10 m (km/h)</span></span>
+            </div>
+            <p id="ops-process-summary" class="ops-process-summary"></p>
+          </section>
+          <aside class="ops-panel ops-risk-panel" aria-labelledby="ops-risk-heading">
+            <p class="ops-kicker" data-i18n="opsRiskScreen">72-HOUR RISK SCREEN</p>
+            <div class="ops-risk-heading">
+              <h3 id="ops-risk-heading" data-i18n="opsAwaiting">Awaiting data</h3>
+              <span id="ops-risk-badge" class="risk-badge risk-unknown" data-i18n="opsNoAssessment">NO ASSESSMENT</span>
+            </div>
+            <p id="ops-risk-summary" class="ops-risk-summary" data-i18n="opsRiskWaiting">A screening will be shown when forecast data are available.</p>
+            <div id="ops-risk-components" class="ops-risk-components"></div>
+            <div class="ops-recommendation">
+              <strong data-i18n="opsRecommendation">Decision support</strong>
+              <p id="ops-recommendation-text" data-i18n="opsRecommendationWaiting">Use local observations and official notices before taking action.</p>
+            </div>
+          </aside>
+        </div>
+        <section class="ops-scenario-panel" aria-labelledby="ops-scenario-title">
+          <div class="ops-scenario-copy">
+            <p class="ops-kicker" data-i18n="opsScenarioKicker">WHAT-IF STRESS TEST</p>
+            <h3 id="ops-scenario-title" data-i18n="opsScenarioTitle">Explore a more energetic sea state.</h3>
+            <p data-i18n="opsScenarioIntro">Apply transparent increases to the selected location’s next-72-hour wind and wave peaks. This is a sensitivity test, not a forecast.</p>
+          </div>
+          <div class="ops-scenario-controls">
+            <label for="scenario-wave"><span data-i18n="opsWaveIncrease">Wave-height increase</span><output id="scenario-wave-value">+0%</output></label>
+            <input id="scenario-wave" type="range" min="0" max="50" step="10" value="0">
+            <label for="scenario-wind"><span data-i18n="opsWindIncrease">Wind-speed increase</span><output id="scenario-wind-value">+0%</output></label>
+            <input id="scenario-wind" type="range" min="0" max="50" step="10" value="0">
+          </div>
+          <div class="ops-scenario-result">
+            <span data-i18n="opsScenarioOutcome">Scenario screening</span>
+            <strong id="ops-scenario-outcome" data-i18n="opsScenarioWaiting">Waiting for selected location</strong>
+            <p id="ops-scenario-detail"></p>
+          </div>
+        </section>
+        <div class="ops-method-note">
+          <p><strong data-i18n="opsDataNoteTitle">Data and limitations</strong> <span data-i18n="opsDataNote">Marine model nowcasts and forecasts are not direct buoy observations. Wave/current/sea-level coastal accuracy is limited; sea level includes tides and is not storm surge. Use the nearest valid grid coordinates shown above.</span></p>
+          <p><strong data-i18n="opsRiskMethodTitle">Risk method</strong> <span data-i18n="opsRiskMethod">Indicative screening bands only: elevated at waves ≥1.25 m or wind ≥25 km/h or gusts ≥35 km/h; high at waves ≥2.5 m or wind ≥40 km/h or gusts ≥55 km/h. These are not locally calibrated thresholds or official warnings. Forecast confidence decreases with lead time; no probability is implied.</span></p>
+          <p><strong data-i18n="opsSourcesTitle">Integrated sources</strong>
+            <a href="https://open-meteo.com/en/docs/marine-weather-api" target="_blank" rel="noopener">Open-Meteo Marine API</a> ·
+            <a href="https://open-meteo.com/en/docs" target="_blank" rel="noopener">Open-Meteo Weather API</a> ·
+            <a href="https://open-meteo.com/en/licence" target="_blank" rel="noopener">CC BY 4.0 attribution</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
     <section class="about-section section-pad" id="about">
       <div class="container about-grid">
         <div>
-          <p class="section-label"><span>01</span><span data-i18n="aboutLabel">ABOUT</span></p>
+          <p class="section-label"><span>02</span><span data-i18n="aboutLabel">ABOUT</span></p>
           <h2 data-i18n="aboutTitle">Curiosity guided<br>by evidence.</h2>
         </div>
         <div class="about-copy">
@@ -97,7 +177,7 @@
       <div class="container">
         <div class="section-heading">
           <div>
-            <p class="section-label"><span>02</span><span data-i18n="researchLabel">RESEARCH & ANALYSIS</span></p>
+            <p class="section-label"><span>03</span><span data-i18n="researchLabel">RESEARCH & ANALYSIS</span></p>
             <h2 data-i18n="researchTitle">Evidence from the ocean.</h2>
           </div>
           <p data-i18n="researchIntro">Published analyses, with their methods, source datasets and visual results.</p>
@@ -116,7 +196,7 @@
       <div class="container">
         <div class="section-heading">
           <div>
-            <p class="section-label"><span>03</span><span data-i18n="sourcesLabel">DATA SOURCES</span></p>
+            <p class="section-label"><span>04</span><span data-i18n="sourcesLabel">DATA SOURCES</span></p>
             <h2 data-i18n="sourcesTitle">Start with trusted data.</h2>
           </div>
           <p data-i18n="sourcesIntro">Explore these portals to find, download and cite datasets for your own analysis.</p>
@@ -154,7 +234,7 @@
     <section class="workflow-section section-pad">
       <div class="container workflow-grid">
         <div>
-          <p class="section-label"><span>04</span><span data-i18n="workflowLabel">FROM DATA TO INSIGHT</span></p>
+          <p class="section-label"><span>05</span><span data-i18n="workflowLabel">FROM DATA TO INSIGHT</span></p>
           <h2 data-i18n="workflowTitle">A clear trail from<br>source to result.</h2>
         </div>
         <div class="workflow-steps">
@@ -169,7 +249,7 @@
     <section class="workspace-section section-pad" id="workspace">
       <div class="container workspace-grid">
         <div class="workspace-copy">
-          <p class="section-label"><span>05</span><span data-i18n="workspaceLabel">RESEARCH WORKSPACE</span></p>
+          <p class="section-label"><span>06</span><span data-i18n="workspaceLabel">RESEARCH WORKSPACE</span></p>
           <h2 data-i18n="workspaceTitle">Your next analysis<br>starts here.</h2>
           <p data-i18n="workspaceIntro">Sign in to add a bilingual analysis and upload processed figures, maps, tables or supporting data files.</p>
           <p class="privacy-note" data-i18n="privacyNote">Only the site owner can sign in. Files attached to a published analysis are publicly accessible. Do not upload private or restricted data.</p>

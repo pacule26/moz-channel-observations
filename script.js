@@ -1,6 +1,6 @@
 const translations = {
   en: {
-    navHome: "Home", navAbout: "About", navResearch: "Research", navSources: "Data sources", navWorkspace: "Workspace", navContact: "Submit data",
+    navHome: "Home", navOperations: "Operations", navAbout: "About", navResearch: "Research", navSources: "Data sources", navWorkspace: "Workspace", navContact: "Submit data",
     heroEyebrow: "MARINE SCIENCE · OCEAN DATA · COASTAL INSIGHT", heroTitle: "Making ocean data<br><em>matter for coasts.</em>",
     heroLead: "I’m João Pacule — an Oceanography MSc student and Marine Geology graduate exploring the ocean through real, well-documented data.",
     credentialMSc: "MSc student · Oceanography", credentialBSc: "BSc · Marine Geology", heroCta: "Explore my research", heroMore: "Meet João",
@@ -46,10 +46,41 @@ const translations = {
     deleteError: "Could not delete analysis: ", fileLimitError: "Choose no more than 8 files, including files already attached.",
     fileTypeError: "One or more files have an unsupported file type.", fileSizeError: "Each file must be 50 MB or smaller.",
     secureUrlError: "The dataset link must use HTTPS.", chooseFilesError: "Please select a supported file before saving.",
-    uploading: "Uploading files and saving analysis…", signInProgress: "Signing in…"
+    uploading: "Uploading files and saving analysis…", signInProgress: "Signing in…",
+    opsLabel: "OPERATIONAL OCEANOGRAPHY", opsTitle: "Mozambique Channel<br>operational picture.",
+    opsIntro: "A regional screening built from current marine and weather model guidance for Nacala, Beira and Maputo.",
+    opsLoading: "Loading live model guidance…", opsNotUpdated: "Waiting for data", opsRefresh: "Refresh data",
+    opsSevenDay: "SEVEN-DAY OUTLOOK", opsSelectLocation: "Select a coastal location", opsWaveHeight: "Significant wave height (m)",
+    opsWindSpeed: "Wind at 10 m (km/h)", opsRiskScreen: "72-HOUR RISK SCREEN", opsAwaiting: "Awaiting data",
+    opsNoAssessment: "NO ASSESSMENT", opsRiskWaiting: "A screening will be shown when forecast data are available.",
+    opsRecommendation: "Decision support", opsRecommendationWaiting: "Use local observations and official notices before taking action.",
+    opsScenarioKicker: "WHAT-IF STRESS TEST", opsScenarioTitle: "Explore a more energetic sea state.",
+    opsScenarioIntro: "Apply transparent increases to the selected location’s next-72-hour wind and wave peaks. This is a sensitivity test, not a forecast.",
+    opsWaveIncrease: "Wave-height increase", opsWindIncrease: "Wind-speed increase", opsScenarioOutcome: "Scenario screening",
+    opsScenarioWaiting: "Waiting for selected location", opsDataNoteTitle: "Data and limitations",
+    opsDataNote: "Marine model nowcasts and forecasts are not direct buoy observations. Wave/current/sea-level coastal accuracy is limited; sea level includes tides and is not storm surge. Use the nearest valid grid coordinates shown above.",
+    opsRiskMethodTitle: "Risk method",
+    opsRiskMethod: "Indicative screening bands only: elevated at waves ≥1.25 m or wind ≥25 km/h or gusts ≥35 km/h; high at waves ≥2.5 m or wind ≥40 km/h or gusts ≥55 km/h. These are not locally calibrated thresholds or official warnings. Treat 0–48 h as near-term guidance, days 3–5 cautiously and beyond day 5 as scenario context only; no calibrated probability is implied.",
+    opsSourcesTitle: "Integrated sources", opsLoaded: "Model guidance loaded for {count} of 3 locations.",
+    opsPartial: "Partial data: {message}", opsFailed: "Could not load operational data: {message}",
+    opsLastModelTime: "Model time: {time}", opsNoData: "No current value",
+    opsModelNowcast: "MODEL NOWCAST", opsWaveShort: "Waves", opsWindShort: "10 m wind", opsSstShort: "Sea temperature",
+    opsCurrentShort: "Surface current", opsNoForecast: "Forecast unavailable", opsMarineGrid: "Marine grid", opsWeatherGrid: "Weather grid",
+    opsPeak72: "Next 72 h forecast peak", opsRiskLow: "LOW", opsRiskModerate: "MODERATE", opsRiskHigh: "HIGH",
+    opsRiskUnknown: "UNKNOWN", opsWavePeak: "Wave peak", opsWindPeak: "10 m wind peak", opsGustPeak: "Wind gust peak",
+    opsSeaLevel: "Sea level incl. tide", opsRainChance: "Rain probability (context)",
+    opsSstRange: "Modelled sea-surface temperature differs by {range} °C across the available sites; this is a spatial contrast, not an anomaly.",
+    opsRecHigh: "Elevated modelled conditions: check official marine warnings and port notices. Defer small-craft activity if local authorities advise; confirm with local observations.",
+    opsRecModerate: "Reassess before departure, check local observations and official notices, and update this forecast close to the operation.",
+    opsRecLow: "Within this dashboard’s indicative screening bands. Continue checking local observations and official marine notices.",
+    opsScenarioSame: "Scenario remains {risk} (baseline {base}).",
+    opsScenarioChanged: "Scenario moves from {base} to {risk}. This is a deterministic stress test, not a probability.",
+    opsScenarioMetrics: "Stress peaks: waves {wave} m · wind {wind} km/h · gusts {gust} km/h.",
+    stationNacala: "Nacala", stationBeira: "Beira", stationMaputo: "Maputo",
+    opsChartDescription: "Hourly wave-height and 10-metre wind model guidance for seven days."
   },
   pt: {
-    navHome: "Início", navAbout: "Sobre", navResearch: "Pesquisa", navSources: "Fontes de dados", navWorkspace: "Área de trabalho", navContact: "Enviar dados",
+    navHome: "Início", navOperations: "Operação", navAbout: "Sobre", navResearch: "Pesquisa", navSources: "Fontes de dados", navWorkspace: "Área de trabalho", navContact: "Enviar dados",
     heroEyebrow: "CIÊNCIA MARINHA · DADOS OCEÂNICOS · CONHECIMENTO COSTEIRO", heroTitle: "Dados oceânicos<br><em>ao serviço da costa.</em>",
     heroLead: "Sou João Pacule — estudante de mestrado em Oceanografia e licenciado em Geologia Marinha. Exploro o oceano com dados reais e bem documentados.",
     credentialMSc: "Mestrando · Oceanografia", credentialBSc: "Licenciado · Geologia Marinha", heroCta: "Explorar pesquisas", heroMore: "Conhecer João",
@@ -95,7 +126,38 @@ const translations = {
     deleteError: "Não foi possível apagar a análise: ", fileLimitError: "Escolha até 8 ficheiros, incluindo os anexos existentes.",
     fileTypeError: "Um ou mais ficheiros têm um formato não permitido.", fileSizeError: "Cada ficheiro deve ter no máximo 50 MB.",
     secureUrlError: "O link dos dados tem de usar HTTPS.", chooseFilesError: "Selecione um ficheiro permitido antes de guardar.",
-    uploading: "A carregar ficheiros e a guardar a análise…", signInProgress: "A iniciar sessão…"
+    uploading: "A carregar ficheiros e a guardar a análise…", signInProgress: "A iniciar sessão…",
+    opsLabel: "OCEANOGRAFIA OPERACIONAL", opsTitle: "Canal de Moçambique<br>quadro operacional.",
+    opsIntro: "Triagem regional com orientação atual de modelos marinhos e meteorológicos para Nacala, Beira e Maputo.",
+    opsLoading: "A carregar dados dos modelos…", opsNotUpdated: "À espera de dados", opsRefresh: "Atualizar dados",
+    opsSevenDay: "PREVISÃO A SETE DIAS", opsSelectLocation: "Selecione uma localização costeira", opsWaveHeight: "Altura significativa das ondas (m)",
+    opsWindSpeed: "Vento a 10 m (km/h)", opsRiskScreen: "TRIAGEM DE RISCO · 72 HORAS", opsAwaiting: "À espera de dados",
+    opsNoAssessment: "SEM AVALIAÇÃO", opsRiskWaiting: "A triagem será apresentada quando os dados de previsão estiverem disponíveis.",
+    opsRecommendation: "Apoio à decisão", opsRecommendationWaiting: "Consulte observações locais e avisos oficiais antes de agir.",
+    opsScenarioKicker: "TESTE DE CENÁRIO", opsScenarioTitle: "Explore um estado do mar mais energético.",
+    opsScenarioIntro: "Aplique aumentos transparentes aos picos previstos de vento e ondas nas próximas 72 horas. É um teste de sensibilidade, não uma previsão.",
+    opsWaveIncrease: "Aumento da altura das ondas", opsWindIncrease: "Aumento da velocidade do vento", opsScenarioOutcome: "Triagem do cenário",
+    opsScenarioWaiting: "À espera da localização selecionada", opsDataNoteTitle: "Dados e limitações",
+    opsDataNote: "As estimativas e previsões dos modelos marinhos não são observações diretas de boias. A precisão costeira de ondas/correntes/nível do mar é limitada; o nível inclui maré e não é sobre-elevação de tempestade. Consulte as coordenadas da grelha mais próxima.",
+    opsRiskMethodTitle: "Método de risco",
+    opsRiskMethod: "Apenas bandas indicativas: atenção elevada com ondas ≥1,25 m ou vento ≥25 km/h ou rajadas ≥35 km/h; alta com ondas ≥2,5 m ou vento ≥40 km/h ou rajadas ≥55 km/h. Não são limites calibrados localmente nem avisos oficiais. Trate 0–48 h como orientação de curto prazo, os dias 3–5 com cautela e além do dia 5 apenas como contexto de cenário; não se indica probabilidade calibrada.",
+    opsSourcesTitle: "Fontes integradas", opsLoaded: "Orientação dos modelos carregada para {count} de 3 locais.",
+    opsPartial: "Dados parciais: {message}", opsFailed: "Não foi possível carregar os dados operacionais: {message}",
+    opsLastModelTime: "Hora do modelo: {time}", opsNoData: "Sem valor atual",
+    opsModelNowcast: "ESTIMATIVA DO MODELO", opsWaveShort: "Ondas", opsWindShort: "Vento a 10 m", opsSstShort: "Temperatura do mar",
+    opsCurrentShort: "Corrente à superfície", opsNoForecast: "Previsão indisponível", opsMarineGrid: "Grelha marinha", opsWeatherGrid: "Grelha meteorológica",
+    opsPeak72: "Pico previsto nas próximas 72 h", opsRiskLow: "BAIXO", opsRiskModerate: "MODERADO", opsRiskHigh: "ELEVADO",
+    opsRiskUnknown: "DESCONHECIDO", opsWavePeak: "Pico de ondas", opsWindPeak: "Pico de vento a 10 m", opsGustPeak: "Pico de rajada",
+    opsSeaLevel: "Nível do mar incl. maré", opsRainChance: "Probabilidade de chuva (contexto)",
+    opsSstRange: "A temperatura superficial do mar modelada difere {range} °C entre os locais disponíveis; é um contraste espacial, não uma anomalia.",
+    opsRecHigh: "Condições modeladas elevadas: consulte avisos marítimos oficiais e da autoridade portuária. Adie atividade de pequenas embarcações se recomendado pelas autoridades locais; confirme com observações locais.",
+    opsRecModerate: "Reavalie antes da saída, consulte observações locais e avisos oficiais e atualize a previsão perto da operação.",
+    opsRecLow: "Dentro das bandas indicativas deste painel. Continue a acompanhar observações locais e avisos marítimos oficiais.",
+    opsScenarioSame: "O cenário mantém-se {risk} (base {base}).",
+    opsScenarioChanged: "O cenário passa de {base} para {risk}. É um teste determinístico de stress, não uma probabilidade.",
+    opsScenarioMetrics: "Picos no cenário: ondas {wave} m · vento {wind} km/h · rajadas {gust} km/h.",
+    stationNacala: "Nacala", stationBeira: "Beira", stationMaputo: "Maputo",
+    opsChartDescription: "Orientação horária do modelo para ondas e vento a 10 m durante sete dias."
   }
 };
 
@@ -110,6 +172,18 @@ let backendProblemDetail = "";
 let analysisBeingEdited = null;
 let existingAssets = [];
 let ownerRows = [];
+const operationalLocations = [
+  { id: "nacala", nameKey: "stationNacala", latitude: -14.54, longitude: 40.67 },
+  { id: "beira", nameKey: "stationBeira", latitude: -19.84, longitude: 34.84 },
+  { id: "maputo", nameKey: "stationMaputo", latitude: -25.97, longitude: 32.58 }
+];
+const operationalData = new Map();
+let selectedOperationalLocation = "beira";
+let operationalLoadInProgress = false;
+let operationalStatusMode = "loading";
+let operationalStatusDetail = "";
+let operationalSuccessCount = 0;
+let operationalModelTime = "";
 
 const backendStatus = document.getElementById("backend-status");
 const loginForm = document.getElementById("login-form");
@@ -136,6 +210,8 @@ function setLanguage(nextLanguage) {
   updateBackendStatus();
   renderPublicAnalyses();
   renderOwnerAnalyses();
+  renderOperationalDashboard();
+  renderOperationalStatus();
 }
 
 function updateBackendStatus() {
@@ -403,6 +479,393 @@ function contentTypeFor(file) {
   return types[extension] || file.type;
 }
 
+function interpolateTranslation(key, values) {
+  return t(key).replace(/\{(\w+)\}/g, (_match, name) => values[name] ?? "");
+}
+
+function formatOperationalNumber(value, digits = 1) {
+  if (!Number.isFinite(value)) return "—";
+  return new Intl.NumberFormat(language === "pt" ? "pt-PT" : "en-GB", {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits
+  }).format(value);
+}
+
+function formatOperationalTime(value) {
+  if (!value) return t("opsNoData");
+  const timestamp = Date.parse(value.endsWith("Z") ? value : `${value}Z`);
+  if (!Number.isFinite(timestamp)) return value;
+  return new Intl.DateTimeFormat(language === "pt" ? "pt-PT" : "en-GB", {
+    timeZone: "Africa/Maputo",
+    dateStyle: "medium",
+    timeStyle: "short"
+  }).format(timestamp);
+}
+
+function formatGridCoordinate(value, positive, negative) {
+  if (!Number.isFinite(value)) return "—";
+  return `${formatOperationalNumber(Math.abs(value), 2)}°${value < 0 ? negative : positive}`;
+}
+
+function formatOperationalGridCoordinates(data) {
+  const marineGrid = `${formatGridCoordinate(data.marine.latitude, "N", "S")}, ${formatGridCoordinate(data.marine.longitude, "E", "W")}`;
+  const weatherGrid = `${formatGridCoordinate(data.weather.latitude, "N", "S")}, ${formatGridCoordinate(data.weather.longitude, "E", "W")}`;
+  return `${t("opsMarineGrid")}: ${marineGrid} · ${t("opsWeatherGrid")}: ${weatherGrid}`;
+}
+
+function getForecastPeaks(data, hours = 72) {
+  if (!data || !data.marine.current || !data.weather.current) return null;
+  const marineStart = Date.parse(`${data.marine.current.time}Z`);
+  const weatherStart = Date.parse(`${data.weather.current.time}Z`);
+  if (!Number.isFinite(marineStart) || !Number.isFinite(weatherStart)) return null;
+  const limit = Math.max(marineStart, weatherStart) + hours * 60 * 60 * 1000;
+
+  function peak(times, values, start) {
+    if (!Array.isArray(times) || !Array.isArray(values)) return null;
+    let result = null;
+    for (let index = 0; index < Math.min(times.length, values.length); index += 1) {
+      const timestamp = Date.parse(`${times[index]}Z`);
+      const value = values[index];
+      if (timestamp >= start && timestamp <= limit && Number.isFinite(value) && (!result || value > result.value)) {
+        result = { value, time: times[index] };
+      }
+    }
+    return result;
+  }
+
+  const wave = peak(data.marine.hourly.time, data.marine.hourly.wave_height, marineStart);
+  const wind = peak(data.weather.hourly.time, data.weather.hourly.wind_speed_10m, weatherStart);
+  const gust = peak(data.weather.hourly.time, data.weather.hourly.wind_gusts_10m, weatherStart);
+  const rain = peak(data.weather.hourly.time, data.weather.hourly.precipitation_probability, weatherStart);
+  return { wave, wind, gust, rain };
+}
+
+function classifyOperationalRisk(peaks) {
+  if (!peaks || !peaks.wave || !peaks.wind || !peaks.gust) return "unknown";
+  if (peaks.wave.value >= 2.5 || peaks.wind.value >= 40 || peaks.gust.value >= 55) return "high";
+  if (peaks.wave.value >= 1.25 || peaks.wind.value >= 25 || peaks.gust.value >= 35) return "moderate";
+  return "low";
+}
+
+function riskLabel(risk) {
+  return t(`opsRisk${risk.charAt(0).toUpperCase()}${risk.slice(1)}`);
+}
+
+function createOperationalMetric(label, value) {
+  const metric = makeElement("div", "ops-metric");
+  metric.append(makeElement("span", "", label), makeElement("strong", "", value));
+  return metric;
+}
+
+function createRiskComponent(label, value) {
+  const row = makeElement("div", "ops-risk-component");
+  row.append(makeElement("span", "", label), makeElement("strong", "", value));
+  return row;
+}
+
+function renderOperationalChart(data) {
+  const container = document.getElementById("ops-chart");
+  const times = data.marine.hourly.time;
+  const waveValues = data.marine.hourly.wave_height;
+  const windByTime = new Map(data.weather.hourly.time.map((time, index) => [time, data.weather.hourly.wind_speed_10m[index]]));
+  const points = [];
+  for (let index = 0; index < times.length; index += 6) {
+    const wave = waveValues[index];
+    const wind = windByTime.get(times[index]);
+    if (Number.isFinite(wave) && Number.isFinite(wind)) points.push({ time: times[index], wave, wind });
+  }
+  if (points.length < 2) {
+    container.textContent = t("opsNoForecast");
+    return;
+  }
+
+  const width = 760;
+  const height = 220;
+  const margin = { top: 18, right: 48, bottom: 34, left: 44 };
+  const plotWidth = width - margin.left - margin.right;
+  const plotHeight = height - margin.top - margin.bottom;
+  const maxWave = Math.max(1, Math.ceil(Math.max(...points.map(point => point.wave))));
+  const maxWind = Math.max(20, Math.ceil(Math.max(...points.map(point => point.wind)) / 10) * 10);
+  const x = index => margin.left + (index / (points.length - 1)) * plotWidth;
+  const yWave = value => margin.top + plotHeight - (value / maxWave) * plotHeight;
+  const yWind = value => margin.top + plotHeight - (value / maxWind) * plotHeight;
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+  svg.setAttribute("role", "img");
+  const title = document.createElementNS(svg.namespaceURI, "title");
+  title.textContent = `${t("opsChartDescription")} ${t(data.site.nameKey)}`;
+  svg.append(title);
+
+  function svgText(text, xValue, yValue, anchor = "middle") {
+    const label = document.createElementNS(svg.namespaceURI, "text");
+    label.setAttribute("x", String(xValue));
+    label.setAttribute("y", String(yValue));
+    label.setAttribute("text-anchor", anchor);
+    label.setAttribute("class", "ops-chart-axis");
+    label.textContent = text;
+    svg.append(label);
+  }
+
+  for (let line = 0; line <= 4; line += 1) {
+    const y = margin.top + (line / 4) * plotHeight;
+    const grid = document.createElementNS(svg.namespaceURI, "line");
+    grid.setAttribute("x1", String(margin.left));
+    grid.setAttribute("x2", String(width - margin.right));
+    grid.setAttribute("y1", String(y));
+    grid.setAttribute("y2", String(y));
+    grid.setAttribute("class", "ops-chart-grid");
+    svg.append(grid);
+    svgText(formatOperationalNumber(maxWave * (1 - line / 4), 0), margin.left - 10, y + 3, "end");
+    svgText(formatOperationalNumber(maxWind * (1 - line / 4), 0), width - margin.right + 10, y + 3, "start");
+  }
+
+  const waveLine = document.createElementNS(svg.namespaceURI, "polyline");
+  waveLine.setAttribute("class", "ops-wave-line");
+  waveLine.setAttribute("points", points.map((point, index) => `${x(index)},${yWave(point.wave)}`).join(" "));
+  svg.append(waveLine);
+  const windLine = document.createElementNS(svg.namespaceURI, "polyline");
+  windLine.setAttribute("class", "ops-wind-line");
+  windLine.setAttribute("points", points.map((point, index) => `${x(index)},${yWind(point.wind)}`).join(" "));
+  svg.append(windLine);
+
+  [0, Math.floor((points.length - 1) / 2), points.length - 1].forEach(index => {
+    const date = points[index].time.slice(5, 10);
+    svgText(date, x(index), height - 8);
+  });
+  container.replaceChildren(svg);
+}
+
+function updateOperationalScenario(data) {
+  const waveIncrease = Number(document.getElementById("scenario-wave").value);
+  const windIncrease = Number(document.getElementById("scenario-wind").value);
+  document.getElementById("scenario-wave-value").textContent = `+${waveIncrease}%`;
+  document.getElementById("scenario-wind-value").textContent = `+${windIncrease}%`;
+  const outcome = document.getElementById("ops-scenario-outcome");
+  const detail = document.getElementById("ops-scenario-detail");
+  const peaks = data ? getForecastPeaks(data) : null;
+  const baseline = classifyOperationalRisk(peaks);
+  if (baseline === "unknown") {
+    outcome.textContent = t("opsScenarioWaiting");
+    detail.textContent = "";
+    return;
+  }
+
+  const scenarioPeaks = {
+    wave: { value: peaks.wave.value * (1 + waveIncrease / 100) },
+    wind: { value: peaks.wind.value * (1 + windIncrease / 100) },
+    gust: { value: peaks.gust.value * (1 + windIncrease / 100) }
+  };
+  const scenario = classifyOperationalRisk(scenarioPeaks);
+  outcome.textContent = interpolateTranslation(scenario === baseline ? "opsScenarioSame" : "opsScenarioChanged", {
+    risk: riskLabel(scenario),
+    base: riskLabel(baseline)
+  });
+  detail.textContent = interpolateTranslation("opsScenarioMetrics", {
+    wave: formatOperationalNumber(scenarioPeaks.wave.value),
+    wind: formatOperationalNumber(scenarioPeaks.wind.value),
+    gust: formatOperationalNumber(scenarioPeaks.gust.value)
+  });
+}
+
+function renderOperationalDashboard() {
+  const locationContainer = document.getElementById("ops-locations");
+  if (!locationContainer) return;
+  const cards = [];
+  operationalLocations.forEach(site => {
+    const entry = operationalData.get(site.id);
+    if (!entry || !entry.data) {
+      const unavailable = makeElement("div", "ops-location-card ops-location-unavailable");
+      unavailable.append(
+        makeElement("strong", "", t(site.nameKey)),
+        makeElement("p", "ops-card-coord", entry && entry.error ? entry.error : t("opsNoData"))
+      );
+      cards.push(unavailable);
+      return;
+    }
+
+    const { data } = entry;
+    const currentMarine = data.marine.current;
+    const currentWeather = data.weather.current;
+    const currentSpeed = Number.isFinite(currentMarine.ocean_current_velocity) ? currentMarine.ocean_current_velocity / 3.6 : NaN;
+    const risk = classifyOperationalRisk(getForecastPeaks(data));
+    const card = makeElement("button", "ops-location-card");
+    card.type = "button";
+    card.setAttribute("aria-pressed", String(selectedOperationalLocation === site.id));
+    card.setAttribute("aria-label", `${t(site.nameKey)} — ${t("opsModelNowcast")}`);
+    card.addEventListener("click", () => {
+      selectedOperationalLocation = site.id;
+      renderOperationalDashboard();
+    });
+    const top = makeElement("div", "ops-card-top");
+    top.append(makeElement("strong", "", t(site.nameKey)), makeElement("span", "risk-badge risk-" + risk, riskLabel(risk)));
+    const coordinate = makeElement("p", "ops-card-coord", formatOperationalGridCoordinates(data));
+    const metrics = makeElement("div", "ops-card-metrics");
+    metrics.append(
+      createOperationalMetric(t("opsWaveShort"), `${formatOperationalNumber(currentMarine.wave_height)} m`),
+      createOperationalMetric(t("opsWindShort"), `${formatOperationalNumber(currentWeather.wind_speed_10m)} km/h`),
+      createOperationalMetric(t("opsSstShort"), `${formatOperationalNumber(currentMarine.sea_surface_temperature)} °C`),
+      createOperationalMetric(t("opsCurrentShort"), `${formatOperationalNumber(currentSpeed)} m/s`)
+    );
+    const timestamp = makeElement("div", "ops-card-risk", `${t("opsModelNowcast")} · ${formatOperationalTime(currentMarine.time)}`);
+    card.append(top, coordinate, metrics, timestamp);
+    cards.push(card);
+  });
+  locationContainer.replaceChildren(...cards);
+
+  const selected = operationalData.get(selectedOperationalLocation);
+  if (!selected || !selected.data) {
+    const available = operationalLocations.find(site => operationalData.get(site.id)?.data);
+    if (!available) {
+      document.getElementById("ops-selected-location").textContent = t("opsNoForecast");
+      document.getElementById("ops-grid-coordinate").textContent = "";
+      document.getElementById("ops-chart").textContent = t("opsNoForecast");
+      document.getElementById("ops-risk-heading").textContent = t("opsNoForecast");
+      document.getElementById("ops-risk-badge").className = "risk-badge risk-unknown";
+      document.getElementById("ops-risk-badge").textContent = riskLabel("unknown");
+      document.getElementById("ops-risk-summary").textContent = t("opsRiskWaiting");
+      document.getElementById("ops-risk-components").replaceChildren();
+      document.getElementById("ops-recommendation-text").textContent = t("opsRecommendationWaiting");
+      updateOperationalScenario(null);
+      return;
+    }
+    selectedOperationalLocation = available.id;
+    renderOperationalDashboard();
+    return;
+  }
+
+  const { site, data } = selected;
+  document.getElementById("ops-selected-location").textContent = t(site.nameKey);
+  document.getElementById("ops-grid-coordinate").textContent = formatOperationalGridCoordinates(data);
+  renderOperationalChart(data);
+
+  const peaks = getForecastPeaks(data);
+  const risk = classifyOperationalRisk(peaks);
+  const badge = document.getElementById("ops-risk-badge");
+  badge.className = `risk-badge risk-${risk}`;
+  badge.textContent = riskLabel(risk);
+  document.getElementById("ops-risk-heading").textContent = `${t(site.nameKey)} · ${t("opsPeak72")}`;
+  const summary = risk === "unknown" ? t("opsRiskWaiting") : `${t("opsRiskScreen")} · ${formatOperationalTime(data.marine.current.time)}`;
+  document.getElementById("ops-risk-summary").textContent = summary;
+
+  const currentMarine = data.marine.current;
+  const currentSpeed = Number.isFinite(currentMarine.ocean_current_velocity) ? currentMarine.ocean_current_velocity / 3.6 : NaN;
+  const components = [];
+  if (peaks) {
+    components.push(
+      createRiskComponent(t("opsWavePeak"), peaks.wave ? `${formatOperationalNumber(peaks.wave.value)} m · ${formatOperationalTime(peaks.wave.time)}` : t("opsNoData")),
+      createRiskComponent(t("opsWindPeak"), peaks.wind ? `${formatOperationalNumber(peaks.wind.value)} km/h · ${formatOperationalTime(peaks.wind.time)}` : t("opsNoData")),
+      createRiskComponent(t("opsGustPeak"), peaks.gust ? `${formatOperationalNumber(peaks.gust.value)} km/h · ${formatOperationalTime(peaks.gust.time)}` : t("opsNoData")),
+      createRiskComponent(t("opsSeaLevel"), Number.isFinite(currentMarine.sea_level_height_msl) ? `${formatOperationalNumber(currentMarine.sea_level_height_msl)} m` : t("opsNoData")),
+      createRiskComponent(t("opsCurrentShort"), Number.isFinite(currentSpeed) ? `${formatOperationalNumber(currentSpeed)} m/s` : t("opsNoData")),
+      createRiskComponent(t("opsRainChance"), peaks.rain ? `${formatOperationalNumber(peaks.rain.value, 0)}% · ${formatOperationalTime(peaks.rain.time)}` : t("opsNoData"))
+    );
+  }
+  document.getElementById("ops-risk-components").replaceChildren(...components);
+  const recommendationKey = risk === "high" ? "opsRecHigh" : risk === "moderate" ? "opsRecModerate" : risk === "low" ? "opsRecLow" : "opsRecommendationWaiting";
+  document.getElementById("ops-recommendation-text").textContent = t(recommendationKey);
+
+  const temperatures = operationalLocations
+    .map(location => operationalData.get(location.id)?.data?.marine?.current?.sea_surface_temperature)
+    .filter(Number.isFinite);
+  const thermalRange = temperatures.length > 1 ? Math.max(...temperatures) - Math.min(...temperatures) : null;
+  const thermalText = thermalRange === null ? "" : interpolateTranslation("opsSstRange", { range: formatOperationalNumber(thermalRange) });
+  document.getElementById("ops-process-summary").textContent = `${thermalText}${thermalText ? " " : ""}${t("opsCurrentShort")}: ${formatOperationalNumber(currentSpeed)} m/s.`;
+  updateOperationalScenario(data);
+}
+
+function renderOperationalStatus() {
+  const status = document.getElementById("ops-status");
+  if (!status) return;
+  if (operationalStatusMode === "error") {
+    status.textContent = interpolateTranslation("opsFailed", { message: operationalStatusDetail });
+  } else if (operationalStatusMode === "partial") {
+    status.textContent = interpolateTranslation("opsPartial", { message: operationalStatusDetail });
+  } else if (operationalStatusMode === "loaded") {
+    status.textContent = interpolateTranslation("opsLoaded", { count: operationalSuccessCount });
+  } else {
+    status.textContent = t("opsLoading");
+  }
+  const updatedKey = operationalModelTime ? "opsLastModelTime" : operationalStatusMode === "error" ? "opsNoData" : "opsNotUpdated";
+  document.getElementById("ops-updated").textContent = operationalModelTime
+    ? interpolateTranslation(updatedKey, { time: formatOperationalTime(operationalModelTime) })
+    : t(updatedKey);
+}
+
+async function fetchOperationalLocation(site) {
+  const marineUrl = new URL("https://marine-api.open-meteo.com/v1/marine");
+  marineUrl.search = new URLSearchParams({
+    latitude: String(site.latitude),
+    longitude: String(site.longitude),
+    current: "wave_height,wave_direction,wave_period,sea_surface_temperature,ocean_current_velocity,ocean_current_direction,sea_level_height_msl",
+    hourly: "wave_height,wave_direction,wave_period,sea_surface_temperature,ocean_current_velocity,ocean_current_direction,sea_level_height_msl",
+    forecast_days: "7",
+    timezone: "UTC"
+  }).toString();
+  const weatherUrl = new URL("https://api.open-meteo.com/v1/forecast");
+  weatherUrl.search = new URLSearchParams({
+    latitude: String(site.latitude),
+    longitude: String(site.longitude),
+    current: "wind_speed_10m,wind_direction_10m,wind_gusts_10m",
+    hourly: "wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation_probability",
+    forecast_days: "7",
+    timezone: "UTC"
+  }).toString();
+
+  async function getJson(url) {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
+    return response.json();
+  }
+
+  const [marine, weather] = await Promise.all([getJson(marineUrl), getJson(weatherUrl)]);
+  if (!marine.current || !marine.hourly || !weather.current || !weather.hourly) {
+    throw new Error("The data provider returned an incomplete forecast.");
+  }
+  return { site, marine, weather };
+}
+
+async function loadOperationalData() {
+  if (operationalLoadInProgress) return;
+  operationalLoadInProgress = true;
+  const refresh = document.getElementById("ops-refresh");
+  refresh.disabled = true;
+  operationalStatusMode = "loading";
+  operationalStatusDetail = "";
+  renderOperationalStatus();
+
+  const results = await Promise.allSettled(operationalLocations.map(fetchOperationalLocation));
+  const errors = [];
+  let successCount = 0;
+  results.forEach((result, index) => {
+    const site = operationalLocations[index];
+    if (result.status === "fulfilled") {
+      operationalData.set(site.id, { site, data: result.value, error: "" });
+      successCount += 1;
+    } else {
+      const message = result.reason instanceof Error ? result.reason.message : String(result.reason);
+      operationalData.set(site.id, { site, data: null, error: message });
+      errors.push(`${t(site.nameKey)}: ${message}`);
+    }
+  });
+
+  renderOperationalDashboard();
+  if (successCount === 0) {
+    operationalStatusMode = "error";
+    operationalStatusDetail = errors.join(" · ");
+  } else if (errors.length) {
+    operationalStatusMode = "partial";
+    operationalStatusDetail = errors.join(" · ");
+  } else {
+    operationalStatusMode = "loaded";
+    operationalSuccessCount = successCount;
+  }
+
+  operationalModelTime = operationalLocations.map(site => operationalData.get(site.id)?.data?.marine?.current?.time).find(Boolean) || "";
+  renderOperationalStatus();
+  refresh.disabled = false;
+  operationalLoadInProgress = false;
+}
+
 async function uploadFiles(files, analysisId) {
   const uploaded = [];
   for (const file of files) {
@@ -580,9 +1043,18 @@ document.getElementById("sign-out").addEventListener("click", async () => {
 });
 analysisForm.addEventListener("submit", saveAnalysis);
 document.getElementById("cancel-edit").addEventListener("click", resetAnalysisForm);
+document.getElementById("ops-refresh").addEventListener("click", loadOperationalData);
+document.getElementById("scenario-wave").addEventListener("input", () => {
+  updateOperationalScenario(operationalData.get(selectedOperationalLocation)?.data);
+});
+document.getElementById("scenario-wind").addEventListener("input", () => {
+  updateOperationalScenario(operationalData.get(selectedOperationalLocation)?.data);
+});
 
 initializeBackend();
 setLanguage("en");
+loadOperationalData();
+window.setInterval(loadOperationalData, 30 * 60 * 1000);
 if (client) {
   client.auth.getSession().then(({ data, error }) => {
     if (error) {

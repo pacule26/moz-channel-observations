@@ -1,10 +1,20 @@
 # Marineink Service
 
-A bilingual, static public website for João Pacule's marine science profile and published data analyses. GitHub Pages hosts the site; Supabase provides owner authentication, analysis metadata and file storage.
+A bilingual public marine-science workspace for João Pacule. Its operational dashboard integrates live marine and weather model guidance at Nacala, Beira and Maputo; GitHub Pages hosts the site and Supabase provides owner authentication, analysis metadata and file storage.
 
 ## Run locally
 
-Open `index.html` in a browser or use VS Code Live Server. Supabase features remain disabled until `supabase-config.js` is configured.
+Open `index.html` in a browser or use VS Code Live Server. The operations dashboard requires an internet connection to query Open-Meteo. The analysis workspace requires a valid `supabase-config.js`.
+
+## Operational oceanography dashboard
+
+- Marine API: current model guidance and a seven-day hourly outlook for significant wave height, wave direction/period, sea-surface temperature, surface-current speed/direction and tide-inclusive sea level.
+- Weather API: current and seven-day hourly 10 m wind, gusts and precipitation probability.
+- Regional sample points: Nacala, Beira and Maputo. The dashboard displays the provider's nearest marine and weather model-grid coordinates separately; either may differ from the requested coastal coordinates.
+- The risk screen uses the maximum forecast wave, wind and gust values over the next 72 hours. Its transparent demonstration bands are elevated at Hs ≥1.25 m, wind ≥25 km/h or gusts ≥35 km/h, and high at Hs ≥2.5 m, wind ≥40 km/h or gusts ≥55 km/h. They are not locally calibrated thresholds or official warnings.
+- The scenario controls multiply the forecast peaks by user-selected increments. They are deterministic sensitivity tests, not forecasts or probabilities.
+- Model nowcasts are not direct buoy observations. Coastal currents, waves and sea level have limited accuracy; tide-inclusive sea level is not storm surge. Treat 0–48 h as near-term guidance, days 3–5 cautiously and beyond day 5 as scenario context only; no calibrated forecast probability is implied. Confirm decisions with local measurements and official notices.
+- Attribution: [Open-Meteo Marine API](https://open-meteo.com/en/docs/marine-weather-api), [Open-Meteo Weather API](https://open-meteo.com/en/docs) and [CC BY 4.0 licence](https://open-meteo.com/en/licence). The public non-commercial API terms and usage limits apply.
 
 ## Configure the analysis workspace
 
@@ -27,8 +37,8 @@ Published analyses and uploaded attachments are public. Draft metadata is privat
 
 The public site is deployed from `main` / `/(root)` using GitHub Pages:
 
-`https://pacule26.github.io/portfolio-oceanografia/`
+`https://pacule26.github.io/moz-channel-observations/`
 
 ## Data sources
 
-The site links to Copernicus Climate Data Store, NASA Earthdata, Copernicus Marine and USGS EarthExplorer. Check each portal's access requirements and licence, and cite the exact product, version, time period and retrieval date in every analysis.
+The site also links to Copernicus Climate Data Store, NASA Earthdata, Copernicus Marine and USGS EarthExplorer. Check each portal's access requirements and licence, and cite the exact product, version, time period and retrieval date in every analysis.
