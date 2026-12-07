@@ -46,3 +46,16 @@ The public site is deployed from `main` / `/(root)` using GitHub Pages:
 ## Data sources
 
 The site also links to Copernicus Climate Data Store, NASA Earthdata, Copernicus Marine and USGS EarthExplorer. Check each portal's access requirements and licence, and cite the exact product, version, time period and retrieval date in every analysis.
+
+## Gezani study case
+
+The research section includes a Mozambique-focused best-track plot for 8–18 February 2026. Its display bounds are 30–42°E and 10–26°S; positions outside those bounds are intentionally clipped. The study references Beira, Inhambane/Tofo, Xai-Xai and Maputo, with 1–28 February as the data context period.
+
+- Track source: [NOAA NCEI IBTrACS](https://www.ncei.noaa.gov/products/international-best-track-archive), version v04r01. The 14 February 00 UTC record is at 24.1°S, 35.7°E, with 20 km distance-to-land. The archive reports 85 kt in its WMO/RSMC field and 93 kt in its USA field. This indicates a close coastal passage, not a confirmed landfall in Mozambique.
+- Agency values must be attributed separately. At Toamasina on 10 February 18 UTC, the archive has 95 kt (WMO/RSMC) and 89 kt (USA); do not assign Category 4 without another verified agency source and scale.
+- The archive's last Gezani record is 21 February 18 UTC. A 25 February dissipation date is not confirmed by this version.
+- Candidate physical dataset: [Copernicus Marine GLORYS12V1, GLOBAL_MULTIYEAR_PHY_001_030](https://data.marine.copernicus.eu/product/GLOBAL_MULTIYEAR_PHY_001_030/description), for surface temperature and U/V currents.
+- Candidate ocean-colour dataset: [NOAA CoastWatch DINEOF VIIRS/OLCI daily chlorophyll-a](https://coastwatch.noaa.gov/erddap/info/noaacwNPPN20S3ASCIDINEOF2kmDaily/index.html), a global 2 km gap-filled product. Gap-filling can smooth short-lived features.
+- Candidate wave verification: [Copernicus ERA5 single levels](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=download#manage-licences). Record the selected wave variable and product metadata before interpreting the reported 16 February peak.
+
+The site currently publishes only the IBTrACS track diagnostics. SST, current and chlorophyll values, maps and event composites have not yet been calculated from these products and are intentionally not reported. The 16 February wave peak remains a separate reported result pending verification; it is not inferred from the cyclone track.
