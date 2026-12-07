@@ -112,44 +112,99 @@ def reduce_grid(values, mask, mode="mean"):
     )
 
 
-def build_phase_maps(times, latitudes, longitudes, fields, stride=1, modes=None):
-    _, phase_masks_by_name = phase_masks(times)
+def sampled_grid(latitudes, longitudes, stride):
     latitude_indices = np.arange(0, len(latitudes), stride)
     longitude_indices = np.arange(0, len(longitudes), stride)
     if latitude_indices[-1] != len(latitudes) - 1:
         latitude_indices = np.append(latitude_indices, len(latitudes) - 1)
     if longitude_indices[-1] != len(longitudes) - 1:
         longitude_indices = np.append(longitude_indices, len(longitudes) - 1)
-
-    sampled_fields = {
-        name: values[:, latitude_indices, :][:, :, longitude_indices]
-        for name, values in fields.items()
+    grid = {
+        "latitudes": [round(float(latitudes[index]), 5) for index in latitude_indices],
+        "longitudes": [round(float(longitudes[index]), 5) for index in longitude_indices],
+        "resolution_degrees": round(
+            stride * float(np.median(np.abs(np.diff(longitudes)))),
+            4,
+        ) if len(longitudes) > 1 else None,
     }
+    return grid, latitude_indices, longitude_indices
+
+
+def serialize_grid(values, latitude_indices, longitude_indices, digits=3):
+    sampled = values[np.ix_(latitude_indices, longitude_indices)]
+    return [
+        [round_or_none(value, digits) for value in row]
+        for row in sampled
+    ]
+
+
+def build_phase_maps(times, latitudes, longitudes, fields, stride=1, modes=None):
+    _, phase_masks_by_name = phase_masks(times)
+    grid, latitude_indices, longitude_indices = sampled_grid(latitudes, longitudes, stride)
     phase_data = {}
     for phase, mask in phase_masks_by_name.items():
         phase_data[phase] = {
-            name: [
-                [round_or_none(value, 3) for value in row]
-                for row in reduce_grid(
-                    values,
-                    mask,
-                    mode=(modes or {}).get(name, "mean"),
-                )
-            ]
-            for name, values in sampled_fields.items()
+            name: serialize_grid(
+                reduce_grid(values, mask, mode=(modes or {}).get(name, "mean")),
+                latitude_indices,
+                longitude_indices,
+            )
+            for name, values in fields.items()
         }
 
     return {
-        "grid": {
-            "latitudes": [round(float(latitudes[index]), 5) for index in latitude_indices],
-            "longitudes": [round(float(longitudes[index]), 5) for index in longitude_indices],
-            "resolution_degrees": round(
-                stride * float(np.median(np.abs(np.diff(longitudes)))),
-                4,
-            ) if len(longitudes) > 1 else None,
-        },
+        "grid": grid,
         "phases": phase_data,
     }
+
+
+def build_daily_max_maps(times, latitudes, longitudes, values, start_date, end_date, stride=2):
+    index = pd.DatetimeIndex(pd.to_datetime(times, utc=True))
+    grid, latitude_indices, longitude_indices = sampled_grid(latitudes, longitudes, stride)
+    daily_maps = {}
+    for day in pd.date_range(start_date, end_date, freq="D", tz="UTC"):
+        day_key = day.strftime("%Y-%m-%d")
+        daily_mask = np.asarray(index.strftime("%Y-%m-%d") == day_key)
+        daily_maps[day_key] = serialize_grid(
+            reduce_grid(values, daily_mask, mode="max"),
+            latitude_indices,
+            longitude_indices,
+        )
+    return {"grid": grid, "daily_max_c": daily_maps}
+
+
+def build_sst_anomaly_maps(times, latitudes, longitudes, sea_surface_temperature, stride=2):
+    _, masks = phase_masks(times)
+    grid, latitude_indices, longitude_indices = sampled_grid(latitudes, longitudes, stride)
+    phase_means = {
+        phase: reduce_grid(sea_surface_temperature, mask)
+        for phase, mask in masks.items()
+    }
+    pre_cyclone = phase_means["PRE"]
+    anomalies = {}
+    for phase in ("CYCLONE", "POST"):
+        phase_mean = phase_means[phase]
+        valid = np.isfinite(phase_mean) & np.isfinite(pre_cyclone)
+        anomaly = np.where(valid, phase_mean - pre_cyclone, np.nan)
+        anomalies[f"{phase}_MINUS_PRE"] = serialize_grid(
+            anomaly,
+            latitude_indices,
+            longitude_indices,
+            digits=2,
+        )
+    return {
+        "grid": grid,
+        "phase_mean_c": {
+            phase: serialize_grid(values, latitude_indices, longitude_indices, digits=2)
+            for phase, values in phase_means.items()
+        },
+        "anomalies_c": anomalies,
+        "anomaly_definition": "CYCLONE or POST phase-mean ERA5 SST minus PRE phase-mean ERA5 SST.",
+    }
+
+
+def wave_energy_density(significant_wave_height):
+    return (1025 * 9.81 / 16) * np.square(significant_wave_height)
 
 
 def physical_daily_series(times, temperature, u_current, v_current):
@@ -519,6 +574,7 @@ def load_era5(tmp_dir):
             "variable": [
                 "significant_height_of_combined_wind_waves_and_swell",
                 "mean_wave_period",
+                "sea_surface_temperature",
             ],
             "year": ["2026"],
             "month": ["02"],
@@ -548,16 +604,45 @@ def analyze_waves(dataset):
         (name for name in ["mwp", "mean_wave_period"] if name in dataset.data_vars),
         None,
     )
+    sst_name = next(
+        (name for name in ["sst", "sea_surface_temperature"] if name in dataset.data_vars),
+        None,
+    )
+    if not sst_name:
+        raise ValueError("ERA5 NetCDF does not contain sea-surface temperature (sst).")
+
     times = pd.DatetimeIndex(pd.to_datetime(dataset[time_name].values, utc=True))
     hs = dataset[hs_name].squeeze(drop=True).transpose(time_name, latitude_name, longitude_name).values.astype(float)
     period = None
     if period_name:
         period = dataset[period_name].squeeze(drop=True).transpose(time_name, latitude_name, longitude_name).values.astype(float)
-    valid = np.isfinite(hs) & (hs > 0) & (hs < 100)
+    sea_surface_temperature = dataset[sst_name]
+    sst_units = str(sea_surface_temperature.attrs.get("units", "")).lower()
+    if sst_units in {"k", "kelvin"}:
+        sea_surface_temperature = sea_surface_temperature - 273.15
+    elif "c" not in sst_units:
+        raise ValueError(f"Unexpected ERA5 sea-surface temperature units: {sst_units or 'missing'}")
+    sea_surface_temperature = sea_surface_temperature.squeeze(drop=True).transpose(
+        time_name,
+        latitude_name,
+        longitude_name,
+    ).values.astype(float)
+    sea_surface_temperature = np.where(
+        np.isfinite(sea_surface_temperature)
+        & (sea_surface_temperature >= -5)
+        & (sea_surface_temperature <= 45),
+        sea_surface_temperature,
+        np.nan,
+    )
+    hs = np.where(np.isfinite(hs) & (hs >= 0) & (hs < 100), hs, np.nan)
+    if period is not None:
+        period = np.where(np.isfinite(period) & (period >= 0) & (period < 100), period, np.nan)
+    valid = np.isfinite(hs) & (hs > 0)
     latitudes = np.asarray(dataset[latitude_name].values, dtype=float)
     longitudes = np.asarray(dataset[longitude_name].values, dtype=float)
     _, masks = phase_masks(times)
     results = {}
+    wave_energy = wave_energy_density(hs)
     waves_maps = build_phase_maps(
         times,
         latitudes,
@@ -565,10 +650,25 @@ def analyze_waves(dataset):
         {
             "hs_mean_m": hs,
             "hs_max_m": hs,
+            "wave_energy_max_j_m2": wave_energy,
             "mean_wave_period_s": period if period is not None else np.full_like(hs, np.nan),
         },
-        modes={"hs_max_m": "max"},
+        modes={"hs_max_m": "max", "wave_energy_max_j_m2": "max"},
     )
+    era5_sst_maps = build_sst_anomaly_maps(
+        times,
+        latitudes,
+        longitudes,
+        sea_surface_temperature,
+    )
+    era5_sst_maps.update(build_daily_max_maps(
+        times,
+        latitudes,
+        longitudes,
+        sea_surface_temperature,
+        PHASES["PRE"][0],
+        PHASES["POST"][1],
+    ))
 
     for name, target in STATIONS.items():
         cell = choose_grid_cell(latitudes, longitudes, valid, masks, target, 60)
@@ -597,7 +697,7 @@ def analyze_waves(dataset):
             },
             **summary,
         }
-    return results, waves_maps
+    return results, waves_maps, era5_sst_maps
 
 
 def build_snapshot(physical, chlorophyll, waves, maps, generated_at=None):
@@ -620,12 +720,24 @@ def build_snapshot(physical, chlorophyll, waves, maps, generated_at=None):
         ("physical", "GLORYS"),
         ("chlorophyll", "NOAA chlorophyll"),
         ("waves", "ERA5 waves"),
+        ("era5_sst", "ERA5 SST"),
     ):
         map_data = maps.get(product)
-        has_values = map_data and any(
+        if product == "era5_sst":
+            grid_fields = [
+                *map_data.get("daily_max_c", {}).values(),
+                *map_data.get("phase_mean_c", {}).values(),
+                *map_data.get("anomalies_c", {}).values(),
+            ] if map_data else []
+        else:
+            grid_fields = [
+                field
+                for phase in (map_data or {}).get("phases", {}).values()
+                for field in phase.values()
+            ]
+        has_values = any(
             value is not None
-            for phase in map_data.get("phases", {}).values()
-            for field in phase.values()
+            for field in grid_fields
             for row in field
             for value in row
         )
@@ -655,7 +767,7 @@ def build_snapshot(physical, chlorophyll, waves, maps, generated_at=None):
     )
     total_products = len(stations) * 3
     return {
-        "schema_version": 2,
+        "schema_version": 3,
         "status": "complete" if complete_products == total_products and len(warnings) == 0 else "partial",
         "generated_at": generated_at or datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
         "study_period": {"start": "2026-02-01", "end": "2026-02-28"},
@@ -681,8 +793,17 @@ def build_snapshot(physical, chlorophyll, waves, maps, generated_at=None):
                 "name": "Copernicus Climate Change Service ERA5",
                 "dataset": "reanalysis-era5-single-levels",
                 "url": ERA5_URL,
-                "variables": ["significant wave height (swh)", "mean wave period (mwp)"],
+                "variables": ["significant wave height (swh)", "mean wave period (mwp)", "sea-surface temperature (sst)"],
                 "sampling": "hourly; nearest valid grid cell to each reference point",
+                "wave_energy_method": "Derived energy density E = rho*g*Hs^2/16 using rho=1025 kg m-3 and g=9.81 m s-2.",
+            },
+            "era5_sst": {
+                "name": "Copernicus Climate Change Service ERA5",
+                "dataset": "reanalysis-era5-single-levels",
+                "url": ERA5_URL,
+                "variable": "sea-surface temperature (sst)",
+                "sampling": "hourly; daily maximum maps and phase-mean anomaly comparisons",
+                "anomaly_baseline": "Cyclone and post-cyclone phase means minus the pre-cyclone phase mean.",
             },
         },
         "wind_units": "m s-1",
@@ -690,7 +811,7 @@ def build_snapshot(physical, chlorophyll, waves, maps, generated_at=None):
         "current_speed_note": "Mean current speed is the mean of pointwise vector magnitudes; vector-mean speed is computed from phase-mean U and V.",
         "wave_peak_check": regional_peak,
         "maps": maps,
-        "map_note": "Phase composites are gridded model/reanalysis values, not point observations. Grid spacing differs by source. No coastline or bathymetry is inferred from the colored cells.",
+        "map_note": "Spatial fields are gridded model/reanalysis values, not point observations. Grid spacing differs by source. ERA5 SST anomalies are phase means relative to PRE; wave energy is derived from ERA5 significant wave height.",
         "warnings": warnings,
         "stations": stations,
     }
@@ -733,6 +854,26 @@ def run_self_tests():
         {"sst_c": np.arange(24, dtype=float).reshape(6, 2, 2)},
     )
     assert sample_maps["phases"]["PRE"]["sst_c"][0][0] == 2.0
+    map_sst_times = times[:6]
+    map_sst_values = np.asarray([28, 29, 30, 31, 32, 33], dtype=float).reshape(6, 1, 1)
+    daily_sst_maps = build_daily_max_maps(
+        map_sst_times,
+        np.asarray([-20.0]),
+        np.asarray([35.0]),
+        map_sst_values,
+        "2026-02-08",
+        "2026-02-18",
+    )
+    assert daily_sst_maps["daily_max_c"]["2026-02-08"][0][0] == 28.0
+    sst_anomalies = build_sst_anomaly_maps(
+        map_sst_times,
+        np.asarray([-20.0]),
+        np.asarray([35.0]),
+        map_sst_values,
+    )
+    assert sst_anomalies["anomalies_c"]["CYCLONE_MINUS_PRE"][0][0] == 2.0
+    assert sst_anomalies["anomalies_c"]["POST_MINUS_PRE"][0][0] == 4.0
+    assert np.isclose(wave_energy_density(4.0), 1025 * 9.81)
     empty_phase_map = build_phase_maps(
         times[:2],
         np.asarray([-20.0, -20.1]),
@@ -806,7 +947,7 @@ def run_analysis():
 
         wave_dataset = load_era5(tmp_dir)
         try:
-            waves, waves_map = analyze_waves(wave_dataset)
+            waves, waves_map, era5_sst_map = analyze_waves(wave_dataset)
         finally:
             wave_dataset.close()
 
@@ -818,6 +959,7 @@ def run_analysis():
             "physical": physical_maps,
             "chlorophyll": chlorophyll_map,
             "waves": waves_map,
+            "era5_sst": era5_sst_map,
         },
     )
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
