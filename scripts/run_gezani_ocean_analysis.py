@@ -3,7 +3,9 @@ import io
 import json
 import math
 import os
+import shutil
 import tempfile
+import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote
@@ -558,6 +560,27 @@ def load_chlorophyll():
     return stations, fetch_chlorophyll_map(session)
 
 
+def normalize_era5_netcdf(download_path):
+    download_path = Path(download_path)
+    if not zipfile.is_zipfile(download_path):
+        return download_path
+
+    with zipfile.ZipFile(download_path) as archive:
+        netcdf_members = [
+            member
+            for member in archive.infolist()
+            if not member.is_dir() and Path(member.filename).suffix.lower() == ".nc"
+        ]
+        if len(netcdf_members) != 1:
+            raise ValueError(
+                f"Expected one NetCDF file in the CDS archive, found {len(netcdf_members)}."
+            )
+        extracted_path = download_path.with_name(f"{download_path.stem}_extracted.nc")
+        with archive.open(netcdf_members[0]) as source, extracted_path.open("wb") as destination:
+            shutil.copyfileobj(source, destination)
+    return extracted_path
+
+
 def load_era5(tmp_dir):
     api_key = os.environ.get("CDS_API_KEY")
     if not api_key:
@@ -587,7 +610,8 @@ def load_era5(tmp_dir):
     )
     if not output_path.is_file():
         raise FileNotFoundError(f"CDS did not create the expected file: {output_path}")
-    return xr.open_dataset(output_path).load()
+    netcdf_path = normalize_era5_netcdf(output_path)
+    return xr.open_dataset(netcdf_path).load()
 
 
 def analyze_waves(dataset):
@@ -818,6 +842,15 @@ def build_snapshot(physical, chlorophyll, waves, maps, generated_at=None):
 
 
 def run_self_tests():
+    with tempfile.TemporaryDirectory() as test_dir:
+        download_path = Path(test_dir) / "cds-download.nc"
+        with zipfile.ZipFile(download_path, "w") as archive:
+            archive.writestr("nested/era5-data.nc", b"netcdf fixture")
+            archive.writestr("README.txt", "CDS archive fixture")
+        normalized_path = normalize_era5_netcdf(download_path)
+        assert normalized_path.name == "cds-download_extracted.nc"
+        assert normalized_path.read_bytes() == b"netcdf fixture"
+
     times = pd.to_datetime([
         "2026-02-08T12:00:00Z", "2026-02-09T12:00:00Z",
         "2026-02-10T12:00:00Z", "2026-02-16T12:00:00Z",
