@@ -48,7 +48,7 @@ const translations = {
     secureUrlError: "The dataset link must use HTTPS.", chooseFilesError: "Please select a supported file before saving.",
     uploading: "Uploading files and saving analysis…", signInProgress: "Signing in…",
     opsLabel: "OPERATIONAL OCEANOGRAPHY", opsTitle: "Mozambique Channel<br>operational picture.",
-    opsIntro: "A regional screening built from current marine and weather model guidance for Nacala, Beira and Maputo.",
+    opsIntro: "Operational met-ocean screening to support coastal and maritime planning at Nacala, Beira and Maputo; it is not an official warning.",
     opsLoading: "Loading live model guidance…", opsNotUpdated: "Waiting for data", opsRefresh: "Refresh data",
     opsSevenDay: "SEVEN-DAY OUTLOOK", opsSelectLocation: "Select a coastal location", opsWaveHeight: "Significant wave height (m)",
     opsWindSpeed: "Wind at 10 m (km/h)", opsRiskScreen: "72-HOUR RISK SCREEN", opsAwaiting: "Awaiting data",
@@ -70,6 +70,23 @@ const translations = {
     opsRiskUnknown: "UNKNOWN", opsWavePeak: "Wave peak", opsWindPeak: "10 m wind peak", opsGustPeak: "Wind gust peak",
     opsSeaLevel: "Sea level incl. tide", opsRainChance: "Rain probability (context)",
     opsSstRange: "Modelled sea-surface temperature differs by {range} °C across the available sites; this is a spatial contrast, not an anomaly.",
+    opsBriefKicker: "OPERATIONAL OPINION", opsBriefTitle: "Operational decision brief",
+    opsBriefScope: "Marine safety and coastal planning support for Nacala, Beira and Maputo.",
+    opsBriefCurrentLabel: "Current situation", opsBriefFutureLabel: "Future scenario",
+    opsBriefRiskLabel: "Risk, impact and probability", opsBriefConfidenceLabel: "Confidence and uncertainty",
+    opsBriefDecisionLabel: "Users and decisions", opsBriefFeedbackLabel: "Feedback and improvement",
+    opsBriefWaiting: "Waiting for selected location data.",
+    opsBriefCurrent: "{site}: modelled current conditions — waves {wave} m, 10 m wind {wind} km/h, sea-surface temperature {sst} °C and surface current {current} m/s.",
+    opsBriefFuture: "Next 72 h model peaks: waves {wave} m at {waveTime}; wind {wind} km/h and gusts {gust} km/h. Beyond 48 h, use the outlook cautiously.",
+    opsBriefRisk: "{risk} screening band; potential impact severity: {impact}. Potentially affected: port operations and small-vessel users. Event probability is not estimated from this single deterministic forecast.",
+    opsImpactLow: "conditions below demonstration thresholds; risk is not ruled out",
+    opsImpactModerate: "possible delays or disruption to exposed activities",
+    opsImpactHigh: "potentially hazardous conditions requiring local authority assessment",
+    opsBriefConfidence: "Qualitative confidence is limited: this is single-model guidance without local validation. Confidence decreases with lead time; coastal grid mismatch and missing observations are key uncertainties.",
+    opsBriefDecision: "Maritime authorities, ports, small-vessel operators, fishing communities and coastal tourism operators can use this screening to plan, check local observations and consult official notices before operations.",
+    opsBriefFeedback: "After each forecast window, document matched local observations, their source and time in a verification analysis. Compare forecast errors by variable and lead time; review screening bands only when supported by evidence.",
+    opsBriefFeedbackLink: "Record a verification",
+    opsObservationSystem: "Observation system: marine wave height/direction/period, sea-surface temperature, surface current speed/direction and tide-inclusive sea level; weather 10 m wind, gusts and precipitation probability. The page requests current and hourly data and refreshes every 30 minutes; provider model cycles may differ. Values are model estimates at the separate grid coordinates shown above.",
     opsRecHigh: "Elevated modelled conditions: check official marine warnings and port notices. Defer small-craft activity if local authorities advise; confirm with local observations.",
     opsRecModerate: "Reassess before departure, check local observations and official notices, and update this forecast close to the operation.",
     opsRecLow: "Within this dashboard’s indicative screening bands. Continue checking local observations and official marine notices.",
@@ -128,7 +145,7 @@ const translations = {
     secureUrlError: "O link dos dados tem de usar HTTPS.", chooseFilesError: "Selecione um ficheiro permitido antes de guardar.",
     uploading: "A carregar ficheiros e a guardar a análise…", signInProgress: "A iniciar sessão…",
     opsLabel: "OCEANOGRAFIA OPERACIONAL", opsTitle: "Canal de Moçambique<br>quadro operacional.",
-    opsIntro: "Triagem regional com orientação atual de modelos marinhos e meteorológicos para Nacala, Beira e Maputo.",
+    opsIntro: "Triagem meteo-oceanográfica para apoiar o planeamento costeiro e marítimo em Nacala, Beira e Maputo; não é um aviso oficial.",
     opsLoading: "A carregar dados dos modelos…", opsNotUpdated: "À espera de dados", opsRefresh: "Atualizar dados",
     opsSevenDay: "PREVISÃO A SETE DIAS", opsSelectLocation: "Selecione uma localização costeira", opsWaveHeight: "Altura significativa das ondas (m)",
     opsWindSpeed: "Vento a 10 m (km/h)", opsRiskScreen: "TRIAGEM DE RISCO · 72 HORAS", opsAwaiting: "À espera de dados",
@@ -150,6 +167,23 @@ const translations = {
     opsRiskUnknown: "DESCONHECIDO", opsWavePeak: "Pico de ondas", opsWindPeak: "Pico de vento a 10 m", opsGustPeak: "Pico de rajada",
     opsSeaLevel: "Nível do mar incl. maré", opsRainChance: "Probabilidade de chuva (contexto)",
     opsSstRange: "A temperatura superficial do mar modelada difere {range} °C entre os locais disponíveis; é um contraste espacial, não uma anomalia.",
+    opsBriefKicker: "PARECER OPERACIONAL", opsBriefTitle: "Síntese para apoio à decisão",
+    opsBriefScope: "Apoio à segurança marítima e ao planeamento costeiro em Nacala, Beira e Maputo.",
+    opsBriefCurrentLabel: "Situação atual", opsBriefFutureLabel: "Cenário futuro",
+    opsBriefRiskLabel: "Risco, impacto e probabilidade", opsBriefConfidenceLabel: "Confiança e incerteza",
+    opsBriefDecisionLabel: "Utilizadores e decisões", opsBriefFeedbackLabel: "Retroalimentação e melhoria",
+    opsBriefWaiting: "À espera dos dados da localização selecionada.",
+    opsBriefCurrent: "{site}: condições atuais modeladas — ondas {wave} m, vento a 10 m {wind} km/h, temperatura superficial do mar {sst} °C e corrente superficial {current} m/s.",
+    opsBriefFuture: "Picos modelados nas próximas 72 h: ondas {wave} m às {waveTime}; vento {wind} km/h e rajadas {gust} km/h. Use a previsão para além de 48 h com cautela.",
+    opsBriefRisk: "Banda de triagem {risk}; severidade potencial do impacto: {impact}. Possíveis afetados: operações portuárias e utilizadores de pequenas embarcações. Não é estimada a probabilidade do evento com esta previsão determinística única.",
+    opsImpactLow: "condições abaixo das bandas demonstrativas; o risco não é excluído",
+    opsImpactModerate: "possíveis atrasos ou perturbações em atividades expostas",
+    opsImpactHigh: "condições potencialmente perigosas que exigem avaliação das autoridades locais",
+    opsBriefConfidence: "Confiança qualitativa limitada: orientação de um modelo sem validação local. A confiança diminui com o horizonte; a diferença entre grelhas costeiras e a ausência de observações locais são incertezas importantes.",
+    opsBriefDecision: "Autoridades marítimas, portos, operadores de pequenas embarcações, comunidades piscatórias e operadores turísticos costeiros podem usar esta triagem no planeamento, consultando observações locais e avisos oficiais antes das operações.",
+    opsBriefFeedback: "Após cada período de previsão, documente observações locais correspondentes, com a respetiva fonte e hora, numa análise de verificação. Compare os erros por variável e horizonte; reveja as bandas de triagem apenas quando houver evidência suficiente.",
+    opsBriefFeedbackLink: "Registar uma verificação",
+    opsObservationSystem: "Sistema de observação: altura/direção/período das ondas, temperatura superficial do mar, velocidade/direção da corrente e nível do mar com maré; vento a 10 m, rajadas e probabilidade de precipitação. A página solicita dados atuais e horários e atualiza-os a cada 30 minutos; os ciclos dos modelos do fornecedor podem ser diferentes. São estimativas de modelo nas grelhas separadas indicadas acima.",
     opsRecHigh: "Condições modeladas elevadas: consulte avisos marítimos oficiais e da autoridade portuária. Adie atividade de pequenas embarcações se recomendado pelas autoridades locais; confirme com observações locais.",
     opsRecModerate: "Reavalie antes da saída, consulte observações locais e avisos oficiais e atualize a previsão perto da operação.",
     opsRecLow: "Dentro das bandas indicativas deste painel. Continue a acompanhar observações locais e avisos marítimos oficiais.",
@@ -563,6 +597,35 @@ function createRiskComponent(label, value) {
   return row;
 }
 
+function renderOperationalBrief(site, data, peaks, risk, currentSpeed) {
+  const currentMarine = data.marine.current;
+  const currentWeather = data.weather.current;
+  document.getElementById("ops-brief-current").textContent = interpolateTranslation("opsBriefCurrent", {
+    site: t(site.nameKey),
+    wave: formatOperationalNumber(currentMarine.wave_height),
+    wind: formatOperationalNumber(currentWeather.wind_speed_10m),
+    sst: formatOperationalNumber(currentMarine.sea_surface_temperature),
+    current: formatOperationalNumber(currentSpeed)
+  });
+
+  document.getElementById("ops-brief-future").textContent = peaks
+    ? interpolateTranslation("opsBriefFuture", {
+      wave: peaks.wave ? formatOperationalNumber(peaks.wave.value) : t("opsNoData"),
+      waveTime: peaks.wave ? formatOperationalTime(peaks.wave.time) : t("opsNoData"),
+      wind: peaks.wind ? formatOperationalNumber(peaks.wind.value) : t("opsNoData"),
+      gust: peaks.gust ? formatOperationalNumber(peaks.gust.value) : t("opsNoData")
+    })
+    : t("opsBriefWaiting");
+
+  const impactKey = risk === "high" ? "opsImpactHigh" : risk === "moderate" ? "opsImpactModerate" : risk === "low" ? "opsImpactLow" : "opsNoData";
+  document.getElementById("ops-brief-risk").textContent = risk === "unknown"
+    ? t("opsBriefWaiting")
+    : interpolateTranslation("opsBriefRisk", {
+      risk: riskLabel(risk),
+      impact: t(impactKey)
+    });
+}
+
 function renderOperationalChart(data) {
   const container = document.getElementById("ops-chart");
   const times = data.marine.hourly.time;
@@ -725,6 +788,9 @@ function renderOperationalDashboard() {
       document.getElementById("ops-risk-summary").textContent = t("opsRiskWaiting");
       document.getElementById("ops-risk-components").replaceChildren();
       document.getElementById("ops-recommendation-text").textContent = t("opsRecommendationWaiting");
+      document.getElementById("ops-brief-current").textContent = t("opsBriefWaiting");
+      document.getElementById("ops-brief-future").textContent = t("opsBriefWaiting");
+      document.getElementById("ops-brief-risk").textContent = t("opsBriefWaiting");
       updateOperationalScenario(null);
       return;
     }
@@ -763,6 +829,7 @@ function renderOperationalDashboard() {
   document.getElementById("ops-risk-components").replaceChildren(...components);
   const recommendationKey = risk === "high" ? "opsRecHigh" : risk === "moderate" ? "opsRecModerate" : risk === "low" ? "opsRecLow" : "opsRecommendationWaiting";
   document.getElementById("ops-recommendation-text").textContent = t(recommendationKey);
+  renderOperationalBrief(site, data, peaks, risk, currentSpeed);
 
   const temperatures = operationalLocations
     .map(location => operationalData.get(location.id)?.data?.marine?.current?.sea_surface_temperature)

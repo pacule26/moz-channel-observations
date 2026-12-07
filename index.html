@@ -147,6 +147,41 @@
             <p id="ops-scenario-detail"></p>
           </div>
         </section>
+        <section class="ops-brief-panel" aria-labelledby="ops-brief-title" aria-live="polite">
+          <div class="ops-brief-heading">
+            <div>
+              <p class="ops-kicker" data-i18n="opsBriefKicker">OPERATIONAL OPINION</p>
+              <h3 id="ops-brief-title" data-i18n="opsBriefTitle">Operational decision brief</h3>
+            </div>
+            <p data-i18n="opsBriefScope">Marine safety and coastal planning support for Nacala, Beira and Maputo.</p>
+          </div>
+          <div class="ops-brief-grid">
+            <article class="ops-brief-item">
+              <h4 data-i18n="opsBriefCurrentLabel">Current situation</h4>
+              <p id="ops-brief-current" data-i18n="opsBriefWaiting">Waiting for selected location data.</p>
+            </article>
+            <article class="ops-brief-item">
+              <h4 data-i18n="opsBriefFutureLabel">Future scenario</h4>
+              <p id="ops-brief-future" data-i18n="opsBriefWaiting">Waiting for selected location data.</p>
+            </article>
+            <article class="ops-brief-item">
+              <h4 data-i18n="opsBriefRiskLabel">Risk, impact and probability</h4>
+              <p id="ops-brief-risk" data-i18n="opsBriefWaiting">Waiting for selected location data.</p>
+            </article>
+            <article class="ops-brief-item">
+              <h4 data-i18n="opsBriefConfidenceLabel">Confidence and uncertainty</h4>
+              <p data-i18n="opsBriefConfidence">Qualitative confidence is limited: this is single-model guidance without local validation. Confidence decreases with lead time.</p>
+            </article>
+            <article class="ops-brief-item">
+              <h4 data-i18n="opsBriefDecisionLabel">Users and decisions</h4>
+              <p data-i18n="opsBriefDecision">Maritime authorities, ports, small-vessel operators, fishing communities and coastal tourism operators can use this screening to plan, check local observations and consult official notices before operations.</p>
+            </article>
+            <article class="ops-brief-item">
+              <h4 data-i18n="opsBriefFeedbackLabel">Feedback and improvement</h4>
+              <p><span data-i18n="opsBriefFeedback">After each forecast window, document matched local observations, their source and time in a verification analysis. Compare forecast errors by variable and lead time; review screening bands only when supported by evidence.</span> <a href="#workspace" data-i18n="opsBriefFeedbackLink">Record a verification</a></p>
+            </article>
+          </div>
+        </section>
         <div class="ops-method-note">
           <p><strong data-i18n="opsDataNoteTitle">Data and limitations</strong> <span data-i18n="opsDataNote">Marine model nowcasts and forecasts are not direct buoy observations. Wave/current/sea-level coastal accuracy is limited; sea level includes tides and is not storm surge. Use the nearest valid grid coordinates shown above.</span></p>
           <p><strong data-i18n="opsRiskMethodTitle">Risk method</strong> <span data-i18n="opsRiskMethod">Indicative screening bands only: elevated at waves ≥1.25 m or wind ≥25 km/h or gusts ≥35 km/h; high at waves ≥2.5 m or wind ≥40 km/h or gusts ≥55 km/h. These are not locally calibrated thresholds or official warnings. Forecast confidence decreases with lead time; no probability is implied.</span></p>
@@ -155,6 +190,7 @@
             <a href="https://open-meteo.com/en/docs" target="_blank" rel="noopener">Open-Meteo Weather API</a> ·
             <a href="https://open-meteo.com/en/licence" target="_blank" rel="noopener">CC BY 4.0 attribution</a>
           </p>
+          <p data-i18n="opsObservationSystem">Observation system: marine wave height/direction/period, sea-surface temperature, surface current speed/direction and tide-inclusive sea level; weather 10 m wind, gusts and precipitation probability. The page requests current and hourly data and refreshes every 30 minutes; provider model cycles may differ. Values are model estimates at the separate grid coordinates shown above.</p>
         </div>
       </div>
     </section>
