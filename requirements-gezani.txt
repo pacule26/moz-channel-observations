@@ -1,0 +1,7 @@
+copernicusmarine>=2.5,<3
+cdsapi>=0.7.7,<1
+xarray>=2024.1,<2027
+netCDF4>=1.6,<2
+numpy>=1.26,<3
+pandas>=2.1,<4
+requests>=2.31,<3
