@@ -136,6 +136,24 @@ h1, h2, h3, h4 { font-family: "Manrope", sans-serif; }
 .gezani-analysis-status, .gezani-wave-peak-check { color: var(--navy) !important; font-weight: 700; }
 .gezani-analysis-warnings:empty { display: none; }
 .gezani-analysis-warnings li { color: #805c27; }
+.gezani-visual-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 22px 0; }
+.gezani-visual-card { min-width: 0; padding: 18px; border: 1px solid var(--line); background: #fff; }
+.gezani-visual-card h5 { margin: 0 0 6px; color: var(--navy); font-family: "Manrope", sans-serif; font-size: 15px; }
+.gezani-visual-card > p { margin: 0 0 12px; color: var(--muted); font-size: 10px; line-height: 1.65; }
+.gezani-visual-controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.gezani-visual-controls label, .gezani-series-variable { display: grid; gap: 5px; color: #526d79; font-size: 9px; font-weight: 700; }
+.gezani-visual-controls select, .gezani-series-variable select { max-width: 100%; min-height: 35px; padding: 6px 28px 6px 9px; border: 1px solid #cbd9de; border-radius: 3px; background: #fff; color: var(--navy); font-size: 10px; }
+.gezani-visual-card canvas { display: block; width: 100%; height: auto; border: 1px solid #e1eaed; background: #fff; }
+.gezani-visual-caption { min-height: 16px; margin: 8px 0 !important; font-size: 9px !important; }
+.gezani-map-legend { display: grid; gap: 6px; }
+.gezani-legend-gradient { height: 10px; border-radius: 2px; background: linear-gradient(90deg, #e9f6f8, #4eb1be, #f3cc68, #cb5b43); }
+.gezani-legend-labels { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 8px; }
+.gezani-map-stations, .gezani-series-legend { display: flex; flex-wrap: wrap; gap: 8px 14px; color: #526d79; font-size: 9px; }
+.gezani-map-stations span, .gezani-series-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.gezani-map-stations i, .gezani-series-legend i { width: 9px; height: 9px; flex: 0 0 auto; border: 1px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px rgba(16,52,75,.15); }
+.gezani-series-variable { margin: 12px 0; }
+.gezani-series-legend { margin-top: 9px; }
+.gezani-visual-note { margin: 0 0 18px; padding: 11px 13px; border-left: 3px solid #18a5a4; background: #eef7f7; color: #526d79; font-size: 9px; line-height: 1.7; }
 .gezani-results-table-wrap { overflow-x: auto; margin: 12px 0 18px; }
 .gezani-results-table { width: 100%; min-width: 1150px; border-collapse: collapse; text-align: left; }
 .gezani-results-table-wrap:last-of-type .gezani-results-table { min-width: 800px; }
@@ -396,6 +414,7 @@ footer { padding: 32px 0; background: #07263d; color: white; }
   .section-heading { align-items: flex-start; flex-direction: column; gap: 18px; }
   .section-heading > p { max-width: 500px; }
   .analysis-grid { grid-template-columns: 1fr; }
+  .gezani-visual-grid { grid-template-columns: 1fr; }
   .gezani-case { padding: 20px; }
   .gezani-case-header { flex-direction: column; gap: 14px; }
   .gezani-facts, .gezani-grid { grid-template-columns: 1fr; }

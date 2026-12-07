@@ -348,6 +348,47 @@
             <p data-i18n="gezaniDiagnosticsText">The monthly workflow calculates temperature, currents, chlorophyll-a and wave statistics for the event phases. It publishes only values retrieved from the cited datasets and reports missing samples explicitly.</p>
             <p id="gezani-analysis-status" class="gezani-analysis-status" role="status" aria-live="polite" data-i18n="gezaniAnalysisLoading">Loading the automated ocean analysis…</p>
             <ul id="gezani-analysis-warnings" class="gezani-analysis-warnings"></ul>
+            <div class="gezani-visual-grid">
+              <section class="gezani-visual-card" aria-labelledby="gezani-map-title">
+                <h5 id="gezani-map-title" data-i18n="gezaniMapTitle">Spatial fields</h5>
+                <p data-i18n="gezaniMapIntro">Explore gridded phase composites across the Mozambique Channel.</p>
+                <div class="gezani-visual-controls">
+                  <label for="gezani-map-variable"><span data-i18n="gezaniMapVariable">Map variable</span>
+                    <select id="gezani-map-variable">
+                      <option value="sst_c" data-i18n="gezaniMapSst">Sea-surface temperature (°C)</option>
+                      <option value="current_speed_ms" data-i18n="gezaniMapCurrent">Current speed (m s⁻¹)</option>
+                      <option value="chlor_a_mg_m3" data-i18n="gezaniMapChlorophyll">Chlorophyll-a (mg m⁻³)</option>
+                      <option value="hs_max_m" data-i18n="gezaniMapWaves">Maximum significant wave height (m)</option>
+                    </select>
+                  </label>
+                  <label for="gezani-map-phase"><span data-i18n="gezaniPhase">Phase</span>
+                    <select id="gezani-map-phase">
+                      <option value="PRE" data-i18n="gezaniPhasePre">Before</option>
+                      <option value="CYCLONE" data-i18n="gezaniPhaseCyclone">Cyclone</option>
+                      <option value="POST" data-i18n="gezaniPhasePost">After</option>
+                    </select>
+                  </label>
+                </div>
+                <canvas id="gezani-map-canvas" width="1000" height="560" role="img" aria-label="Gridded ocean field map"></canvas>
+                <p id="gezani-map-caption" class="gezani-visual-caption"></p>
+                <div id="gezani-map-legend" class="gezani-map-legend"></div>
+              </section>
+              <section class="gezani-visual-card" aria-labelledby="gezani-series-title">
+                <h5 id="gezani-series-title" data-i18n="gezaniSeriesTitle">Event time series</h5>
+                <p data-i18n="gezaniSeriesIntro">Daily series at the four reference points from 8–18 February 2026.</p>
+                <label class="gezani-series-variable" for="gezani-series-variable"><span data-i18n="gezaniSeriesVariable">Series variable</span>
+                  <select id="gezani-series-variable">
+                    <option value="sst_c" data-i18n="gezaniMapSst">Sea-surface temperature (°C)</option>
+                    <option value="current_speed_ms" data-i18n="gezaniMapCurrent">Current speed (m s⁻¹)</option>
+                    <option value="chlor_a_mg_m3" data-i18n="gezaniMapChlorophyll">Chlorophyll-a (mg m⁻³)</option>
+                    <option value="hs_max_m" data-i18n="gezaniMapWaves">Maximum significant wave height (m)</option>
+                  </select>
+                </label>
+                <canvas id="gezani-series-canvas" width="1000" height="560" role="img" aria-label="Daily ocean variable time series"></canvas>
+                <div id="gezani-series-legend" class="gezani-series-legend"></div>
+              </section>
+            </div>
+            <p class="gezani-visual-note" data-i18n="gezaniVisualNote">Maps show gridded model/reanalysis composites, not direct observations. Product resolution differs, the map has no coastline or bathymetry layer, and shaded values should not be interpreted as exact shoreline conditions.</p>
             <div class="gezani-results-table-wrap">
               <table class="gezani-results-table">
                 <caption data-i18n="gezaniPhysicalCaption">Daily physical and chlorophyll means by phase</caption>
