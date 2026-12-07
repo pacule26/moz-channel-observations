@@ -1,0 +1,616 @@
+import argparse
+import io
+import json
+import math
+import os
+import tempfile
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import quote
+
+import cdsapi
+import copernicusmarine
+import numpy as np
+import pandas as pd
+import requests
+import xarray as xr
+
+
+ROOT = Path(__file__).resolve().parents[1]
+OUTPUT = ROOT / "data" / "gezani-ocean-analysis.json"
+CMEMS_DATASET = "cmems_mod_glo_phy_my_0.083deg_P1D-m"
+CMEMS_URL = "https://data.marine.copernicus.eu/product/GLOBAL_MULTIYEAR_PHY_001_030/description"
+NOAA_URL = "https://coastwatch.noaa.gov/erddap/griddap/noaacwNPPN20S3ASCIDINEOF2kmDaily"
+NOAA_PRODUCT_URL = "https://coastwatch.noaa.gov/erddap/info/noaacwNPPN20S3ASCIDINEOF2kmDaily/index.html"
+ERA5_URL = "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels"
+PHASES = {
+    "PRE": ("2026-02-08", "2026-02-09"),
+    "CYCLONE": ("2026-02-10", "2026-02-16"),
+    "POST": ("2026-02-17", "2026-02-18"),
+}
+STATIONS = {
+    "Beira": (-19.8, 34.9),
+    "Inhambane/Tofo": (-23.9, 35.5),
+    "Xai-Xai": (-25.0, 33.6),
+    "Maputo": (-25.9, 32.6),
+}
+AREA = {"west": 30, "east": 42, "north": -10, "south": -26}
+
+
+def phase_masks(times):
+    index = pd.DatetimeIndex(pd.to_datetime(times, utc=True))
+    masks = {}
+    for phase, (start, end) in PHASES.items():
+        start_time = pd.Timestamp(f"{start}T00:00:00Z")
+        end_time = pd.Timestamp(f"{end}T00:00:00Z") + pd.Timedelta(days=1)
+        masks[phase] = np.asarray((index >= start_time) & (index < end_time))
+    return index, masks
+
+
+def find_coordinate(dataset, choices):
+    for name in choices:
+        if name in dataset.coords or name in dataset.dims:
+            return name
+    raise ValueError(f"Dataset has none of the required coordinates: {', '.join(choices)}")
+
+
+def distance_km(latitude, longitude, target_latitude, target_longitude):
+    lat_km = (latitude - target_latitude) * 111.32
+    lon_km = (longitude - target_longitude) * 111.32 * math.cos(math.radians(target_latitude))
+    return math.hypot(lat_km, lon_km)
+
+
+def choose_grid_cell(latitudes, longitudes, valid, phase_mask_map, target, radius_km):
+    target_latitude, target_longitude = target
+    candidates = []
+    for lat_index, latitude in enumerate(latitudes):
+        for lon_index, longitude in enumerate(longitudes):
+            distance = distance_km(latitude, longitude, target_latitude, target_longitude)
+            if distance > radius_km:
+                continue
+            point_valid = valid[:, lat_index, lon_index]
+            phase_counts = {
+                phase: int(np.count_nonzero(point_valid & mask))
+                for phase, mask in phase_mask_map.items()
+            }
+            if all(count > 0 for count in phase_counts.values()):
+                candidates.append((distance, -sum(phase_counts.values()), lat_index, lon_index))
+    if not candidates:
+        return None
+    distance, _, lat_index, lon_index = min(candidates)
+    return {
+        "latitude_index": lat_index,
+        "longitude_index": lon_index,
+        "latitude": float(latitudes[lat_index]),
+        "longitude": float(longitudes[lon_index]),
+        "distance_from_requested_km": round(distance, 2),
+    }
+
+
+def round_or_none(value, digits=3):
+    if value is None or not np.isfinite(value):
+        return None
+    return round(float(value), digits)
+
+
+def summarize_physical_point(times, temperature, u_current, v_current):
+    _, masks = phase_masks(times)
+    valid = np.isfinite(temperature) & np.isfinite(u_current) & np.isfinite(v_current)
+    result = {}
+    for phase, phase_mask in masks.items():
+        selected = phase_mask & valid
+        if not np.any(selected):
+            result[phase] = {
+                "temperature_c": None,
+                "u_mean_ms": None,
+                "v_mean_ms": None,
+                "mean_current_speed_ms": None,
+                "vector_mean_speed_ms": None,
+                "samples": 0,
+            }
+            continue
+        selected_u = u_current[selected]
+        selected_v = v_current[selected]
+        mean_u = float(np.mean(selected_u))
+        mean_v = float(np.mean(selected_v))
+        result[phase] = {
+            "temperature_c": round_or_none(np.mean(temperature[selected]), 2),
+            "u_mean_ms": round_or_none(mean_u, 3),
+            "v_mean_ms": round_or_none(mean_v, 3),
+            "mean_current_speed_ms": round_or_none(np.mean(np.hypot(selected_u, selected_v)), 3),
+            "vector_mean_speed_ms": round_or_none(math.hypot(mean_u, mean_v), 3),
+            "samples": int(np.count_nonzero(selected)),
+        }
+    return result
+
+
+def summarize_chlorophyll(frame, target, radius_km):
+    frame = frame.copy()
+    frame["time"] = pd.to_datetime(frame["time"], utc=True, errors="coerce")
+    frame["chlor_a"] = pd.to_numeric(frame["chlor_a"], errors="coerce")
+    frame = frame.dropna(subset=["time", "latitude", "longitude"])
+    frame["chlor_a"] = frame["chlor_a"].where(
+        np.isfinite(frame["chlor_a"]) & (frame["chlor_a"] > 0)
+    )
+    candidates = []
+    for (latitude, longitude), group in frame.groupby(["latitude", "longitude"], sort=False):
+        group = group.sort_values("time")
+        group_times = pd.DatetimeIndex(group["time"])
+        group_valid = group["chlor_a"].notna().to_numpy()
+        counts = {}
+        for phase, (start, end) in PHASES.items():
+            start_time = pd.Timestamp(f"{start}T00:00:00Z")
+            end_time = pd.Timestamp(f"{end}T00:00:00Z") + pd.Timedelta(days=1)
+            counts[phase] = int(np.count_nonzero(
+                group_valid & np.asarray((group_times >= start_time) & (group_times < end_time))
+            ))
+        if all(count > 0 for count in counts.values()):
+            distance = distance_km(float(latitude), float(longitude), *target)
+            if distance <= radius_km:
+                candidates.append((distance, -sum(counts.values()), float(latitude), float(longitude), group))
+    if not candidates:
+        return None
+
+    distance, _, latitude, longitude, selected = min(candidates, key=lambda item: item[:2])
+    selected_times = pd.DatetimeIndex(selected["time"])
+    selected_values = selected["chlor_a"].to_numpy(dtype=float)
+    phases = {}
+    for phase, (start, end) in PHASES.items():
+        start_time = pd.Timestamp(f"{start}T00:00:00Z")
+        end_time = pd.Timestamp(f"{end}T00:00:00Z") + pd.Timedelta(days=1)
+        mask = np.asarray((selected_times >= start_time) & (selected_times < end_time))
+        values = selected_values[mask]
+        values = values[np.isfinite(values)]
+        phases[phase] = {
+            "mean_mg_m3": round_or_none(np.mean(values), 3) if values.size else None,
+            "samples": int(values.size),
+        }
+    return {
+        "status": "ok",
+        "grid_coordinates": {
+            "latitude": latitude,
+            "longitude": longitude,
+            "distance_from_requested_km": round(distance, 2),
+        },
+        "phases": phases,
+    }
+
+
+def summarize_wave_point(times, significant_wave_height, mean_wave_period):
+    index, masks = phase_masks(times)
+    valid = np.isfinite(significant_wave_height) & (significant_wave_height > 0)
+    if not np.any(valid):
+        return None
+
+    def peak_for(mask):
+        positions = np.flatnonzero(mask & valid)
+        if not positions.size:
+            return {"hs_max_m": None, "time_utc": None, "mean_wave_period_s": None}
+        position = positions[int(np.argmax(significant_wave_height[positions]))]
+        period = mean_wave_period[position] if mean_wave_period is not None else np.nan
+        if not np.isfinite(period) or period < 0 or period >= 100:
+            period = np.nan
+        return {
+            "hs_max_m": round_or_none(significant_wave_height[position], 2),
+            "time_utc": index[position].isoformat().replace("+00:00", "Z"),
+            "mean_wave_period_s": round_or_none(period, 2),
+        }
+
+    february_mask = (index >= pd.Timestamp("2026-02-01T00:00:00Z")) & (
+        index < pd.Timestamp("2026-03-01T00:00:00Z")
+    )
+    return {
+        "phases": {phase: peak_for(mask) for phase, mask in masks.items()},
+        "february_max": peak_for(np.asarray(february_mask)),
+        "daily_max_hs": [
+            {"date": str(day), **peak_for(np.asarray(index.date == day))}
+            for day in sorted(set(index.date))
+            if np.any(np.asarray(index.date == day) & valid)
+        ],
+    }
+
+
+def load_cmems(tmp_dir):
+    username = os.environ.get("COPERNICUSMARINE_SERVICE_USERNAME")
+    password = os.environ.get("COPERNICUSMARINE_SERVICE_PASSWORD")
+    if not username or not password:
+        raise RuntimeError(
+            "Set COPERNICUSMARINE_SERVICE_USERNAME and COPERNICUSMARINE_SERVICE_PASSWORD "
+            "as GitHub Actions secrets."
+        )
+    output_dir = Path(tmp_dir) / "cmems"
+    output_dir.mkdir(parents=True, exist_ok=True)
+    copernicusmarine.subset(
+        dataset_id=CMEMS_DATASET,
+        variables=["thetao", "uo", "vo"],
+        minimum_longitude=AREA["west"],
+        maximum_longitude=AREA["east"],
+        minimum_latitude=AREA["south"],
+        maximum_latitude=AREA["north"],
+        start_datetime="2026-02-01T00:00:00",
+        end_datetime="2026-02-28T23:59:59",
+        minimum_depth=0,
+        maximum_depth=1,
+        output_filename="gezani_glorys.nc",
+        output_directory=str(output_dir),
+        disable_progress_bar=True,
+    )
+    file_path = output_dir / "gezani_glorys.nc"
+    if not file_path.is_file():
+        raise FileNotFoundError(f"Copernicus Marine did not create the expected file: {file_path}")
+    return xr.open_dataset(file_path).load()
+
+
+def analyze_physical(dataset):
+    time_name = find_coordinate(dataset, ["time"])
+    latitude_name = find_coordinate(dataset, ["latitude", "lat"])
+    longitude_name = find_coordinate(dataset, ["longitude", "lon"])
+    depth_name = next((name for name in ["depth", "deptht"] if name in dataset.dims), None)
+    if depth_name:
+        depths = np.asarray(dataset[depth_name].values, dtype=float)
+        dataset = dataset.isel({depth_name: int(np.argmin(np.abs(depths - 0.5)))}, drop=True)
+
+    temperature_variable = dataset["thetao"]
+    temperature_units = str(temperature_variable.attrs.get("units", "")).lower()
+    if temperature_units in {"k", "kelvin"}:
+        temperature_variable = temperature_variable - 273.15
+    elif "c" not in temperature_units:
+        raise ValueError(f"Unexpected GLORYS thetao units: {temperature_units or 'missing'}")
+
+    times = pd.DatetimeIndex(pd.to_datetime(dataset[time_name].values, utc=True))
+    month_mask = np.asarray(
+        (times >= pd.Timestamp("2026-02-01T00:00:00Z"))
+        & (times < pd.Timestamp("2026-03-01T00:00:00Z"))
+    )
+    if not np.any(month_mask):
+        raise ValueError("GLORYS returned no samples for February 2026.")
+    times = times[month_mask]
+    temperature = temperature_variable.transpose(time_name, latitude_name, longitude_name).values[month_mask].astype(float)
+    u_current = dataset["uo"].transpose(time_name, latitude_name, longitude_name).values[month_mask].astype(float)
+    v_current = dataset["vo"].transpose(time_name, latitude_name, longitude_name).values[month_mask].astype(float)
+    valid = np.isfinite(temperature) & np.isfinite(u_current) & np.isfinite(v_current)
+    latitudes = np.asarray(dataset[latitude_name].values, dtype=float)
+    longitudes = np.asarray(dataset[longitude_name].values, dtype=float)
+    _, masks = phase_masks(times)
+    results = {}
+
+    for name, target in STATIONS.items():
+        cell = choose_grid_cell(latitudes, longitudes, valid, masks, target, 60)
+        if not cell:
+            results[name] = {
+                "status": "no_valid_grid_cell",
+                "reason": "No joint SST/current grid cell within 60 km has samples in all three phases.",
+            }
+            continue
+        i = cell["latitude_index"]
+        j = cell["longitude_index"]
+        results[name] = {
+            "status": "ok",
+            "grid_coordinates": {
+                "latitude": cell["latitude"],
+                "longitude": cell["longitude"],
+                "distance_from_requested_km": cell["distance_from_requested_km"],
+            },
+            "phases": summarize_physical_point(
+                times, temperature[:, i, j], u_current[:, i, j], v_current[:, i, j]
+            ),
+        }
+    return results
+
+
+def fetch_chlorophyll_station(session, target):
+    target_latitude, target_longitude = target
+    start = "2026-02-08T12:00:00Z"
+    end = "2026-02-18T12:00:00Z"
+    for radius in (0.2, 0.6):
+        query = (
+            f"chlor_a[({start}):1:({end})][(0.0)]"
+            f"[({target_latitude + radius:.4f}):1:({target_latitude - radius:.4f})]"
+            f"[({target_longitude - radius:.4f}):1:({target_longitude + radius:.4f})]"
+        )
+        url = f"{NOAA_URL}.csv?{quote(query, safe='(),:')}"
+        response = session.get(url, timeout=90)
+        response.raise_for_status()
+        frame = pd.read_csv(io.StringIO(response.text), skiprows=[1])
+        required = {"time", "latitude", "longitude", "chlor_a"}
+        missing = required.difference(frame.columns)
+        if missing:
+            raise ValueError(f"NOAA ERDDAP response is missing columns: {', '.join(sorted(missing))}")
+        frame["latitude"] = pd.to_numeric(frame["latitude"], errors="coerce")
+        frame["longitude"] = pd.to_numeric(frame["longitude"], errors="coerce")
+        selected = summarize_chlorophyll(frame, target, radius * 111.32)
+        if selected:
+            selected["source_url"] = url
+            selected["search_radius_km"] = round(radius * 111.32, 1)
+            return selected
+    return {
+        "status": "no_valid_grid_cell",
+        "reason": f"No valid DINEOF pixel within {0.6 * 111.32:.1f} km has samples in every phase.",
+    }
+
+
+def load_chlorophyll():
+    session = requests.Session()
+    session.headers.update({"User-Agent": "Marineink-Gezani-Analysis/1.0"})
+    return {
+        name: fetch_chlorophyll_station(session, target)
+        for name, target in STATIONS.items()
+    }
+
+
+def load_era5(tmp_dir):
+    api_key = os.environ.get("CDS_API_KEY")
+    if not api_key:
+        raise RuntimeError("Set CDS_API_KEY as a GitHub Actions secret.")
+    output_path = Path(tmp_dir) / "gezani_era5_waves.nc"
+    client = cdsapi.Client(
+        url=os.environ.get("CDS_API_URL", "https://cds.climate.copernicus.eu/api"),
+        key=api_key,
+    )
+    client.retrieve(
+        "reanalysis-era5-single-levels",
+        {
+            "product_type": ["reanalysis"],
+            "variable": [
+                "significant_height_of_combined_wind_waves_and_swell",
+                "mean_wave_period",
+            ],
+            "year": ["2026"],
+            "month": ["02"],
+            "day": [f"{day:02d}" for day in range(1, 29)],
+            "time": [f"{hour:02d}:00" for hour in range(24)],
+            "area": [-10, 30, -26, 42],
+            "data_format": "netcdf",
+        },
+        str(output_path),
+    )
+    if not output_path.is_file():
+        raise FileNotFoundError(f"CDS did not create the expected file: {output_path}")
+    return xr.open_dataset(output_path).load()
+
+
+def analyze_waves(dataset):
+    time_name = find_coordinate(dataset, ["time", "valid_time"])
+    latitude_name = find_coordinate(dataset, ["latitude", "lat"])
+    longitude_name = find_coordinate(dataset, ["longitude", "lon"])
+    hs_name = next(
+        (name for name in ["swh", "significant_height_of_combined_wind_waves_and_swell"] if name in dataset.data_vars),
+        None,
+    )
+    if not hs_name:
+        raise ValueError("ERA5 NetCDF does not contain significant wave height (swh).")
+    period_name = next(
+        (name for name in ["mwp", "mean_wave_period"] if name in dataset.data_vars),
+        None,
+    )
+    times = pd.DatetimeIndex(pd.to_datetime(dataset[time_name].values, utc=True))
+    hs = dataset[hs_name].squeeze(drop=True).transpose(time_name, latitude_name, longitude_name).values.astype(float)
+    period = None
+    if period_name:
+        period = dataset[period_name].squeeze(drop=True).transpose(time_name, latitude_name, longitude_name).values.astype(float)
+    valid = np.isfinite(hs) & (hs > 0) & (hs < 100)
+    latitudes = np.asarray(dataset[latitude_name].values, dtype=float)
+    longitudes = np.asarray(dataset[longitude_name].values, dtype=float)
+    _, masks = phase_masks(times)
+    results = {}
+
+    for name, target in STATIONS.items():
+        cell = choose_grid_cell(latitudes, longitudes, valid, masks, target, 60)
+        if not cell:
+            results[name] = {
+                "status": "no_valid_grid_cell",
+                "reason": "No positive ERA5 wave-height grid cell within 60 km has data in all three phases.",
+            }
+            continue
+        i = cell["latitude_index"]
+        j = cell["longitude_index"]
+        summary = summarize_wave_point(
+            times,
+            hs[:, i, j],
+            period[:, i, j] if period is not None else None,
+        )
+        if not summary:
+            results[name] = {"status": "no_valid_wave_data"}
+            continue
+        results[name] = {
+            "status": "ok",
+            "grid_coordinates": {
+                "latitude": cell["latitude"],
+                "longitude": cell["longitude"],
+                "distance_from_requested_km": cell["distance_from_requested_km"],
+            },
+            **summary,
+        }
+    return results
+
+
+def build_snapshot(physical, chlorophyll, waves, generated_at=None):
+    warnings = []
+    stations = []
+    for name, (latitude, longitude) in STATIONS.items():
+        station = {
+            "name": name,
+            "requested_coordinates": {"latitude": latitude, "longitude": longitude},
+            "physical": physical[name],
+            "chlorophyll": chlorophyll[name],
+            "waves": waves[name],
+        }
+        for product in ("physical", "chlorophyll", "waves"):
+            if station[product].get("status") != "ok":
+                warnings.append(f"{name}: {product} unavailable: {station[product].get('reason', 'no valid samples')}")
+        stations.append(station)
+
+    wave_peaks = [
+        (station["waves"]["february_max"]["hs_max_m"], station["waves"]["february_max"]["time_utc"], station["name"])
+        for station in stations
+        if station["waves"].get("status") == "ok" and station["waves"].get("february_max", {}).get("hs_max_m") is not None
+    ]
+    regional_peak = None
+    if wave_peaks:
+        height, time_utc, station_name = max(wave_peaks, key=lambda item: item[0])
+        regional_peak = {
+            "hs_max_m": height,
+            "time_utc": time_utc,
+            "reference_station": station_name,
+            "scope": "maximum among the four reference-point grid cells, not the full regional domain",
+            "reported_16_february_peak": "confirmed" if time_utc.startswith("2026-02-16") else "not_confirmed",
+        }
+
+    complete_products = sum(
+        station[product].get("status") == "ok"
+        for station in stations
+        for product in ("physical", "chlorophyll", "waves")
+    )
+    total_products = len(stations) * 3
+    return {
+        "schema_version": 1,
+        "status": "complete" if complete_products == total_products else "partial",
+        "generated_at": generated_at or datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+        "study_period": {"start": "2026-02-01", "end": "2026-02-28"},
+        "phases": PHASES,
+        "study_area": AREA,
+        "sources": {
+            "physical": {
+                "name": "Copernicus Marine GLORYS12V1",
+                "dataset_id": CMEMS_DATASET,
+                "url": CMEMS_URL,
+                "variables": ["thetao", "uo", "vo"],
+                "sampling": "daily; depth nearest 0.5 m within the requested 0–1 m range",
+            },
+            "chlorophyll": {
+                "name": "NOAA CoastWatch VIIRS / OLCI DINEOF",
+                "dataset_id": "noaacwNPPN20S3ASCIDINEOF2kmDaily",
+                "url": NOAA_PRODUCT_URL,
+                "variable": "chlor_a",
+                "units": "mg m-3",
+                "limitation": "Daily gap-filled product; DINEOF may smooth short-lived features.",
+            },
+            "waves": {
+                "name": "Copernicus Climate Change Service ERA5",
+                "dataset": "reanalysis-era5-single-levels",
+                "url": ERA5_URL,
+                "variables": ["significant wave height (swh)", "mean wave period (mwp)"],
+                "sampling": "hourly; nearest valid grid cell to each reference point",
+            },
+        },
+        "wind_units": "m s-1",
+        "wave_units": "m",
+        "current_speed_note": "Mean current speed is the mean of pointwise vector magnitudes; vector-mean speed is computed from phase-mean U and V.",
+        "wave_peak_check": regional_peak,
+        "warnings": warnings,
+        "stations": stations,
+    }
+
+
+def run_self_tests():
+    times = pd.to_datetime([
+        "2026-02-08T12:00:00Z", "2026-02-09T12:00:00Z",
+        "2026-02-10T12:00:00Z", "2026-02-16T12:00:00Z",
+        "2026-02-17T12:00:00Z", "2026-02-18T12:00:00Z",
+        "2026-02-19T12:00:00Z",
+    ], utc=True)
+    index, masks = phase_masks(times)
+    assert len(index) == 7
+    assert [int(mask.sum()) for mask in masks.values()] == [2, 2, 2]
+
+    physical = summarize_physical_point(
+        times[:6],
+        np.asarray([28, 29, 30, 31, 32, 33], dtype=float),
+        np.asarray([3, -3, 0, 0, 3, 0], dtype=float),
+        np.asarray([4, -4, 0, 0, 4, 0], dtype=float),
+    )
+    assert physical["PRE"]["samples"] == 2
+    assert physical["PRE"]["mean_current_speed_ms"] == 5.0
+    assert physical["PRE"]["vector_mean_speed_ms"] == 0.0
+    assert physical["CYCLONE"]["temperature_c"] == 30.5
+
+    chlorophyll_rows = []
+    for latitude, longitude, values in (
+        (-20.0, 35.0, [np.nan] * 6),
+        (-20.0, 35.1, [1, 2, 3, 4, 5, 6]),
+    ):
+        for timestamp, value in zip(times[:6], values):
+            chlorophyll_rows.append({
+                "time": timestamp,
+                "latitude": latitude,
+                "longitude": longitude,
+                "chlor_a": value,
+            })
+    chlorophyll = summarize_chlorophyll(
+        pd.DataFrame(chlorophyll_rows),
+        (-20.0, 35.0),
+        20,
+    )
+    assert chlorophyll["grid_coordinates"]["longitude"] == 35.1
+    assert chlorophyll["phases"]["PRE"]["mean_mg_m3"] == 1.5
+
+    wave = summarize_wave_point(
+        times,
+        np.asarray([1, 2, 3, 4, 5, 6, 7], dtype=float),
+        np.asarray([8, 8, 8, 8, 8, 8, 8], dtype=float),
+    )
+    assert wave["phases"]["CYCLONE"]["hs_max_m"] == 4.0
+    assert wave["february_max"]["time_utc"].startswith("2026-02-19")
+    assert choose_grid_cell(
+        np.asarray([-20.0, -20.1]),
+        np.asarray([35.0, 35.1]),
+        np.ones((7, 2, 2), dtype=bool),
+        masks,
+        (-20.0, 35.0),
+        60,
+    )["latitude_index"] == 0
+    print("Gezani ocean-analysis self-test passed.")
+
+
+def run_analysis():
+    missing = [
+        name for name in (
+            "COPERNICUSMARINE_SERVICE_USERNAME",
+            "COPERNICUSMARINE_SERVICE_PASSWORD",
+            "CDS_API_KEY",
+        ) if not os.environ.get(name)
+    ]
+    if missing:
+        raise RuntimeError(f"Missing required GitHub Secrets: {', '.join(missing)}")
+
+    with tempfile.TemporaryDirectory(prefix="gezani-ocean-analysis-") as tmp_dir:
+        physical_dataset = load_cmems(tmp_dir)
+        try:
+            physical = analyze_physical(physical_dataset)
+        finally:
+            physical_dataset.close()
+
+        chlorophyll = load_chlorophyll()
+
+        wave_dataset = load_era5(tmp_dir)
+        try:
+            waves = analyze_waves(wave_dataset)
+        finally:
+            wave_dataset.close()
+
+    snapshot = build_snapshot(physical, chlorophyll, waves)
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    temporary_output = OUTPUT.with_suffix(".json.tmp")
+    temporary_output.write_text(
+        json.dumps(snapshot, ensure_ascii=False, indent=2, allow_nan=False) + "\n",
+        encoding="utf-8",
+    )
+    temporary_output.replace(OUTPUT)
+    print(
+        f"Updated {OUTPUT.relative_to(ROOT)}: {snapshot['status']} "
+        f"({len(snapshot['warnings'])} station/product gaps)."
+    )
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Build Gezani event diagnostics from operational ocean datasets.")
+    parser.add_argument("--self-test", action="store_true", help="Run deterministic tests without downloading datasets.")
+    args = parser.parse_args()
+    if args.self_test:
+        run_self_tests()
+    else:
+        run_analysis()
+
+
+if __name__ == "__main__":
+    main()
