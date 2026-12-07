@@ -352,21 +352,38 @@
             <div class="gezani-visual-grid">
               <section class="gezani-visual-card" aria-labelledby="gezani-map-title">
                 <h5 id="gezani-map-title" data-i18n="gezaniMapTitle">Spatial distribution · Mozambique Channel</h5>
-                <p data-i18n="gezaniMapIntro">Real OpenStreetMap basemap. Choose an ocean variable and event phase to view its source-grid distribution.</p>
+                <p data-i18n="gezaniMapIntro">Real OpenStreetMap basemap. Choose a map product to view source-grid values across the event.</p>
                 <div class="gezani-visual-controls">
-                  <label for="gezani-map-variable"><span data-i18n="gezaniMapVariable">Map variable</span>
+                  <label for="gezani-map-mode"><span data-i18n="gezaniMapMode">Map product</span>
+                    <select id="gezani-map-mode">
+                      <option value="phase" data-i18n="gezaniMapModePhases">Phase composites</option>
+                      <option value="daily_sst" data-i18n="gezaniMapModeDailySst">Daily maximum SST</option>
+                      <option value="sst_anomaly" data-i18n="gezaniMapModeAnomaly">SST phase anomalies</option>
+                    </select>
+                  </label>
+                  <label id="gezani-map-variable-control" for="gezani-map-variable"><span data-i18n="gezaniMapVariable">Map variable</span>
                     <select id="gezani-map-variable">
                       <option value="sst_c" data-i18n="gezaniMapSst">Sea-surface temperature (°C)</option>
                       <option value="current_speed_ms" data-i18n="gezaniMapCurrent">Current speed (m s⁻¹)</option>
                       <option value="chlor_a_mg_m3" data-i18n="gezaniMapChlorophyll">Chlorophyll-a (mg m⁻³)</option>
                       <option value="hs_max_m" data-i18n="gezaniMapWaves">Maximum significant wave height (m)</option>
+                      <option value="wave_energy_max_j_m2" data-i18n="gezaniMapWaveEnergy">Maximum wave energy density (J m⁻²)</option>
                     </select>
                   </label>
-                  <label for="gezani-map-phase"><span data-i18n="gezaniPhase">Phase</span>
+                  <label id="gezani-map-phase-control" for="gezani-map-phase"><span data-i18n="gezaniPhase">Phase</span>
                     <select id="gezani-map-phase">
-                      <option value="PRE" data-i18n="gezaniPhasePre">Before</option>
-                      <option value="CYCLONE" data-i18n="gezaniPhaseCyclone">Cyclone</option>
-                      <option value="POST" data-i18n="gezaniPhasePost">After</option>
+                      <option value="PRE" data-i18n="gezaniMapPhasePre">Pre-cyclone · 8–9 Feb</option>
+                      <option value="CYCLONE" data-i18n="gezaniMapPhaseCyclone">Cyclone · 10–16 Feb</option>
+                      <option value="POST" data-i18n="gezaniMapPhasePost">Post-cyclone · 17–18 Feb</option>
+                    </select>
+                  </label>
+                  <label id="gezani-map-date-control" for="gezani-map-date" hidden><span data-i18n="gezaniMapDate">Date</span>
+                    <select id="gezani-map-date"><option value="" data-i18n="gezaniMapNoDates">Daily SST maps unavailable</option></select>
+                  </label>
+                  <label id="gezani-map-anomaly-control" for="gezani-map-anomaly" hidden><span data-i18n="gezaniAnomalyComparison">Phase comparison</span>
+                    <select id="gezani-map-anomaly">
+                      <option value="CYCLONE_MINUS_PRE" data-i18n="gezaniMapAnomalyCyclonePre">Cyclone minus pre-cyclone</option>
+                      <option value="POST_MINUS_PRE" data-i18n="gezaniMapAnomalyPostPre">Post-cyclone minus pre-cyclone</option>
                     </select>
                   </label>
                 </div>

@@ -61,21 +61,29 @@ const translations = {
     gezaniAnalysisLoadError: "Could not load the automated ocean analysis.",
     gezaniAnalysisComplete: "Retrieved {date} UTC · Available point/product combinations: {available}/{total}.",
     gezaniAnalysisPartial: "Partial result retrieved {date} UTC · Available point/product combinations: {available}/{total}. Check the per-source gaps below.",
-    gezaniMapTitle: "Spatial distribution · Mozambique Channel", gezaniMapIntro: "Real OpenStreetMap basemap. Choose an ocean variable and event phase to view its source-grid distribution.",
-    gezaniMapVariable: "Map variable", gezaniSeriesVariable: "Series variable",
+    gezaniMapTitle: "Spatial distribution · Mozambique Channel", gezaniMapIntro: "Real OpenStreetMap basemap. Choose a map product to view source-grid values across the event.",
+    gezaniMapMode: "Map product", gezaniMapModePhases: "Phase composites", gezaniMapModeDailySst: "Daily maximum SST", gezaniMapModeAnomaly: "SST phase anomalies",
+    gezaniMapVariable: "Map variable", gezaniSeriesVariable: "Series variable", gezaniMapDate: "Date", gezaniAnomalyComparison: "Phase comparison",
+    gezaniMapAnomalyCyclonePre: "Cyclone minus pre-cyclone", gezaniMapAnomalyPostPre: "Post-cyclone minus pre-cyclone",
+    gezaniMapPhasePre: "Pre-cyclone · 8–9 Feb", gezaniMapPhaseCyclone: "Cyclone · 10–16 Feb", gezaniMapPhasePost: "Post-cyclone · 17–18 Feb",
     gezaniMapSst: "Sea-surface temperature (°C)", gezaniMapCurrent: "Current speed (m s⁻¹)",
     gezaniMapChlorophyll: "Chlorophyll-a (mg m⁻³)", gezaniMapWaves: "Maximum significant wave height (m)",
+    gezaniMapWaveEnergy: "Maximum wave energy density (J m⁻²)", gezaniDailySst: "Daily maximum SST (°C)", gezaniSstAnomaly: "SST anomaly (°C)",
     gezaniSeriesTitle: "Event time series", gezaniSeriesIntro: "Daily values at the four reference points from 8–18 February 2026.",
-    gezaniVisualNote: "Basemap: © OpenStreetMap contributors. Coastlines, islands and place names show real geography; coloured cells are values from the named gridded data products, not direct observations. Bathymetry is not shown, and grid resolution differs by product.",
+    gezaniVisualNote: "Basemap: © OpenStreetMap contributors. Coloured cells are actual gridded data, not direct observations. Daily SST maxima use hourly ERA5; phase anomalies are cyclone/post phase means minus the pre-cyclone mean. Wave energy is derived as E = ρgHs²/16 (ρ=1025 kg m⁻³). No bathymetry is shown; grid resolution differs by product.",
     gezaniMapUnavailable: "This snapshot has no regional data layer yet. The basemap still shows the real Mozambique Channel; run the updated workflow to add source-grid values.",
     gezaniMapLibraryUnavailable: "The interactive basemap could not load. Check the internet connection; no substitute or estimated geography is shown.",
+    gezaniMapTileError: "Map tiles could not be loaded from OpenStreetMap. Check the internet connection.",
+    gezaniMapNoDates: "Daily SST maps are unavailable in this snapshot.",
     gezaniSeriesUnavailable: "Daily series are not included in this snapshot. Run the updated data workflow to generate the chart.",
     gezaniMapCaption: "{source} · {phase} phase · approximate grid spacing {resolution}°.",
-    gezaniMapNoValues: "No valid values for this variable and phase.",
+    gezaniDailySstCaption: "ERA5 hourly daily maximum SST · {date} UTC · grid spacing ≈{resolution}°.",
+    gezaniAnomalyCaption: "ERA5 SST · {comparison} · pre-cyclone mean as reference · grid spacing ≈{resolution}°.",
+    gezaniMapNoValues: "No valid values for the selected map product.",
     gezaniSeriesCaption: "{variable} · daily values · 8–18 February 2026.",
     gezaniMapLongitude: "Longitude", gezaniMapLatitude: "Latitude", gezaniNoData: "No data",
     gezaniMapSourcePhysical: "GLORYS", gezaniMapSourceChlorophyll: "NOAA DINEOF",
-    gezaniMapSourceWaves: "ERA5",
+    gezaniMapSourceWaves: "ERA5", gezaniMapSourceEra5Sst: "ERA5 SST",
     gezaniPhysicalCaption: "Daily physical and chlorophyll means by phase",
     gezaniWavesCaption: "ERA5 maximum Hs · time (UTC) · mean period at peak",
     gezaniStation: "Reference point", gezaniPhase: "Phase",
@@ -248,21 +256,29 @@ const translations = {
     gezaniAnalysisLoadError: "Não foi possível carregar a análise oceânica automatizada.",
     gezaniAnalysisComplete: "Dados obtidos em {date} UTC · Combinações ponto/produto disponíveis: {available}/{total}.",
     gezaniAnalysisPartial: "Resultado parcial obtido em {date} UTC · Combinações ponto/produto disponíveis: {available}/{total}. Consulte as lacunas por fonte abaixo.",
-    gezaniMapTitle: "Distribuição espacial · Canal de Moçambique", gezaniMapIntro: "Mapa-base real do OpenStreetMap. Escolha uma variável oceânica e uma fase do evento para ver a distribuição na grelha da fonte.",
-    gezaniMapVariable: "Variável do mapa", gezaniSeriesVariable: "Variável da série",
+    gezaniMapTitle: "Distribuição espacial · Canal de Moçambique", gezaniMapIntro: "Mapa-base real do OpenStreetMap. Escolha um produto e a fase para ver a distribuição na grelha da fonte.",
+    gezaniMapMode: "Produto do mapa", gezaniMapModePhases: "Composições por fase", gezaniMapModeDailySst: "SST máxima diária", gezaniMapModeAnomaly: "Anomalias de SST por fase",
+    gezaniMapVariable: "Variável do mapa", gezaniSeriesVariable: "Variável da série", gezaniMapDate: "Data", gezaniAnomalyComparison: "Comparação entre fases",
+    gezaniMapAnomalyCyclonePre: "Ciclone menos pré-ciclone", gezaniMapAnomalyPostPre: "Pós-ciclone menos pré-ciclone",
+    gezaniMapPhasePre: "Pré-ciclone · 8–9 fev.", gezaniMapPhaseCyclone: "Ciclone · 10–16 fev.", gezaniMapPhasePost: "Pós-ciclone · 17–18 fev.",
     gezaniMapSst: "Temperatura da superfície do mar (°C)", gezaniMapCurrent: "Velocidade da corrente (m s⁻¹)",
     gezaniMapChlorophyll: "Clorofila-a (mg m⁻³)", gezaniMapWaves: "Altura máxima significativa das ondas (m)",
+    gezaniMapWaveEnergy: "Densidade máxima da energia das ondas (J m⁻²)", gezaniDailySst: "SST máxima diária (°C)", gezaniSstAnomaly: "Anomalia de SST (°C)",
     gezaniSeriesTitle: "Séries temporais do evento", gezaniSeriesIntro: "Valores diários nos quatro pontos de referência, de 8 a 18 de fevereiro de 2026.",
-    gezaniVisualNote: "Mapa-base: © contribuidores do OpenStreetMap. As linhas costeiras, ilhas e localidades representam geografia real; as células coloridas são valores dos produtos em grelha identificados, não observações diretas. Não é mostrada batimetria e a resolução varia entre produtos.",
+    gezaniVisualNote: "Mapa-base: © contribuidores do OpenStreetMap. As células coloridas são dados reais em grelha, não observações diretas. Os máximos diários de SST usam ERA5 horário; as anomalias são as médias das fases de ciclone/pós-ciclone menos a média pré-ciclone. A energia das ondas é derivada por E = ρgHs²/16 (ρ=1025 kg m⁻³). Não é mostrada batimetria e a resolução varia entre produtos.",
     gezaniMapUnavailable: "Este instantâneo ainda não tem a camada regional de dados. O mapa-base continua a mostrar o Canal de Moçambique real; execute o workflow atualizado para acrescentar valores das grelhas.",
     gezaniMapLibraryUnavailable: "Não foi possível carregar o mapa-base interativo. Verifique a ligação à internet; não será mostrada geografia estimada ou substituta.",
+    gezaniMapTileError: "Não foi possível carregar os mosaicos do OpenStreetMap. Verifique a ligação à internet.",
+    gezaniMapNoDates: "Os mapas diários de SST não estão disponíveis neste instantâneo.",
     gezaniSeriesUnavailable: "Este instantâneo não inclui séries diárias. Execute o workflow de dados atualizado para gerar o gráfico.",
     gezaniMapCaption: "{source} · fase {phase} · espaçamento aproximado da grelha: {resolution}°.",
-    gezaniMapNoValues: "Sem valores válidos para esta variável e fase.",
+    gezaniDailySstCaption: "Máximo diário de SST horário ERA5 · {date} UTC · espaçamento da grelha ≈{resolution}°.",
+    gezaniAnomalyCaption: "SST ERA5 · {comparison} · média pré-ciclone como referência · espaçamento da grelha ≈{resolution}°.",
+    gezaniMapNoValues: "Sem valores válidos para o produto de mapa selecionado.",
     gezaniSeriesCaption: "{variable} · valores diários · 8–18 de fevereiro de 2026.",
     gezaniMapLongitude: "Longitude", gezaniMapLatitude: "Latitude", gezaniNoData: "Sem dados",
     gezaniMapSourcePhysical: "GLORYS", gezaniMapSourceChlorophyll: "NOAA DINEOF",
-    gezaniMapSourceWaves: "ERA5",
+    gezaniMapSourceWaves: "ERA5", gezaniMapSourceEra5Sst: "SST ERA5",
     gezaniPhysicalCaption: "Médias diárias físicas e de clorofila por fase",
     gezaniWavesCaption: "Hs máximo ERA5 · hora (UTC) · período médio no pico",
     gezaniStation: "Ponto de referência", gezaniPhase: "Fase",
@@ -604,6 +620,18 @@ const gezaniVisualVariables = {
   hs_max_m: {
     label: "gezaniMapWaves", source: "waves", mapField: "hs_max_m",
     seriesProduct: "waves", seriesField: "hs_max_m", unit: "m"
+  },
+  wave_energy_max_j_m2: {
+    label: "gezaniMapWaveEnergy", source: "waves", mapField: "wave_energy_max_j_m2",
+    unit: "J m⁻²"
+  },
+  daily_sst_max_c: {
+    label: "gezaniDailySst", source: "era5_sst", unit: "°C",
+    sourceLabel: "gezaniMapSourceEra5Sst"
+  },
+  sst_anomaly_c: {
+    label: "gezaniSstAnomaly", source: "era5_sst", unit: "°C",
+    sourceLabel: "gezaniMapSourceEra5Sst"
   }
 };
 
@@ -622,6 +650,23 @@ function gezaniValueColour(value, minimum, maximum) {
     [1, [203, 91, 67]]
   ];
   const position = maximum === minimum ? 0.5 : (value - minimum) / (maximum - minimum);
+  const upperIndex = Math.max(1, stops.findIndex(([stop]) => stop >= position));
+  const [lowerPosition, lower] = stops[upperIndex - 1];
+  const [upperPosition, upper] = stops[upperIndex];
+  const fraction = Math.max(0, Math.min(1, (position - lowerPosition) / (upperPosition - lowerPosition)));
+  const channels = lower.map((channel, index) => Math.round(channel + (upper[index] - channel) * fraction));
+  return `rgb(${channels.join(",")})`;
+}
+
+function gezaniAnomalyColour(value, limit) {
+  const stops = [
+    [0, [33, 102, 172]],
+    [0.25, [103, 169, 207]],
+    [0.5, [247, 247, 247]],
+    [0.75, [239, 138, 98]],
+    [1, [178, 24, 43]]
+  ];
+  const position = limit === 0 ? 0.5 : (value + limit) / (2 * limit);
   const upperIndex = Math.max(1, stops.findIndex(([stop]) => stop >= position));
   const [lowerPosition, lower] = stops[upperIndex - 1];
   const [upperPosition, upper] = stops[upperIndex];
@@ -653,11 +698,23 @@ function renderGezaniMap() {
   const mapElement = document.getElementById("gezani-map");
   const caption = document.getElementById("gezani-map-caption");
   const legend = document.getElementById("gezani-map-legend");
-  const variable = gezaniVisualVariables[document.getElementById("gezani-map-variable")?.value];
+  const mode = document.getElementById("gezani-map-mode")?.value || "phase";
+  const phaseVariable = gezaniVisualVariables[document.getElementById("gezani-map-variable")?.value];
+  const variable = mode === "daily_sst"
+    ? gezaniVisualVariables.daily_sst_max_c
+    : mode === "sst_anomaly"
+      ? gezaniVisualVariables.sst_anomaly_c
+      : phaseVariable;
   const phase = document.getElementById("gezani-map-phase")?.value || "PRE";
-  if (!mapElement || !caption || !legend || !variable) return;
+  const dateSelect = document.getElementById("gezani-map-date");
+  const anomalySelect = document.getElementById("gezani-map-anomaly");
+  if (!mapElement || !caption || !legend || !variable || !dateSelect || !anomalySelect) return;
 
   legend.replaceChildren();
+  document.getElementById("gezani-map-variable-control").hidden = mode !== "phase";
+  document.getElementById("gezani-map-phase-control").hidden = mode !== "phase";
+  document.getElementById("gezani-map-date-control").hidden = mode !== "daily_sst";
+  document.getElementById("gezani-map-anomaly-control").hidden = mode !== "sst_anomaly";
   if (!window.L) {
     caption.textContent = t("gezaniMapLibraryUnavailable");
     mapElement.textContent = t("gezaniMapLibraryUnavailable");
@@ -691,10 +748,6 @@ function renderGezaniMap() {
     return;
   }
 
-  const grid = gezaniOceanSnapshot?.maps?.[variable.source]?.grid;
-  const matrix = gezaniOceanSnapshot?.maps?.[variable.source]?.phases?.[phase]?.[variable.mapField];
-  const latitudes = grid?.latitudes;
-  const longitudes = grid?.longitudes;
   gezaniGridLayer.clearLayers();
   gezaniStationLayer.clearLayers();
 
@@ -724,7 +777,63 @@ function renderGezaniMap() {
   }
   legend.append(stationLegend);
 
-  if (!Array.isArray(latitudes) || !Array.isArray(longitudes) || !Array.isArray(matrix)) {
+  let grid;
+  let matrix;
+  let captionText;
+  if (mode === "daily_sst") {
+    const dailyMaps = gezaniOceanSnapshot?.maps?.era5_sst?.daily_max_c || {};
+    const dates = Object.keys(dailyMaps).sort();
+    const selectedDate = dateSelect.value;
+    dateSelect.replaceChildren();
+    if (!dates.length) {
+      const option = document.createElement("option");
+      option.value = "";
+      option.textContent = t("gezaniMapNoDates");
+      dateSelect.append(option);
+      caption.textContent = t("gezaniMapNoDates");
+      return;
+    } else {
+      for (const date of dates) {
+        const option = document.createElement("option");
+        option.value = date;
+        option.textContent = new Intl.DateTimeFormat(language === "pt" ? "pt-PT" : "en-GB", {
+          dateStyle: "medium",
+          timeZone: "UTC"
+        }).format(new Date(`${date}T00:00:00Z`));
+        dateSelect.append(option);
+      }
+      dateSelect.value = dates.includes(selectedDate) ? selectedDate : dates[0];
+    }
+    grid = gezaniOceanSnapshot?.maps?.era5_sst?.grid;
+    matrix = dailyMaps[dateSelect.value];
+  } else if (mode === "sst_anomaly") {
+    const comparison = anomalySelect.value || "CYCLONE_MINUS_PRE";
+    grid = gezaniOceanSnapshot?.maps?.era5_sst?.grid;
+    matrix = gezaniOceanSnapshot?.maps?.era5_sst?.anomalies_c?.[comparison];
+    const comparisonLabel = t(comparison === "POST_MINUS_PRE"
+      ? "gezaniMapAnomalyPostPre"
+      : "gezaniMapAnomalyCyclonePre");
+    const resolution = grid?.resolution_degrees == null ? "—" : formatOceanNumber(grid.resolution_degrees, 3);
+    captionText = t("gezaniAnomalyCaption")
+      .replace("{comparison}", comparisonLabel)
+      .replace("{resolution}", resolution);
+  } else {
+    grid = gezaniOceanSnapshot?.maps?.[variable.source]?.grid;
+    matrix = gezaniOceanSnapshot?.maps?.[variable.source]?.phases?.[phase]?.[variable.mapField];
+    const phaseLabels = {
+      PRE: t("gezaniMapPhasePre"),
+      CYCLONE: t("gezaniMapPhaseCyclone"),
+      POST: t("gezaniMapPhasePost")
+    };
+    const resolution = grid?.resolution_degrees == null ? "—" : formatOceanNumber(grid.resolution_degrees, 3);
+    const sourceLabel = variable.sourceLabel || `gezaniMapSource${variable.source[0].toUpperCase()}${variable.source.slice(1)}`;
+    captionText = t("gezaniMapCaption")
+      .replace("{source}", t(sourceLabel))
+      .replace("{phase}", phaseLabels[phase] || phase)
+      .replace("{resolution}", resolution);
+  }
+
+  if (!Array.isArray(grid?.latitudes) || !Array.isArray(grid?.longitudes) || !Array.isArray(matrix)) {
     caption.textContent = t("gezaniMapUnavailable");
     return;
   }
@@ -738,15 +847,18 @@ function renderGezaniMap() {
   const bounds = gezaniOceanSnapshot.study_area || { west: 30, east: 42, north: -10, south: -26 };
   const minimum = Math.min(...values);
   const maximum = Math.max(...values);
+  const anomalyLimit = Math.max(Math.abs(minimum), Math.abs(maximum));
 
-  for (let row = 0; row < Math.min(latitudes.length, matrix.length); row += 1) {
+  for (let row = 0; row < Math.min(grid.latitudes.length, matrix.length); row += 1) {
     if (!Array.isArray(matrix[row])) continue;
-    const [south, north] = gezaniCellEdges(latitudes, row, bounds.south, bounds.north);
-    for (let column = 0; column < Math.min(longitudes.length, matrix[row].length); column += 1) {
+    const [south, north] = gezaniCellEdges(grid.latitudes, row, bounds.south, bounds.north);
+    for (let column = 0; column < Math.min(grid.longitudes.length, matrix[row].length); column += 1) {
       const value = matrix[row][column];
       if (!Number.isFinite(value)) continue;
-      const [west, east] = gezaniCellEdges(longitudes, column, bounds.west, bounds.east);
-      const colour = gezaniValueColour(value, minimum, maximum);
+      const [west, east] = gezaniCellEdges(grid.longitudes, column, bounds.west, bounds.east);
+      const colour = mode === "sst_anomaly"
+        ? gezaniAnomalyColour(value, anomalyLimit)
+        : gezaniValueColour(value, minimum, maximum);
       L.rectangle([[south, west], [north, east]], {
         color: colour,
         fillColor: colour,
@@ -758,27 +870,35 @@ function renderGezaniMap() {
     }
   }
 
-  const phaseName = phase === "PRE" ? t("gezaniPhasePre") : phase === "POST" ? t("gezaniPhasePost") : t("gezaniPhaseCyclone");
-  const resolution = grid.resolution_degrees === null || grid.resolution_degrees === undefined
-    ? "—"
-    : formatOceanNumber(grid.resolution_degrees, 3);
-  const source = t(`gezaniMapSource${variable.source[0].toUpperCase()}${variable.source.slice(1)}`);
-  caption.textContent = t("gezaniMapCaption")
-    .replace("{source}", source)
-    .replace("{phase}", phaseName)
-    .replace("{resolution}", resolution);
+  if (mode === "daily_sst") {
+    const date = new Intl.DateTimeFormat(language === "pt" ? "pt-PT" : "en-GB", {
+      dateStyle: "medium",
+      timeZone: "UTC"
+    }).format(new Date(`${dateSelect.value}T00:00:00Z`));
+    const resolution = grid.resolution_degrees == null ? "—" : formatOceanNumber(grid.resolution_degrees, 3);
+    captionText = t("gezaniDailySstCaption")
+      .replace("{date}", date)
+      .replace("{resolution}", resolution);
+  }
+  caption.textContent = captionText;
 
   const gradient = document.createElement("div");
-  gradient.className = "gezani-legend-gradient";
+  gradient.className = mode === "sst_anomaly"
+    ? "gezani-legend-gradient gezani-legend-gradient-diverging"
+    : "gezani-legend-gradient";
   const labels = document.createElement("div");
   labels.className = "gezani-legend-labels";
   const low = document.createElement("span");
-  low.textContent = `${formatOceanNumber(minimum, 3)} ${variable.unit}`;
-  const missing = document.createElement("span");
-  missing.textContent = t("gezaniNoData");
+  low.textContent = mode === "sst_anomaly"
+    ? `${formatOceanNumber(-anomalyLimit, 2)} ${variable.unit}`
+    : `${formatOceanNumber(minimum, 3)} ${variable.unit}`;
+  const middle = document.createElement("span");
+  middle.textContent = mode === "sst_anomaly"
+    ? `${formatOceanNumber(0, 2)} ${variable.unit}`
+    : `${formatOceanNumber((minimum + maximum) / 2, 3)} ${variable.unit}`;
   const high = document.createElement("span");
-  high.textContent = `${formatOceanNumber(maximum, 3)} ${variable.unit}`;
-  labels.append(low, missing, high);
+  high.textContent = `${formatOceanNumber(mode === "sst_anomaly" ? anomalyLimit : maximum, mode === "sst_anomaly" ? 2 : 3)} ${variable.unit}`;
+  labels.append(low, middle, high);
   legend.append(gradient, labels);
 }
 
@@ -2054,8 +2174,11 @@ document.getElementById("sign-out").addEventListener("click", async () => {
 analysisForm.addEventListener("submit", saveAnalysis);
 document.getElementById("cancel-edit").addEventListener("click", resetAnalysisForm);
 document.getElementById("ops-refresh").addEventListener("click", loadOperationalData);
+document.getElementById("gezani-map-mode").addEventListener("change", renderGezaniVisualizations);
 document.getElementById("gezani-map-variable").addEventListener("change", renderGezaniVisualizations);
 document.getElementById("gezani-map-phase").addEventListener("change", renderGezaniVisualizations);
+document.getElementById("gezani-map-date").addEventListener("change", renderGezaniVisualizations);
+document.getElementById("gezani-map-anomaly").addEventListener("change", renderGezaniVisualizations);
 document.getElementById("gezani-series-variable").addEventListener("change", renderGezaniVisualizations);
 document.getElementById("scenario-wave").addEventListener("input", () => {
   updateOperationalScenario(operationalData.get(selectedOperationalLocation)?.data);

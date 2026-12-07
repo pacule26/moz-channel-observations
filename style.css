@@ -150,6 +150,7 @@ h1, h2, h3, h4 { font-family: "Manrope", sans-serif; }
 .gezani-visual-caption { min-height: 16px; margin: 8px 0 !important; font-size: 9px !important; }
 .gezani-map-legend { display: grid; gap: 6px; }
 .gezani-legend-gradient { height: 10px; border-radius: 2px; background: linear-gradient(90deg, #e9f6f8, #4eb1be, #f3cc68, #cb5b43); }
+.gezani-legend-gradient-diverging { background: linear-gradient(90deg, #2166ac, #67a9cf, #f7f7f7, #ef8a62, #b2182b); }
 .gezani-legend-labels { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 8px; }
 .gezani-map-stations, .gezani-series-legend { display: flex; flex-wrap: wrap; gap: 8px 14px; color: #526d79; font-size: 9px; }
 .gezani-map-stations span, .gezani-series-legend span { display: inline-flex; align-items: center; gap: 6px; }
