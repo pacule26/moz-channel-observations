@@ -571,14 +571,27 @@ def normalize_era5_netcdf(download_path):
             for member in archive.infolist()
             if not member.is_dir() and Path(member.filename).suffix.lower() == ".nc"
         ]
-        if len(netcdf_members) != 1:
-            raise ValueError(
-                f"Expected one NetCDF file in the CDS archive, found {len(netcdf_members)}."
-            )
-        extracted_path = download_path.with_name(f"{download_path.stem}_extracted.nc")
-        with archive.open(netcdf_members[0]) as source, extracted_path.open("wb") as destination:
-            shutil.copyfileobj(source, destination)
-    return extracted_path
+        if not netcdf_members:
+            raise ValueError("The CDS archive does not contain any NetCDF files.")
+        extracted_paths = []
+        for index, member in enumerate(netcdf_members):
+            suffix = "extracted" if len(netcdf_members) == 1 else f"part_{index}"
+            extracted_path = download_path.with_name(f"{download_path.stem}_{suffix}.nc")
+            with archive.open(member) as source, extracted_path.open("wb") as destination:
+                shutil.copyfileobj(source, destination)
+            extracted_paths.append(extracted_path)
+    if len(extracted_paths) == 1:
+        return extracted_paths[0]
+
+    merged_path = download_path.with_name(f"{download_path.stem}_merged.nc")
+    datasets = [xr.open_dataset(path) for path in extracted_paths]
+    try:
+        merged = xr.merge(datasets, compat="no_conflicts", join="outer")
+        merged.to_netcdf(merged_path)
+    finally:
+        for dataset in datasets:
+            dataset.close()
+    return merged_path
 
 
 def load_era5(tmp_dir):
@@ -850,6 +863,31 @@ def run_self_tests():
         normalized_path = normalize_era5_netcdf(download_path)
         assert normalized_path.name == "cds-download_extracted.nc"
         assert normalized_path.read_bytes() == b"netcdf fixture"
+
+        first_path = Path(test_dir) / "era5-waves.nc"
+        second_path = Path(test_dir) / "era5-period.nc"
+        coordinates = {
+            "time": pd.to_datetime(["2026-02-08T00:00:00"]),
+            "latitude": [-20.0],
+            "longitude": [35.0],
+        }
+        xr.Dataset(
+            {"swh": (("time", "latitude", "longitude"), np.asarray([[[2.5]]]))},
+            coords=coordinates,
+        ).to_netcdf(first_path)
+        xr.Dataset(
+            {"mwp": (("time", "latitude", "longitude"), np.asarray([[[8.0]]]))},
+            coords=coordinates,
+        ).to_netcdf(second_path)
+        multi_file_archive = Path(test_dir) / "cds-multiple.nc"
+        with zipfile.ZipFile(multi_file_archive, "w") as archive:
+            archive.write(first_path, "nested/waves.nc")
+            archive.write(second_path, "nested/period.nc")
+        merged_path = normalize_era5_netcdf(multi_file_archive)
+        with xr.open_dataset(merged_path) as merged:
+            assert set(merged.data_vars) == {"swh", "mwp"}
+            assert float(merged["swh"].values[0, 0, 0]) == 2.5
+            assert float(merged["mwp"].values[0, 0, 0]) == 8.0
 
     times = pd.to_datetime([
         "2026-02-08T12:00:00Z", "2026-02-09T12:00:00Z",
