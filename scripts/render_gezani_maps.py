@@ -1,6 +1,7 @@
 import argparse
 import json
 import math
+import struct
 import tempfile
 from pathlib import Path
 
@@ -47,16 +48,16 @@ def _draw_map(ax, snapshot):
     south = float(bounds.get("south", AREA["south"]))
     north = float(bounds.get("north", AREA["north"]))
     ax.set_extent([west, east, south, north], crs=ccrs.PlateCarree())
-    ax.add_feature(cfeature.OCEAN.with_scale("50m"), facecolor="#e7f3f5", zorder=0)
-    ax.add_feature(cfeature.LAND.with_scale("50m"), facecolor="#eee9dc", edgecolor="#8c9b91", linewidth=0.45, zorder=1)
-    ax.add_feature(cfeature.BORDERS.with_scale("50m"), edgecolor="#a5aaa0", linewidth=0.35, zorder=2)
-    ax.coastlines(resolution="50m", color="#64766d", linewidth=0.55, zorder=3)
+    ax.add_feature(cfeature.OCEAN.with_scale("10m"), facecolor="#e7f3f5", zorder=0)
+    ax.add_feature(cfeature.LAND.with_scale("10m"), facecolor="#eee9dc", edgecolor="#8c9b91", linewidth=0.4, zorder=1)
+    ax.add_feature(cfeature.BORDERS.with_scale("10m"), edgecolor="#a5aaa0", linewidth=0.3, zorder=2)
+    ax.coastlines(resolution="10m", color="#526d66", linewidth=0.75, zorder=3)
     gridlines = ax.gridlines(
         crs=ccrs.PlateCarree(),
         draw_labels=True,
-        linewidth=0.35,
+        linewidth=0.25,
         color="#738891",
-        alpha=0.5,
+        alpha=0.28,
         linestyle=":",
     )
     gridlines.top_labels = False
@@ -101,7 +102,7 @@ def _draw_map(ax, snapshot):
 def _render_figure(snapshot, output_file, title, grid=None, matrix=None, unit="", cmap="viridis", diverging=False):
     output_file.parent.mkdir(parents=True, exist_ok=True)
     figure, axis = plt.subplots(
-        figsize=(7, 6.4),
+        figsize=(9, 7.5),
         subplot_kw={"projection": ccrs.PlateCarree()},
         constrained_layout=True,
     )
@@ -124,27 +125,55 @@ def _render_figure(snapshot, output_file, title, grid=None, matrix=None, unit=""
             vmax = float(np.max(finite))
             if diverging:
                 limit = max(abs(vmin), abs(vmax))
+                if math.isclose(limit, 0.0):
+                    limit = 0.01
                 vmin, vmax = -limit, limit
             elif math.isclose(vmin, vmax):
                 padding = max(abs(vmin) * 0.01, 0.01)
                 vmin -= padding
                 vmax += padding
-            mesh = axis.pcolormesh(
-                longitudes,
-                latitudes,
-                values,
-                transform=ccrs.PlateCarree(),
-                shading="auto",
-                cmap=cmap,
-                vmin=vmin,
-                vmax=vmax,
-                alpha=0.82,
-                zorder=2.5,
-            )
-            colorbar = figure.colorbar(mesh, ax=axis, orientation="horizontal", pad=0.08, shrink=0.78)
+            if latitudes.size > 1 and longitudes.size > 1 and np.isfinite(values).sum() >= 4:
+                if latitudes[0] > latitudes[-1]:
+                    latitudes = latitudes[::-1]
+                    values = values[::-1, :]
+                if longitudes[0] > longitudes[-1]:
+                    longitudes = longitudes[::-1]
+                    values = values[:, ::-1]
+                levels = np.linspace(vmin, vmax, 64)
+                field = axis.contourf(
+                    longitudes,
+                    latitudes,
+                    np.ma.masked_invalid(values),
+                    levels=levels,
+                    transform=ccrs.PlateCarree(),
+                    cmap=cmap,
+                    extend="both",
+                    corner_mask=True,
+                    antialiased=True,
+                    alpha=0.96,
+                    zorder=2.5,
+                )
+            else:
+                field = axis.pcolormesh(
+                    longitudes,
+                    latitudes,
+                    values,
+                    transform=ccrs.PlateCarree(),
+                    shading="auto",
+                    cmap=cmap,
+                    vmin=vmin,
+                    vmax=vmax,
+                    alpha=0.96,
+                    zorder=2.5,
+                )
+            # Mask interpolated contours over land, then redraw a crisp shoreline.
+            axis.add_feature(cfeature.LAND.with_scale("10m"), facecolor="#eee9dc", edgecolor="none", zorder=3.5)
+            axis.add_feature(cfeature.BORDERS.with_scale("10m"), edgecolor="#a5aaa0", linewidth=0.3, zorder=4)
+            axis.coastlines(resolution="10m", color="#526d66", linewidth=0.75, zorder=4.5)
+            colorbar = figure.colorbar(field, ax=axis, orientation="horizontal", pad=0.08, shrink=0.78)
             colorbar.set_label(unit, fontsize=8)
             colorbar.ax.tick_params(labelsize=7)
-    figure.savefig(output_file, dpi=150, facecolor="white")
+    figure.savefig(output_file, dpi=300, facecolor="white")
     plt.close(figure)
 
 
@@ -229,13 +258,13 @@ def run_self_test():
         "stations": [{"name": "Beira", "requested_coordinates": {"latitude": -19.8, "longitude": 34.9}}],
         "maps": {
             "physical": {
-                "grid": {"latitudes": [-20.0, -19.0], "longitudes": [34.0, 35.0]},
-                "phases": {"PRE": {"sst_c": [[27.0, 28.0], [29.0, 30.0]]}},
+                "grid": {"latitudes": [-20.0, -19.5, -19.0], "longitudes": [34.0, 34.5, 35.0]},
+                "phases": {"PRE": {"sst_c": [[27.0, 28.0, 29.0], [28.0, 29.0, 30.0], [29.0, 30.0, None]]}},
             },
             "era5_sst": {
-                "grid": {"latitudes": [-20.0, -19.0], "longitudes": [34.0, 35.0]},
-                "daily_max_c": {"2026-02-08": [[28.0, 29.0], [30.0, 31.0]]},
-                "anomalies_c": {"CYCLONE_MINUS_PRE": [[-1.0, 0.0], [1.0, 2.0]]},
+                "grid": {"latitudes": [-20.0, -19.5, -19.0], "longitudes": [34.0, 34.5, 35.0]},
+                "daily_max_c": {"2026-02-08": [[28.0, 29.0, 30.0], [29.0, 30.0, 31.0], [30.0, 31.0, 32.0]]},
+                "anomalies_c": {"CYCLONE_MINUS_PRE": [[-1.0, 0.0, 1.0], [0.0, 1.0, 2.0], [1.0, 2.0, 3.0]]},
             },
         },
     }
@@ -245,7 +274,10 @@ def run_self_test():
         assert "gezani_physical_sst_c_PRE.png" in generated
         assert "gezani_era5_sst_daily_2026-02-08.png" in generated
         assert "gezani_era5_sst_anomaly_CYCLONE_MINUS_PRE.png" in generated
-        assert (Path(temporary_directory) / "gezani_overview.png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
+        image = (Path(temporary_directory) / "gezani_physical_sst_c_PRE.png").read_bytes()
+        assert image.startswith(b"\x89PNG\r\n\x1a\n")
+        width, height = struct.unpack(">II", image[16:24])
+        assert width >= 2400 and height >= 2000
     print("Cartopy map-rendering self-test passed.")
 
 
