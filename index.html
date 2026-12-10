@@ -352,7 +352,7 @@
             <div class="gezani-visual-grid">
               <section class="gezani-visual-card" aria-labelledby="gezani-map-title">
                 <h5 id="gezani-map-title" data-i18n="gezaniMapTitle">Spatial distribution · Mozambique Channel</h5>
-                <p data-i18n="gezaniMapIntro">Real OpenStreetMap basemap. Choose a map product to view source-grid values across the event.</p>
+                <p data-i18n="gezaniMapIntro">Interactive OpenStreetMap and a Cartopy map. Choose a product and phase to view source-grid values across the event.</p>
                 <div class="gezani-visual-controls">
                   <label for="gezani-map-mode"><span data-i18n="gezaniMapMode">Map product</span>
                     <select id="gezani-map-mode">
@@ -406,6 +406,10 @@
                 <div id="gezani-series-legend" class="gezani-series-legend"></div>
               </section>
             </div>
+            <figure class="gezani-cartopy-figure">
+              <img id="gezani-cartopy-map" alt="Cartopy map of the Mozambique Channel" loading="lazy">
+              <figcaption id="gezani-cartopy-caption" data-i18n="gezaniCartopyMapCaption">Static map rendered with Cartopy and Natural Earth coastline data.</figcaption>
+            </figure>
             <p class="gezani-visual-note" data-i18n="gezaniVisualNote">Maps show gridded model/reanalysis composites, not direct observations. Product resolution differs, the map has no coastline or bathymetry layer, and shaded values should not be interpreted as exact shoreline conditions.</p>
             <div class="gezani-results-table-wrap">
               <table class="gezani-results-table">

@@ -30,6 +30,9 @@ jobs:
       - name: Run deterministic self-tests
         run: python scripts/run_gezani_ocean_analysis.py --self-test
 
+      - name: Test Cartopy map rendering
+        run: python scripts/render_gezani_maps.py --self-test
+
       - name: Download datasets and calculate diagnostics
         env:
           COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.COPERNICUSMARINE_SERVICE_USERNAME }}
@@ -37,11 +40,14 @@ jobs:
           CDS_API_KEY: ${{ secrets.CDS_API_KEY }}
         run: python scripts/run_gezani_ocean_analysis.py
 
+      - name: Render Cartopy spatial maps
+        run: python scripts/render_gezani_maps.py
+
       - name: Publish updated data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/gezani-ocean-analysis.json
+          git add data/gezani-ocean-analysis.json data/maps/
           if git diff --cached --quiet; then
             echo "Computed data are unchanged; no commit is needed."
           else

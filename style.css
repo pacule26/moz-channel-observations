@@ -149,6 +149,9 @@ h1, h2, h3, h4 { font-family: "Manrope", sans-serif; }
 #gezani-map .leaflet-control-zoom a { color: var(--navy); }
 .gezani-visual-caption { min-height: 16px; margin: 8px 0 !important; font-size: 9px !important; }
 .gezani-map-legend { display: grid; gap: 6px; }
+.gezani-cartopy-figure { margin: 14px 0 0; }
+.gezani-cartopy-figure img { display: block; width: 100%; height: auto; border: 1px solid #e1eaed; background: #e7f3f5; }
+.gezani-cartopy-figure figcaption { margin-top: 6px; color: var(--muted); font-size: 9px; line-height: 1.6; }
 .gezani-legend-gradient { height: 10px; border-radius: 2px; background: linear-gradient(90deg, #e9f6f8, #4eb1be, #f3cc68, #cb5b43); }
 .gezani-legend-gradient-diverging { background: linear-gradient(90deg, #2166ac, #67a9cf, #f7f7f7, #ef8a62, #b2182b); }
 .gezani-legend-labels { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 8px; }

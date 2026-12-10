@@ -61,7 +61,7 @@ const translations = {
     gezaniAnalysisLoadError: "Could not load the automated ocean analysis.",
     gezaniAnalysisComplete: "Retrieved {date} UTC · Available point/product combinations: {available}/{total}.",
     gezaniAnalysisPartial: "Partial result retrieved {date} UTC · Available point/product combinations: {available}/{total}. Check the per-source gaps below.",
-    gezaniMapTitle: "Spatial distribution · Mozambique Channel", gezaniMapIntro: "Real OpenStreetMap basemap. Choose a map product to view source-grid values across the event.",
+    gezaniMapTitle: "Spatial distribution · Mozambique Channel", gezaniMapIntro: "Interactive OpenStreetMap and a Cartopy map. Choose a product and phase to view source-grid values across the event.",
     gezaniMapMode: "Map product", gezaniMapModePhases: "Phase composites", gezaniMapModeDailySst: "Daily maximum SST", gezaniMapModeAnomaly: "SST phase anomalies",
     gezaniMapVariable: "Map variable", gezaniSeriesVariable: "Series variable", gezaniMapDate: "Date", gezaniAnomalyComparison: "Phase comparison",
     gezaniMapAnomalyCyclonePre: "Cyclone minus pre-cyclone", gezaniMapAnomalyPostPre: "Post-cyclone minus pre-cyclone",
@@ -74,6 +74,9 @@ const translations = {
     gezaniMapUnavailable: "This snapshot has no regional data layer yet. The basemap still shows the real Mozambique Channel; run the updated workflow to add source-grid values.",
     gezaniMapLibraryUnavailable: "The interactive basemap could not load. Check the internet connection; no substitute or estimated geography is shown.",
     gezaniMapTileError: "Map tiles could not be loaded from OpenStreetMap. Check the internet connection.",
+    gezaniCartopyMapCaption: "Static map rendered with Cartopy; coastlines and borders use Natural Earth. Coloured cells are model/reanalysis values.",
+    gezaniCartopyOverviewCaption: "Showing reference locations only: this snapshot has no regional gridded fields. Run the updated data workflow to publish spatial maps.",
+    gezaniCartopyUnavailable: "The Cartopy map image could not be loaded.",
     gezaniMapNoDates: "Daily SST maps are unavailable in this snapshot.",
     gezaniSeriesUnavailable: "Daily series are not included in this snapshot. Run the updated data workflow to generate the chart.",
     gezaniMapCaption: "{source} · {phase} phase · approximate grid spacing {resolution}°.",
@@ -256,7 +259,7 @@ const translations = {
     gezaniAnalysisLoadError: "Não foi possível carregar a análise oceânica automatizada.",
     gezaniAnalysisComplete: "Dados obtidos em {date} UTC · Combinações ponto/produto disponíveis: {available}/{total}.",
     gezaniAnalysisPartial: "Resultado parcial obtido em {date} UTC · Combinações ponto/produto disponíveis: {available}/{total}. Consulte as lacunas por fonte abaixo.",
-    gezaniMapTitle: "Distribuição espacial · Canal de Moçambique", gezaniMapIntro: "Mapa-base real do OpenStreetMap. Escolha um produto e a fase para ver a distribuição na grelha da fonte.",
+    gezaniMapTitle: "Distribuição espacial · Canal de Moçambique", gezaniMapIntro: "OpenStreetMap interativo e mapas Cartopy. Escolha um produto e a fase para ver os valores da grelha da fonte.",
     gezaniMapMode: "Produto do mapa", gezaniMapModePhases: "Composições por fase", gezaniMapModeDailySst: "SST máxima diária", gezaniMapModeAnomaly: "Anomalias de SST por fase",
     gezaniMapVariable: "Variável do mapa", gezaniSeriesVariable: "Variável da série", gezaniMapDate: "Data", gezaniAnomalyComparison: "Comparação entre fases",
     gezaniMapAnomalyCyclonePre: "Ciclone menos pré-ciclone", gezaniMapAnomalyPostPre: "Pós-ciclone menos pré-ciclone",
@@ -269,6 +272,9 @@ const translations = {
     gezaniMapUnavailable: "Este instantâneo ainda não tem a camada regional de dados. O mapa-base continua a mostrar o Canal de Moçambique real; execute o workflow atualizado para acrescentar valores das grelhas.",
     gezaniMapLibraryUnavailable: "Não foi possível carregar o mapa-base interativo. Verifique a ligação à internet; não será mostrada geografia estimada ou substituta.",
     gezaniMapTileError: "Não foi possível carregar os mosaicos do OpenStreetMap. Verifique a ligação à internet.",
+    gezaniCartopyMapCaption: "Mapa estático gerado com Cartopy; costas e fronteiras usam Natural Earth. As células coloridas são valores de modelos/reanálises.",
+    gezaniCartopyOverviewCaption: "A mostrar apenas os pontos de referência: este instantâneo não tem campos regionais em grelha. Execute o workflow de dados atualizado para publicar mapas espaciais.",
+    gezaniCartopyUnavailable: "Não foi possível carregar a imagem do mapa Cartopy.",
     gezaniMapNoDates: "Os mapas diários de SST não estão disponíveis neste instantâneo.",
     gezaniSeriesUnavailable: "Este instantâneo não inclui séries diárias. Execute o workflow de dados atualizado para gerar o gráfico.",
     gezaniMapCaption: "{source} · fase {phase} · espaçamento aproximado da grelha: {resolution}°.",
@@ -694,6 +700,65 @@ function gezaniCellEdges(axis, index, lowerBound, upperBound) {
   return [Math.max(lowerBound, Math.min(before, after)), Math.min(upperBound, Math.max(before, after))];
 }
 
+function renderGezaniCartopyMap(mode, phase, phaseVariable, dateSelect, anomalySelect) {
+  const image = document.getElementById("gezani-cartopy-map");
+  const caption = document.getElementById("gezani-cartopy-caption");
+  if (!image || !caption) return;
+
+  const overview = "gezani_overview.png";
+  let filename = overview;
+  const snapshot = gezaniOceanSnapshot;
+  if (mode === "daily_sst") {
+    const date = dateSelect.value;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(date) && snapshot?.maps?.era5_sst?.daily_max_c?.[date]) {
+      filename = `gezani_era5_sst_daily_${date}.png`;
+    }
+  } else if (mode === "sst_anomaly") {
+    const comparison = anomalySelect.value;
+    if (
+      ["CYCLONE_MINUS_PRE", "POST_MINUS_PRE"].includes(comparison) &&
+      snapshot?.maps?.era5_sst?.anomalies_c?.[comparison]
+    ) {
+      filename = `gezani_era5_sst_anomaly_${comparison}.png`;
+    }
+  } else if (
+    phaseVariable?.source &&
+    phaseVariable?.mapField &&
+    ["PRE", "CYCLONE", "POST"].includes(phase) &&
+    snapshot?.maps?.[phaseVariable.source]?.phases?.[phase]?.[phaseVariable.mapField]
+  ) {
+    filename = `gezani_${phaseVariable.source}_${phaseVariable.mapField}_${phase}.png`;
+  }
+
+  const isOverview = filename === overview;
+  caption.textContent = t(isOverview ? "gezaniCartopyOverviewCaption" : "gezaniCartopyMapCaption");
+  let altText = phaseVariable?.label || "gezaniMapTitle";
+  let altDetail = phase;
+  if (mode === "daily_sst") {
+    altText = "gezaniDailySst";
+    altDetail = dateSelect.value;
+  } else if (mode === "sst_anomaly") {
+    altText = "gezaniSstAnomaly";
+    altDetail = anomalySelect.value;
+  }
+  image.alt = isOverview ? t("gezaniMapTitle") : `${t(altText)} · ${altDetail}`;
+  image.hidden = false;
+  image.dataset.filename = filename;
+  image.onerror = () => {
+    if (image.dataset.filename !== overview) {
+      image.dataset.filename = overview;
+      image.src = new URL(`./data/maps/${overview}`, window.location.href).href;
+      caption.textContent = t("gezaniCartopyOverviewCaption");
+      return;
+    }
+    image.hidden = true;
+    caption.textContent = t("gezaniCartopyUnavailable");
+  };
+  const imageUrl = new URL(`./data/maps/${filename}`, window.location.href);
+  if (snapshot?.generated_at) imageUrl.searchParams.set("v", snapshot.generated_at);
+  image.src = imageUrl.href;
+}
+
 function renderGezaniMap() {
   const mapElement = document.getElementById("gezani-map");
   const caption = document.getElementById("gezani-map-caption");
@@ -710,6 +775,7 @@ function renderGezaniMap() {
   const anomalySelect = document.getElementById("gezani-map-anomaly");
   if (!mapElement || !caption || !legend || !variable || !dateSelect || !anomalySelect) return;
 
+  renderGezaniCartopyMap(mode, phase, phaseVariable, dateSelect, anomalySelect);
   legend.replaceChildren();
   document.getElementById("gezani-map-variable-control").hidden = mode !== "phase";
   document.getElementById("gezani-map-phase-control").hidden = mode !== "phase";
@@ -833,6 +899,7 @@ function renderGezaniMap() {
       .replace("{resolution}", resolution);
   }
 
+  renderGezaniCartopyMap(mode, phase, phaseVariable, dateSelect, anomalySelect);
   if (!Array.isArray(grid?.latitudes) || !Array.isArray(grid?.longitudes) || !Array.isArray(matrix)) {
     caption.textContent = t("gezaniMapUnavailable");
     return;
