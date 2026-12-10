@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Marineink Service — marine science, ocean data and coastal insight by João Pacule.">
+  <meta name="theme-color" content="#f5f9fb">
+  <title>Marineink Service | João Pacule</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="home">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Marineink Service home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="25"/><path d="M9 29c7-8 13 8 20 0s13 8 19 0M12 37c6-6 11 6 17 0s11 6 16 0M16 20c4-5 8 5 12 0s8 5 12 0"/></svg>
+        </span>
+        <span><b>Marineink</b><small>Service</small></span>
+      </a>
+      <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+      <div class="nav-links">
+        <a href="#home" data-i18n="navHome">Home</a>
+        <a href="#operations" data-i18n="navOperations">Operations</a>
+        <a href="#cyclones" data-i18n="navCyclones">Cyclones</a>
+        <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#research" data-i18n="navResearch">Research</a>
+        <a href="#sources" data-i18n="navSources">Data sources</a>
+        <a href="#workspace" data-i18n="navWorkspace">Workspace</a>
+      </div>
+      <div class="nav-actions">
+        <button class="language-toggle" type="button" aria-label="Switch language">PT</button>
+        <a class="button button-small" href="#workspace" data-i18n="navContact">Submit data</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="coast coast-far"></div>
+        <div class="coast coast-near"></div>
+        <div class="sea-lines"></div>
+        <div class="hero-coordinate">25°58′ S<br>32°35′ E</div>
+      </div>
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span><span data-i18n="heroEyebrow">MARINE SCIENCE · OCEAN DATA · COASTAL INSIGHT</span></p>
+          <h1 data-i18n="heroTitle">Making ocean data<br><em>matter for coasts.</em></h1>
+          <p class="lead" data-i18n="heroLead">I’m João Pacule — an Oceanography MSc student and Marine Geology graduate exploring the ocean through real, well-documented data.</p>
+          <div class="credentials">
+            <span data-i18n="credentialMSc">MSc student · Oceanography</span>
+            <span data-i18n="credentialBSc">BSc · Marine Geology</span>
+          </div>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#research"><span data-i18n="heroCta">Explore my research</span><span aria-hidden="true">→</span></a>
+            <a class="button button-quiet" href="#about"><span data-i18n="heroMore">Meet João</span><span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Abstract coastal data visualization">
+          <div class="visual-orbit orbit-one"></div>
+          <div class="visual-orbit orbit-two"></div>
+          <div class="data-card">
+            <div class="data-card-top"><span class="pulse"></span><span data-i18n="visualLive">OCEAN OBSERVATION</span><span class="data-card-code">MZ / 01</span></div>
+            <svg class="wave-chart" viewBox="0 0 420 150" role="img" aria-label="Abstract wave and data lines">
+              <path class="chart-grid" d="M0 30H420M0 75H420M0 120H420M70 0V150M140 0V150M210 0V150M280 0V150M350 0V150"/>
+              <path class="chart-wave chart-wave-a" d="M0 96C34 89 40 56 74 66S117 119 151 94 189 42 220 65 262 118 294 83 331 44 358 61 391 100 420 54"/>
+              <path class="chart-wave chart-wave-b" d="M0 118C40 126 43 90 81 95S120 128 157 112 192 82 226 91 267 123 300 107 342 76 377 88 402 108 420 97"/>
+              <circle cx="358" cy="61" r="5"/>
+            </svg>
+            <div class="data-card-bottom"><span data-i18n="visualCaption">From observations to insight</span><span>↗</span></div>
+          </div>
+          <div class="visual-chip"><span>01</span><span data-i18n="visualChip">Mozambique Channel</span></div>
+        </div>
+      </div>
+      <div class="hero-bottom container"><span data-i18n="heroBottom">INDEPENDENT RESEARCH · MOZAMBIQUE</span><span data-i18n="scrollHint">SCROLL TO EXPLORE ↓</span></div>
+    </section>
+  </header>
+
+  <main>
+    <section class="operations-section section-pad" id="operations">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-label"><span>01</span><span data-i18n="opsLabel">OPERATIONAL OCEANOGRAPHY</span></p>
+            <h2 data-i18n="opsTitle">Mozambique Channel<br>operational picture.</h2>
+          </div>
+          <p data-i18n="opsIntro">A regional screening built from current marine and weather model guidance for Nacala, Beira and Maputo.</p>
+        </div>
+        <div class="ops-toolbar">
+          <p id="ops-status" class="ops-status" role="status" aria-live="polite" data-i18n="opsLoading">Loading live model guidance…</p>
+          <div class="ops-toolbar-actions">
+            <span id="ops-updated" class="ops-updated" data-i18n="opsNotUpdated">Waiting for data</span>
+            <button id="ops-refresh" class="button button-outline" type="button" data-i18n="opsRefresh">Refresh data</button>
+          </div>
+        </div>
+        <div id="ops-locations" class="ops-location-grid" aria-live="polite">
+          <div class="ops-loading" data-i18n="opsLoading">Loading live model guidance…</div>
+        </div>
+        <div class="ops-detail-grid">
+          <section class="ops-panel ops-forecast-panel" aria-labelledby="ops-selected-location">
+            <div class="ops-panel-heading">
+              <div>
+                <p class="ops-kicker" data-i18n="opsSevenDay">SEVEN-DAY OUTLOOK</p>
+                <h3 id="ops-selected-location" data-i18n="opsSelectLocation">Select a coastal location</h3>
+              </div>
+              <span id="ops-grid-coordinate" class="ops-coordinate"></span>
+            </div>
+            <div id="ops-chart" class="ops-chart" role="img" aria-label="Seven-day model forecast for wave height and wind"></div>
+            <div class="ops-chart-legend">
+              <span><i class="legend-wave"></i><span data-i18n="opsWaveHeight">Significant wave height (m)</span></span>
+              <span><i class="legend-wind"></i><span data-i18n="opsWindSpeed">Wind at 10 m (km/h)</span></span>
+            </div>
+            <p id="ops-process-summary" class="ops-process-summary"></p>
+          </section>
+          <aside class="ops-panel ops-risk-panel" aria-labelledby="ops-risk-heading">
+            <p class="ops-kicker" data-i18n="opsRiskScreen">72-HOUR RISK SCREEN</p>
+            <div class="ops-risk-heading">
+              <h3 id="ops-risk-heading" data-i18n="opsAwaiting">Awaiting data</h3>
+              <span id="ops-risk-badge" class="risk-badge risk-unknown" data-i18n="opsNoAssessment">NO ASSESSMENT</span>
+            </div>
+            <p id="ops-risk-summary" class="ops-risk-summary" data-i18n="opsRiskWaiting">A screening will be shown when forecast data are available.</p>
+            <div id="ops-risk-components" class="ops-risk-components"></div>
+            <div class="ops-recommendation">
+              <strong data-i18n="opsRecommendation">Decision support</strong>
+              <p id="ops-recommendation-text" data-i18n="opsRecommendationWaiting">Use local observations and official notices before taking action.</p>
+            </div>
+          </aside>
+        </div>
+        <section class="ops-scenario-panel" aria-labelledby="ops-scenario-title">
+          <div class="ops-scenario-copy">
+            <p class="ops-kicker" data-i18n="opsScenarioKicker">WHAT-IF STRESS TEST</p>
+            <h3 id="ops-scenario-title" data-i18n="opsScenarioTitle">Explore a more energetic sea state.</h3>
+            <p data-i18n="opsScenarioIntro">Apply transparent increases to the selected location’s next-72-hour wind and wave peaks. This is a sensitivity test, not a forecast.</p>
+          </div>
+          <div class="ops-scenario-controls">
+            <label for="scenario-wave"><span data-i18n="opsWaveIncrease">Wave-height increase</span><output id="scenario-wave-value">+0%</output></label>
+            <input id="scenario-wave" type="range" min="0" max="50" step="10" value="0">
+            <label for="scenario-wind"><span data-i18n="opsWindIncrease">Wind-speed increase</span><output id="scenario-wind-value">+0%</output></label>
+            <input id="scenario-wind" type="range" min="0" max="50" step="10" value="0">
+          </div>
+          <div class="ops-scenario-result">
+            <span data-i18n="opsScenarioOutcome">Scenario screening</span>
+            <strong id="ops-scenario-outcome" data-i18n="opsScenarioWaiting">Waiting for selected location</strong>
+            <p id="ops-scenario-detail"></p>
+          </div>
+        </section>
+        <section class="ops-brief-panel" aria-labelledby="ops-brief-title" aria-live="polite">
+          <div class="ops-brief-heading">
+            <div>
+              <p class="ops-kicker" data-i18n="opsBriefKicker">OPERATIONAL OPINION</p>
+              <h3 id="ops-brief-title" data-i18n="opsBriefTitle">Operational decision brief</h3>
+            </div>
+            <p data-i18n="opsBriefScope">Marine safety and coastal planning support for Nacala, Beira and Maputo.</p>
+          </div>
+          <div class="ops-brief-grid">
+            <article class="ops-brief-item">
+              <h4 data-i18n="opsBriefCurrentLabel">Current situation</h4>
+              <p id="ops-brief-current" data-i18n="opsBriefWaiting">Waiting for selected location data.</p>
+            </article>
+            <article class="ops-brief-item">
+              <h4 data-i18n="opsBriefFutureLabel">Future scenario</h4>
+              <p id="ops-brief-future" data-i18n="opsBriefWaiting">Waiting for selected location data.</p>
+            </article>
+            <article class="ops-brief-item">
+              <h4 data-i18n="opsBriefRiskLabel">Risk, impact and probability</h4>
+              <p id="ops-brief-risk" data-i18n="opsBriefWaiting">Waiting for selected location data.</p>
+            </article>
+            <article class="ops-brief-item">
+              <h4 data-i18n="opsBriefConfidenceLabel">Confidence and uncertainty</h4>
+              <p data-i18n="opsBriefConfidence">Qualitative confidence is limited: this is single-model guidance without local validation. Confidence decreases with lead time.</p>
+            </article>
+            <article class="ops-brief-item">
+              <h4 data-i18n="opsBriefDecisionLabel">Users and decisions</h4>
+              <p data-i18n="opsBriefDecision">Maritime authorities, ports, small-vessel operators, fishing communities and coastal tourism operators can use this screening to plan, check local observations and consult official notices before operations.</p>
+            </article>
+            <article class="ops-brief-item">
+              <h4 data-i18n="opsBriefFeedbackLabel">Feedback and improvement</h4>
+              <p><span data-i18n="opsBriefFeedback">After each forecast window, document matched local observations, their source and time in a verification analysis. Compare forecast errors by variable and lead time; review screening bands only when supported by evidence.</span> <a href="#workspace" data-i18n="opsBriefFeedbackLink">Record a verification</a></p>
+            </article>
+          </div>
+        </section>
+        <div class="ops-method-note">
+          <p><strong data-i18n="opsDataNoteTitle">Data and limitations</strong> <span data-i18n="opsDataNote">Marine model nowcasts and forecasts are not direct buoy observations. Wave/current/sea-level coastal accuracy is limited; sea level includes tides and is not storm surge. Use the nearest valid grid coordinates shown above.</span></p>
+          <p><strong data-i18n="opsRiskMethodTitle">Risk method</strong> <span data-i18n="opsRiskMethod">Indicative screening bands only: elevated at waves ≥1.25 m or wind ≥25 km/h or gusts ≥35 km/h; high at waves ≥2.5 m or wind ≥40 km/h or gusts ≥55 km/h. These are not locally calibrated thresholds or official warnings. Forecast confidence decreases with lead time; no probability is implied.</span></p>
+          <p><strong data-i18n="opsSourcesTitle">Integrated sources</strong>
+            <a href="https://open-meteo.com/en/docs/marine-weather-api" target="_blank" rel="noopener">Open-Meteo Marine API</a> ·
+            <a href="https://open-meteo.com/en/docs" target="_blank" rel="noopener">Open-Meteo Weather API</a> ·
+            <a href="https://open-meteo.com/en/licence" target="_blank" rel="noopener">CC BY 4.0 attribution</a>
+          </p>
+          <p data-i18n="opsObservationSystem">Observation system: marine wave height/direction/period, sea-surface temperature, surface current speed/direction and tide-inclusive sea level; weather 10 m wind, gusts and precipitation probability. The page requests current and hourly data and refreshes every 30 minutes; provider model cycles may differ. Values are model estimates at the separate grid coordinates shown above.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cyclone-section section-pad" id="cyclones">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-label"><span>02</span><span data-i18n="cycloneLabel">CYCLONE WATCH</span></p>
+            <h2 data-i18n="cycloneTitle">Cyclone watch &amp; forecasts.</h2>
+          </div>
+          <p data-i18n="cycloneIntro">Source-linked monitoring for Mozambique and the southwest Indian Ocean. Marineink does not generate an independent cyclone track forecast.</p>
+        </div>
+        <div class="cyclone-watch-panel">
+          <div class="cyclone-feed-toolbar">
+            <div>
+              <p id="cyclone-feed-status" class="cyclone-feed-status" role="status" aria-live="polite" data-i18n="cycloneFeedLoading">Loading the INAM cyclone-alert snapshot…</p>
+              <p id="cyclone-feed-updated" class="cyclone-feed-updated" data-i18n="cycloneFeedWaiting">Waiting for the first automated source snapshot.</p>
+            </div>
+            <button id="cyclone-refresh" class="button button-outline" type="button" data-i18n="cycloneRefresh">Reload published snapshot</button>
+          </div>
+          <div class="cyclone-alert-list" id="cyclone-alert-list" aria-live="polite">
+            <p class="cyclone-feed-placeholder" data-i18n="cycloneFeedLoading">Loading the INAM cyclone-alert snapshot…</p>
+          </div>
+          <p class="cyclone-disclaimer"><strong data-i18n="cycloneDisclaimerTitle">How to use this panel</strong> <span data-i18n="cycloneDisclaimer">The hourly snapshot filters INAM CAP alerts for cyclone-related events. It may miss notices outside the latest feed entries; check INAM directly. RSMC La Réunion and JTWC publish the forecast bulletins and track guidance linked below. They remain the authorities for their products.</span></p>
+        </div>
+        <div class="cyclone-source-grid">
+          <a class="cyclone-source-card" href="https://inam.gov.mz/alertas/" target="_blank" rel="noopener">
+            <span class="cyclone-source-type" data-i18n="cycloneInamType">MOZAMBIQUE · ALERTS</span>
+            <h3>INAM — Alertas oficiais</h3>
+            <p data-i18n="cycloneInamText">View current CAP warnings and the original alert text. The site checks the CAP feed hourly.</p>
+            <span class="cyclone-source-link">inam.gov.mz/alertas/ ↗</span>
+          </a>
+          <a class="cyclone-source-card" href="https://meteofrance.re/fr/cyclone" target="_blank" rel="noopener">
+            <span class="cyclone-source-type" data-i18n="cycloneRsmcType">SOUTHWEST INDIAN OCEAN · RSMC</span>
+            <h3>Météo-France La Réunion</h3>
+            <p data-i18n="cycloneRsmcText">Regional cyclone activity, official advisories and forecast-track information.</p>
+            <span class="cyclone-source-link">meteofrance.re/fr/cyclone ↗</span>
+          </a>
+          <a class="cyclone-source-card" href="https://www.metoc.navy.mil/jtwc/jtwc.html" target="_blank" rel="noopener">
+            <span class="cyclone-source-type" data-i18n="cycloneJtwcType">SUPPLEMENTARY · JTWC</span>
+            <h3>Joint Typhoon Warning Center</h3>
+            <p data-i18n="cycloneJtwcText">Supplementary tropical-cyclone warnings and forecast guidance; compare agency estimates and issue times.</p>
+            <span class="cyclone-source-link">metoc.navy.mil/jtwc ↗</span>
+          </a>
+          <a class="cyclone-source-card" href="https://www.ncei.noaa.gov/products/international-best-track-archive" target="_blank" rel="noopener">
+            <span class="cyclone-source-type" data-i18n="cycloneIbtracsType">HISTORICAL · BEST TRACK</span>
+            <h3>NOAA NCEI IBTrACS</h3>
+            <p data-i18n="cycloneIbtracsText">Use the multi-agency archive for retrospective track analysis, not for current forecast guidance.</p>
+            <span class="cyclone-source-link">ncei.noaa.gov/products/ibtracs ↗</span>
+          </a>
+        </div>
+        <p class="cyclone-history-link"><a class="button button-outline" href="#research" data-i18n="cycloneHistoryLink">Open the Gezani historical case study</a></p>
+      </div>
+    </section>
+
+    <section class="about-section section-pad" id="about">
+      <div class="container about-grid">
+        <div>
+          <p class="section-label"><span>03</span><span data-i18n="aboutLabel">ABOUT</span></p>
+          <h2 data-i18n="aboutTitle">Curiosity guided<br>by evidence.</h2>
+        </div>
+        <div class="about-copy">
+          <p class="about-lead" data-i18n="aboutLead">I’m João Pacule, currently pursuing a Master’s degree in Oceanography, with a Bachelor’s degree in Marine Geology.</p>
+          <p data-i18n="aboutText">Marineink Service is my space to share processed ocean and coastal data as clear, reproducible analyses. I work with satellite observations, geospatial tools and marine datasets to explore questions relevant to Mozambique’s coasts.</p>
+          <div class="about-tags"><span>Oceanography</span><span>Marine Geology</span><span>Remote Sensing</span><span>Coastal Data</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="research-section section-pad" id="research">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-label"><span>04</span><span data-i18n="researchLabel">RESEARCH & ANALYSIS</span></p>
+            <h2 data-i18n="researchTitle">Evidence from the ocean.</h2>
+          </div>
+          <p data-i18n="researchIntro">Published analyses, with their methods, source datasets and visual results.</p>
+        </div>
+        <article class="gezani-case" aria-labelledby="gezani-title">
+          <header class="gezani-case-header">
+            <div>
+              <p class="gezani-eyebrow" data-i18n="gezaniEyebrow">EVENT CASE · TROPICAL CYCLONE GEZANI</p>
+              <h3 id="gezani-title" data-i18n="gezaniTitle">Mozambique Channel, 8–18 February 2026</h3>
+              <p data-i18n="gezaniIntro">A Mozambique-focused reconstruction using the official best track. The spatial domain is 30–42°E, 10–26°S; positions outside it are shown only as context.</p>
+            </div>
+            <span class="gezani-version">NOAA IBTrACS v04r01</span>
+          </header>
+          <div class="gezani-facts">
+            <div><span data-i18n="gezaniWindowLabel">Study window</span><strong data-i18n="gezaniWindowValue">8–18 Feb 2026 (context data: 1–28 Feb)</strong></div>
+            <div><span data-i18n="gezaniDomainLabel">Spatial domain</span><strong>30–42°E · 10–26°S</strong></div>
+            <div><span data-i18n="gezaniCoastLabel">Reference coast</span><strong data-i18n="gezaniCoastValue">Beira · Inhambane/Tofo · Xai-Xai · Maputo</strong></div>
+          </div>
+          <div class="gezani-grid">
+            <figure class="gezani-track">
+              <figcaption>
+                <h4 data-i18n="gezaniTrackTitle">Best-track positions inside the study frame</h4>
+                <p data-i18n="gezaniTrackCaption">Longitude–latitude plot from selected six-hourly IBTrACS positions. The broken line indicates that the track leaves the displayed bounds.</p>
+              </figcaption>
+              <svg viewBox="0 0 640 330" role="img" aria-labelledby="gezani-svg-title gezani-svg-desc">
+                <title id="gezani-svg-title" data-i18n="gezaniSvgTitle">Gezani best-track coordinate plot</title>
+                <desc id="gezani-svg-desc" data-i18n="gezaniSvgDesc">Two track segments within 30 to 42 degrees east and 10 to 26 degrees south. The closest coastal point is marked at 14 February 00 UTC.</desc>
+                <g class="gezani-gridlines" aria-hidden="true">
+                  <line x1="70" y1="25" x2="70" y2="255"></line>
+                  <line x1="190" y1="25" x2="190" y2="255"></line>
+                  <line x1="310" y1="25" x2="310" y2="255"></line>
+                  <line x1="430" y1="25" x2="430" y2="255"></line>
+                  <line x1="550" y1="25" x2="550" y2="255"></line>
+                  <line x1="70" y1="25" x2="550" y2="25"></line>
+                  <line x1="70" y1="83" x2="550" y2="83"></line>
+                  <line x1="70" y1="140" x2="550" y2="140"></line>
+                  <line x1="70" y1="198" x2="550" y2="198"></line>
+                  <line x1="70" y1="255" x2="550" y2="255"></line>
+                </g>
+                <g class="gezani-axis-labels" aria-hidden="true">
+                  <text x="70" y="275">30°E</text><text x="190" y="275">33°E</text><text x="310" y="275">36°E</text><text x="430" y="275">39°E</text><text x="550" y="275">42°E</text>
+                  <text x="60" y="29" text-anchor="end">10°S</text><text x="60" y="87" text-anchor="end">14°S</text><text x="60" y="144" text-anchor="end">18°S</text><text x="60" y="202" text-anchor="end">22°S</text><text x="60" y="259" text-anchor="end">26°S</text>
+                  <text x="310" y="310" text-anchor="middle" data-i18n="gezaniLongitude">Longitude</text>
+                  <text x="17" y="140" text-anchor="middle" transform="rotate(-90 17 140)" data-i18n="gezaniLatitude">Latitude</text>
+                </g>
+                <polyline class="gezani-track-line" points="510,168 470,175 434,181 394,188 350,197 326,205 314,216 298,227 310,238 334,254"></polyline>
+                <polyline class="gezani-track-line" points="530,251 534,245 546,240"></polyline>
+                <g class="gezani-track-points" aria-hidden="true">
+                  <circle cx="510" cy="168" r="3"></circle><circle cx="470" cy="175" r="3"></circle><circle cx="434" cy="181" r="3"></circle><circle cx="394" cy="188" r="3"></circle><circle cx="350" cy="197" r="3"></circle><circle cx="326" cy="205" r="3"></circle><circle cx="314" cy="216" r="3"></circle><circle cx="310" cy="238" r="3"></circle><circle cx="334" cy="254" r="3"></circle>
+                  <circle class="gezani-closest-point" cx="298" cy="227" r="6"></circle>
+                  <circle cx="530" cy="251" r="3"></circle><circle cx="534" cy="245" r="3"></circle><circle cx="546" cy="240" r="3"></circle>
+                </g>
+                <path class="gezani-callout" d="M298 227 L265 207"></path>
+                <text class="gezani-callout-label" x="258" y="203" text-anchor="end" data-i18n="gezaniClosest">14 Feb 00 UTC · 20 km from land</text>
+              </svg>
+              <p class="gezani-chart-note" data-i18n="gezaniPlotNote">Coordinate plot only; no coastline or landfall is inferred from this graphic.</p>
+            </figure>
+            <div class="gezani-timeline">
+              <h4 data-i18n="gezaniTimelineTitle">Operational timeline</h4>
+              <div class="gezani-timeline-item">
+                <span>14 FEB · 00 UTC</span>
+                <h5 data-i18n="gezaniPassageTitle">Closest recorded coastal approach</h5>
+                <p data-i18n="gezaniPassageText">IBTrACS places the centre at 24.1°S, 35.7°E, with distance-to-land of 20 km. Wind fields differ by agency: WMO/RSMC 85 kt; USA 93 kt. This supports a close passage, not a confirmed Mozambique landfall.</p>
+              </div>
+              <div class="gezani-timeline-item">
+                <span>16 FEB</span>
+                <h5 data-i18n="gezaniWaveTitle">Wave peak: separate evidence</h5>
+                <p data-i18n="gezaniWaveText">The reported wave-energy peak on 16 February is kept separate from the 14 February coastal passage. Verify it against the selected wave dataset; the cyclone track alone cannot establish wave conditions.</p>
+              </div>
+              <div class="gezani-timeline-item">
+                <span>DOMAIN LIMIT</span>
+                <h5 data-i18n="gezaniLifecycleTitle">Track is clipped to Mozambique</h5>
+                <p data-i18n="gezaniLifecycleText">Positions outside 30–42°E and 10–26°S are omitted from the plot. IBTrACS v04r01 continues to 21 February 18 UTC; a 25 February dissipation date is not verified by this track file.</p>
+              </div>
+            </div>
+          </div>
+          <section class="gezani-diagnostics">
+            <h4 data-i18n="gezaniDiagnosticsTitle">Ocean diagnostics: calculation status</h4>
+            <p data-i18n="gezaniDiagnosticsText">No SST, current-speed or chlorophyll values are published yet. They must be calculated from the cited daily products for 1–28 February 2026, then compared across the event window before scientific interpretation.</p>
+            <ul>
+              <li><a href="https://data.marine.copernicus.eu/product/GLOBAL_MULTIYEAR_PHY_001_030/description" target="_blank" rel="noopener">Copernicus Marine GLORYS12V1</a><span data-i18n="gezaniPhysicsVars">— surface temperature and U/V currents; daily reanalysis.</span></li>
+              <li><a href="https://coastwatch.noaa.gov/erddap/info/noaacwNPPN20S3ASCIDINEOF2kmDaily/index.html" target="_blank" rel="noopener">NOAA CoastWatch VIIRS / OLCI DINEOF</a><span data-i18n="gezaniChlVars">— daily gap-filled chlorophyll-a, global 2 km; gap-filling can smooth short-lived features.</span></li>
+              <li><a href="https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=download#manage-licences" target="_blank" rel="noopener">Copernicus ERA5</a><span data-i18n="gezaniWaveVars">— candidate source to verify the reported wave-energy timing; product and variables must be recorded with the calculation.</span></li>
+            </ul>
+          </section>
+          <p class="gezani-correction"><strong data-i18n="gezaniCorrectionTitle">Best-track note</strong> <span data-i18n="gezaniCorrectionText">At Toamasina on 10 February 18 UTC, IBTrACS records WMO/RSMC 95 kt and USA 89 kt. Do not label this Category 4 without a separately verified agency source and scale.</span></p>
+          <p class="gezani-source"><span data-i18n="gezaniSourceLabel">Track source:</span> <a href="https://www.ncei.noaa.gov/products/international-best-track-archive" target="_blank" rel="noopener">NOAA NCEI International Best Track Archive for Climate Stewardship (IBTrACS v04r01)</a>, <span data-i18n="gezaniAccessDate">accessed 7 December 2026</span>. <span data-i18n="gezaniCitation">Coordinates and agency wind fields are attributed to the archive; agency estimates and wind averaging scales are not interchangeable.</span></p>
+        </article>
+        <div class="analysis-grid" id="published-analyses" aria-live="polite">
+          <div class="empty-state">
+            <span class="empty-icon" aria-hidden="true">↗</span>
+            <h3 data-i18n="emptyTitle">Research is being prepared.</h3>
+            <p data-i18n="emptyText">Published analyses will appear here with their data sources, methods, charts and files.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sources-section section-pad" id="sources">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-label"><span>05</span><span data-i18n="sourcesLabel">DATA SOURCES</span></p>
+            <h2 data-i18n="sourcesTitle">Start with trusted data.</h2>
+          </div>
+          <p data-i18n="sourcesIntro">Explore these portals to find, download and cite datasets for your own analysis.</p>
+        </div>
+        <div class="source-grid">
+          <a class="source-card" href="https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=download#manage-licences" target="_blank" rel="noopener">
+            <span class="source-number">01 / ATMOSPHERE</span><span class="source-arrow">↗</span>
+            <h3>Copernicus Climate Data Store</h3>
+            <p data-i18n="sourceCds">ERA5 reanalysis and climate variables. Review the licence and cite the dataset.</p>
+            <span class="source-domain">cds.climate.copernicus.eu</span>
+          </a>
+          <a class="source-card" href="https://urs.earthdata.nasa.gov/" target="_blank" rel="noopener">
+            <span class="source-number">02 / EARTH OBSERVATION</span><span class="source-arrow">↗</span>
+            <h3>NASA Earthdata</h3>
+            <p data-i18n="sourceNasa">Earth-observation data access and account management for NASA datasets.</p>
+            <span class="source-domain">urs.earthdata.nasa.gov</span>
+          </a>
+          <a class="source-card" href="https://data.marine.copernicus.eu/products?disc=facets" target="_blank" rel="noopener">
+            <span class="source-number">03 / OCEAN</span><span class="source-arrow">↗</span>
+            <h3>Copernicus Marine</h3>
+            <p data-i18n="sourceMarine">Marine observations and model products for physical and biogeochemical analysis.</p>
+            <span class="source-domain">data.marine.copernicus.eu</span>
+          </a>
+          <a class="source-card" href="https://earthexplorer.usgs.gov/" target="_blank" rel="noopener">
+            <span class="source-number">04 / LAND & COAST</span><span class="source-arrow">↗</span>
+            <h3>USGS EarthExplorer</h3>
+            <p data-i18n="sourceUsgs">Search and download satellite imagery and geospatial datasets.</p>
+            <span class="source-domain">earthexplorer.usgs.gov</span>
+          </a>
+        </div>
+        <p class="source-note" data-i18n="sourceNote">Some portals require an account. Always record the product name, version, time period, access date and licence with your analysis.</p>
+      </div>
+    </section>
+
+    <section class="workflow-section section-pad">
+      <div class="container workflow-grid">
+        <div>
+          <p class="section-label"><span>06</span><span data-i18n="workflowLabel">FROM DATA TO INSIGHT</span></p>
+          <h2 data-i18n="workflowTitle">A clear trail from<br>source to result.</h2>
+        </div>
+        <div class="workflow-steps">
+          <article><span>01</span><div><h3 data-i18n="stepOneTitle">Source</h3><p data-i18n="stepOneText">Choose and cite an authoritative dataset.</p></div></article>
+          <article><span>02</span><div><h3 data-i18n="stepTwoTitle">Process</h3><p data-i18n="stepTwoText">Document methods, variables and time range.</p></div></article>
+          <article><span>03</span><div><h3 data-i18n="stepThreeTitle">Interpret</h3><p data-i18n="stepThreeText">Explain the finding, uncertainty and limitations.</p></div></article>
+          <article><span>04</span><div><h3 data-i18n="stepFourTitle">Share</h3><p data-i18n="stepFourText">Publish charts, maps, tables and supporting files.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="workspace-section section-pad" id="workspace">
+      <div class="container workspace-grid">
+        <div class="workspace-copy">
+          <p class="section-label"><span>07</span><span data-i18n="workspaceLabel">RESEARCH WORKSPACE</span></p>
+          <h2 data-i18n="workspaceTitle">Your next analysis<br>starts here.</h2>
+          <p data-i18n="workspaceIntro">Sign in to add a bilingual analysis and upload processed figures, maps, tables or supporting data files.</p>
+          <p class="privacy-note" data-i18n="privacyNote">Only the site owner can sign in. Files attached to a published analysis are publicly accessible. Do not upload private or restricted data.</p>
+        </div>
+        <div class="workspace-panel">
+          <div id="backend-status" class="notice" role="status" data-i18n="backendMissing">The upload workspace needs Supabase configuration. See the setup guide in the public repository.</div>
+          <form id="login-form" class="login-form">
+            <h3 data-i18n="loginTitle">Owner sign in</h3>
+            <label for="login-email" data-i18n="emailLabel">Email</label>
+            <input id="login-email" type="email" autocomplete="username" required>
+            <label for="login-password" data-i18n="passwordLabel">Password</label>
+            <input id="login-password" type="password" autocomplete="current-password" required>
+            <button class="button button-primary" type="submit" data-i18n="loginButton">Sign in securely</button>
+            <p id="login-feedback" class="form-feedback" aria-live="polite"></p>
+          </form>
+
+          <div id="workspace-editor" hidden>
+            <div class="editor-heading">
+              <div><h3 data-i18n="editorTitle">Analysis editor</h3><p id="signed-in-user"></p></div>
+              <button id="sign-out" class="button button-outline" type="button" data-i18n="signOut">Sign out</button>
+            </div>
+            <form id="analysis-form">
+              <input id="analysis-id" type="hidden">
+              <div class="form-section-title" data-i18n="formBasics">Analysis details</div>
+              <label for="title-en" data-i18n="titleEn">Title (English)</label>
+              <input id="title-en" maxlength="160" required>
+              <label for="title-pt" data-i18n="titlePt">Title (Português)</label>
+              <input id="title-pt" maxlength="160" required>
+              <div class="form-row">
+                <div><label for="period" data-i18n="periodLabel">Period</label><input id="period" placeholder="e.g. Jan–Mar 2026"></div>
+                <div><label for="location" data-i18n="locationLabel">Study area</label><input id="location" placeholder="e.g. Mozambique Channel"></div>
+              </div>
+              <label for="summary-en" data-i18n="summaryEn">Summary (English)</label>
+              <textarea id="summary-en" rows="3" maxlength="1000" required></textarea>
+              <label for="summary-pt" data-i18n="summaryPt">Summary (Português)</label>
+              <textarea id="summary-pt" rows="3" maxlength="1000" required></textarea>
+              <label for="question-en" data-i18n="questionEn">Research question (English)</label>
+              <input id="question-en" maxlength="300">
+              <label for="question-pt" data-i18n="questionPt">Research question (Português)</label>
+              <input id="question-pt" maxlength="300">
+              <label for="methods-en" data-i18n="methodsEn">Data and methods (English)</label>
+              <textarea id="methods-en" rows="3" maxlength="2000" required></textarea>
+              <label for="methods-pt" data-i18n="methodsPt">Data and methods (Português)</label>
+              <textarea id="methods-pt" rows="3" maxlength="2000" required></textarea>
+              <label for="results-en" data-i18n="resultsEn">Findings (English)</label>
+              <textarea id="results-en" rows="4" maxlength="3000" required></textarea>
+              <label for="results-pt" data-i18n="resultsPt">Findings (Português)</label>
+              <textarea id="results-pt" rows="4" maxlength="3000" required></textarea>
+              <div class="form-row">
+                <div><label for="source-name" data-i18n="sourceNameLabel">Dataset / product</label><input id="source-name" maxlength="200" required></div>
+                <div><label for="source-url" data-i18n="sourceUrlLabel">Dataset URL</label><input id="source-url" type="url" required></div>
+              </div>
+              <p id="existing-files" class="existing-files" hidden></p>
+              <label for="analysis-files" data-i18n="filesLabel">Figures, maps, tables and supporting files</label>
+              <input id="analysis-files" type="file" accept=".png,.jpg,.jpeg,.webp,.tif,.tiff,.pdf,.csv,.xlsx,.nc" multiple>
+              <small class="upload-hint" data-i18n="filesHint">Up to 8 files, 50 MB each. Attachments are public when uploaded; use only data you are allowed to share.</small>
+              <div class="form-row publish-row">
+                <div><label for="publish-status" data-i18n="statusLabel">Visibility</label>
+                  <select id="publish-status"><option value="draft" data-i18n="draftOption">Draft</option><option value="published" data-i18n="publishedOption">Publish publicly</option></select>
+                </div>
+                <button class="button button-primary" type="submit" data-i18n="saveAnalysis">Save analysis</button>
+              </div>
+              <button id="cancel-edit" class="button button-outline cancel-edit" type="button" hidden data-i18n="cancelEdit">Cancel edit</button>
+              <p id="editor-feedback" class="form-feedback" aria-live="polite"></p>
+            </form>
+            <div class="my-analyses">
+              <h4 data-i18n="myAnalyses">My analyses</h4>
+              <div id="owner-analyses"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <a class="brand footer-brand" href="#home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="25"/><path d="M9 29c7-8 13 8 20 0s13 8 19 0M12 37c6-6 11 6 17 0s11 6 16 0M16 20c4-5 8 5 12 0s8 5 12 0"/></svg></span>
+        <span><b>Marineink</b><small>Service</small></span>
+      </a>
+      <p><b>João Pacule</b><br><span data-i18n="footerCredentials">MSc student in Oceanography · BSc in Marine Geology</span></p>
+      <a class="footer-email" href="mailto:joao.pacule@uem.ac.mz">joao.pacule@uem.ac.mz</a>
+      <span class="copyright">© 2026 Marineink Service</span>
+    </div>
+  </footer>
+
+  <script src="supabase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>

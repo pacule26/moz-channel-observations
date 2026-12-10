@@ -1,0 +1,1397 @@
+const translations = {
+  en: {
+    navHome: "Home", navOperations: "Operations", navCyclones: "Cyclones", navAbout: "About", navResearch: "Research", navSources: "Data sources", navWorkspace: "Workspace", navContact: "Submit data",
+    heroEyebrow: "MARINE SCIENCE · OCEAN DATA · COASTAL INSIGHT", heroTitle: "Making ocean data<br><em>matter for coasts.</em>",
+    heroLead: "I’m João Pacule — an Oceanography MSc student and Marine Geology graduate exploring the ocean through real, well-documented data.",
+    credentialMSc: "MSc student · Oceanography", credentialBSc: "BSc · Marine Geology", heroCta: "Explore my research", heroMore: "Meet João",
+    visualLive: "OCEAN OBSERVATION", visualCaption: "From observations to insight", visualChip: "Mozambique Channel", heroBottom: "INDEPENDENT RESEARCH · MOZAMBIQUE", scrollHint: "SCROLL TO EXPLORE ↓",
+    aboutLabel: "ABOUT", aboutTitle: "Curiosity guided<br>by evidence.",
+    aboutLead: "I’m João Pacule, currently pursuing a Master’s degree in Oceanography, with a Bachelor’s degree in Marine Geology.",
+    aboutText: "Marineink Service is my space to share processed ocean and coastal data as clear, reproducible analyses. I work with satellite observations, geospatial tools and marine datasets to explore questions relevant to Mozambique’s coasts.",
+    cycloneLabel: "CYCLONE WATCH", cycloneTitle: "Cyclone watch & forecasts.", cycloneIntro: "Source-linked monitoring for Mozambique and the southwest Indian Ocean. Marineink does not generate an independent cyclone track forecast.",
+    cycloneFeedLoading: "Loading the INAM cyclone-alert snapshot…", cycloneFeedWaiting: "Waiting for the first automated source snapshot.",
+    cycloneFeedPending: "The automated INAM snapshot is waiting for its first workflow run.",
+    cycloneFeedActive: "{count} active cyclone-related INAM CAP alert(s) found in the latest feed sample.",
+    cycloneFeedNone: "No active cyclone-specific CAP alert found in the latest INAM feed sample. This is not a forecast or a guarantee of no cyclone risk.",
+    cycloneFeedPartial: "The INAM feed could not be fully checked; results may be incomplete. Verify directly with INAM.",
+    cycloneFeedStale: "This INAM snapshot is older than three hours. Check the official source for updates.",
+    cycloneFeedLoadError: "Could not load the published INAM snapshot.",
+    cycloneFeedSnapshotTime: "Snapshot retrieved {snapshot}; INAM feed published {published} (UTC).",
+    cycloneRefresh: "Reload published snapshot", cycloneDisclaimerTitle: "How to use this panel",
+    cycloneDisclaimer: "The hourly snapshot filters INAM CAP alerts for cyclone-related events. It may miss notices outside the latest feed entries; check INAM directly. RSMC La Réunion and JTWC publish the forecast bulletins and track guidance linked below. They remain the authorities for their products.",
+    cycloneUnknownTime: "time unavailable", cycloneAlertSource: "Open original INAM alert", cycloneAlertEvent: "Event", cycloneAlertSeverity: "Severity",
+    cycloneAlertUrgency: "Urgency", cycloneAlertCertainty: "Certainty", cycloneAlertAreas: "Areas",
+    cycloneAlertExpires: "Expires",
+    cycloneHistoryLink: "Open the Gezani historical case study",
+    cycloneInamType: "MOZAMBIQUE · ALERTS", cycloneInamText: "View current CAP warnings and the original alert text. The site checks the CAP feed hourly.",
+    cycloneRsmcType: "SOUTHWEST INDIAN OCEAN · RSMC", cycloneRsmcText: "Regional cyclone activity, official advisories and forecast-track information.",
+    cycloneJtwcType: "SUPPLEMENTARY · JTWC", cycloneJtwcText: "Supplementary tropical-cyclone warnings and forecast guidance; compare agency estimates and issue times.",
+    cycloneIbtracsType: "HISTORICAL · BEST TRACK", cycloneIbtracsText: "Use the multi-agency archive for retrospective track analysis, not for current forecast guidance.",
+    researchLabel: "RESEARCH & ANALYSIS", researchTitle: "Evidence from the ocean.", researchIntro: "Published analyses, with their methods, source datasets and visual results.",
+    gezaniEyebrow: "EVENT CASE · TROPICAL CYCLONE GEZANI", gezaniTitle: "Mozambique Channel, 8–18 February 2026",
+    gezaniIntro: "A Mozambique-focused reconstruction using the NOAA IBTrACS best-track archive. The spatial domain is 30–42°E, 10–26°S; positions outside it are shown only as context.",
+    gezaniWindowLabel: "Study window", gezaniWindowValue: "8–18 Feb 2026 (context data: 1–28 Feb)", gezaniDomainLabel: "Spatial domain",
+    gezaniCoastLabel: "Reference coast", gezaniCoastValue: "Beira · Inhambane/Tofo · Xai-Xai · Maputo",
+    gezaniTrackTitle: "Best-track positions inside the study frame", gezaniTrackCaption: "Longitude–latitude plot from selected six-hourly IBTrACS positions. The broken line indicates that the track leaves the displayed bounds.",
+    gezaniSvgTitle: "Gezani best-track coordinate plot", gezaniSvgDesc: "Two track segments within 30 to 42 degrees east and 10 to 26 degrees south. The closest coastal point is marked at 14 February 00 UTC.",
+    gezaniLongitude: "Longitude", gezaniLatitude: "Latitude", gezaniClosest: "14 Feb 00 UTC · 20 km from land",
+    gezaniPlotNote: "Coordinate plot only; no coastline or landfall is inferred from this graphic.",
+    gezaniTimelineTitle: "Operational timeline", gezaniPassageTitle: "Closest recorded coastal approach",
+    gezaniPassageText: "IBTrACS places the centre at 24.1°S, 35.7°E, with distance-to-land of 20 km. Wind fields differ by agency: WMO/RSMC 85 kt; USA 93 kt. This supports a close passage, not a confirmed Mozambique landfall.",
+    gezaniWaveTitle: "Wave peak: separate evidence",
+    gezaniWaveText: "The reported wave-energy peak on 16 February is kept separate from the 14 February coastal passage. Verify it against the selected wave dataset; the cyclone track alone cannot establish wave conditions.",
+    gezaniLifecycleTitle: "Track is clipped to Mozambique",
+    gezaniLifecycleText: "Positions outside 30–42°E and 10–26°S are omitted from the plot. IBTrACS v04r01 continues to 21 February 18 UTC; a 25 February dissipation date is not verified by this track file.",
+    gezaniDiagnosticsTitle: "Ocean diagnostics: calculation status",
+    gezaniDiagnosticsText: "No SST, current-speed or chlorophyll values are published yet. They must be calculated from the cited daily products for 1–28 February 2026, then compared across the event window before scientific interpretation.",
+    gezaniPhysicsVars: "— surface temperature and U/V currents; daily reanalysis.",
+    gezaniChlVars: "— daily gap-filled chlorophyll-a, global 2 km; gap-filling can smooth short-lived features.",
+    gezaniWaveVars: "— candidate source to verify the reported wave-energy timing; product and variables must be recorded with the calculation.",
+    gezaniCorrectionTitle: "Best-track note",
+    gezaniCorrectionText: "At Toamasina on 10 February 18 UTC, IBTrACS records WMO/RSMC 95 kt and USA 89 kt. Do not label this Category 4 without a separately verified agency source and scale.",
+    gezaniSourceLabel: "Track source:", gezaniAccessDate: "accessed 7 December 2026",
+    gezaniCitation: "Coordinates and agency wind fields are attributed to the archive; agency estimates and wind averaging scales are not interchangeable.",
+    emptyTitle: "Research is being prepared.", emptyText: "Published analyses will appear here with their data sources, methods, charts and files.",
+    sourcesLabel: "DATA SOURCES", sourcesTitle: "Start with trusted data.", sourcesIntro: "Explore these portals to find, download and cite datasets for your own analysis.",
+    sourceCds: "ERA5 reanalysis and climate variables. Review the licence and cite the dataset.",
+    sourceNasa: "Earth-observation data access and account management for NASA datasets.",
+    sourceMarine: "Marine observations and model products for physical and biogeochemical analysis.",
+    sourceUsgs: "Search and download satellite imagery and geospatial datasets.",
+    sourceNote: "Some portals require an account. Always record the product name, version, time period, access date and licence with your analysis.",
+    workflowLabel: "FROM DATA TO INSIGHT", workflowTitle: "A clear trail from<br>source to result.",
+    stepOneTitle: "Source", stepOneText: "Choose and cite an authoritative dataset.",
+    stepTwoTitle: "Process", stepTwoText: "Document methods, variables and time range.",
+    stepThreeTitle: "Interpret", stepThreeText: "Explain the finding, uncertainty and limitations.",
+    stepFourTitle: "Share", stepFourText: "Publish charts, maps, tables and supporting files.",
+    workspaceLabel: "RESEARCH WORKSPACE", workspaceTitle: "Your next analysis<br>starts here.",
+    workspaceIntro: "Sign in to add a bilingual analysis and upload processed figures, maps, tables or supporting data files.",
+    privacyNote: "Only the site owner can sign in. Files attached to a published analysis are publicly accessible. Do not upload private or restricted data.",
+    backendMissing: "The upload workspace needs Supabase configuration. See the setup guide in the public repository.",
+    backendReady: "Supabase is connected. Sign in with the owner account to manage analyses.",
+    backendLibraryMissing: "The Supabase client could not load. Check your internet connection and reload the page.",
+    backendConfigInvalid: "Supabase configuration is invalid: ",
+    loginTitle: "Owner sign in", emailLabel: "Email", passwordLabel: "Password", loginButton: "Sign in securely",
+    editorTitle: "Analysis editor", signOut: "Sign out", formBasics: "Analysis details",
+    titleEn: "Title (English)", titlePt: "Title (Português)", periodLabel: "Period", locationLabel: "Study area",
+    summaryEn: "Summary (English)", summaryPt: "Summary (Português)", questionEn: "Research question (English)", questionPt: "Research question (Português)",
+    methodsEn: "Data and methods (English)", methodsPt: "Data and methods (Português)", resultsEn: "Findings (English)", resultsPt: "Findings (Português)",
+    sourceNameLabel: "Dataset / product", sourceUrlLabel: "Dataset URL", filesLabel: "Figures, maps, tables and supporting files",
+    filesHint: "Up to 8 files, 50 MB each. Attachments are public when uploaded; use only data you are allowed to share.",
+    statusLabel: "Visibility", draftOption: "Draft", publishedOption: "Publish publicly", saveAnalysis: "Save analysis",
+    cancelEdit: "Cancel edit", myAnalyses: "My analyses", footerCredentials: "MSc student in Oceanography · BSc in Marine Geology", existingFiles: "Existing attachments are kept when you save this analysis.",
+    loginRequired: "Connect Supabase and sign in to manage your work.", signedInAs: "Signed in as ",
+    statusDraft: "Draft", statusPublished: "Published", edit: "Edit", remove: "Delete", confirmDelete: "Delete this analysis and its uploaded files?",
+    questionLabel: "Research question", methodsLabel: "Data and methods", findingsLabel: "Findings",
+    sourcePrefix: "Dataset: ", periodPrefix: "Period: ", locationPrefix: "Study area: ", attachmentsLabel: "Files and figures",
+    saveSuccess: "Analysis saved.", deleteSuccess: "Analysis and files deleted.", noOwnerRows: "No analyses in your workspace yet.",
+    loginError: "Sign-in failed: ", loadError: "Could not load analyses: ", saveError: "Could not save analysis: ",
+    deleteError: "Could not delete analysis: ", fileLimitError: "Choose no more than 8 files, including files already attached.",
+    fileTypeError: "One or more files have an unsupported file type.", fileSizeError: "Each file must be 50 MB or smaller.",
+    secureUrlError: "The dataset link must use HTTPS.", chooseFilesError: "Please select a supported file before saving.",
+    uploading: "Uploading files and saving analysis…", signInProgress: "Signing in…",
+    opsLabel: "OPERATIONAL OCEANOGRAPHY", opsTitle: "Mozambique Channel<br>operational picture.",
+    opsIntro: "Operational met-ocean screening to support coastal and maritime planning at Nacala, Beira and Maputo; it is not an official warning.",
+    opsLoading: "Loading live model guidance…", opsNotUpdated: "Waiting for data", opsRefresh: "Refresh data",
+    opsSevenDay: "SEVEN-DAY OUTLOOK", opsSelectLocation: "Select a coastal location", opsWaveHeight: "Significant wave height (m)",
+    opsWindSpeed: "Wind at 10 m (km/h)", opsRiskScreen: "72-HOUR RISK SCREEN", opsAwaiting: "Awaiting data",
+    opsNoAssessment: "NO ASSESSMENT", opsRiskWaiting: "A screening will be shown when forecast data are available.",
+    opsRecommendation: "Decision support", opsRecommendationWaiting: "Use local observations and official notices before taking action.",
+    opsScenarioKicker: "WHAT-IF STRESS TEST", opsScenarioTitle: "Explore a more energetic sea state.",
+    opsScenarioIntro: "Apply transparent increases to the selected location’s next-72-hour wind and wave peaks. This is a sensitivity test, not a forecast.",
+    opsWaveIncrease: "Wave-height increase", opsWindIncrease: "Wind-speed increase", opsScenarioOutcome: "Scenario screening",
+    opsScenarioWaiting: "Waiting for selected location", opsDataNoteTitle: "Data and limitations",
+    opsDataNote: "Marine model nowcasts and forecasts are not direct buoy observations. Wave/current/sea-level coastal accuracy is limited; sea level includes tides and is not storm surge. Use the nearest valid grid coordinates shown above.",
+    opsRiskMethodTitle: "Risk method",
+    opsRiskMethod: "Indicative screening bands only: elevated at waves ≥1.25 m or wind ≥25 km/h or gusts ≥35 km/h; high at waves ≥2.5 m or wind ≥40 km/h or gusts ≥55 km/h. These are not locally calibrated thresholds or official warnings. Treat 0–48 h as near-term guidance, days 3–5 cautiously and beyond day 5 as scenario context only; no calibrated probability is implied.",
+    opsSourcesTitle: "Integrated sources", opsLoaded: "Model guidance loaded for {count} of 3 locations.",
+    opsPartial: "Partial data: {message}", opsFailed: "Could not load operational data: {message}",
+    opsLastModelTime: "Model time: {time}", opsNoData: "No current value",
+    opsModelNowcast: "MODEL NOWCAST", opsWaveShort: "Waves", opsWindShort: "10 m wind", opsSstShort: "Sea temperature",
+    opsCurrentShort: "Surface current", opsNoForecast: "Forecast unavailable", opsMarineGrid: "Marine grid", opsWeatherGrid: "Weather grid",
+    opsPeak72: "Next 72 h forecast peak", opsRiskLow: "LOW", opsRiskModerate: "MODERATE", opsRiskHigh: "HIGH",
+    opsRiskUnknown: "UNKNOWN", opsWavePeak: "Wave peak", opsWindPeak: "10 m wind peak", opsGustPeak: "Wind gust peak",
+    opsSeaLevel: "Sea level incl. tide", opsRainChance: "Rain probability (context)",
+    opsSstRange: "Modelled sea-surface temperature differs by {range} °C across the available sites; this is a spatial contrast, not an anomaly.",
+    opsBriefKicker: "OPERATIONAL OPINION", opsBriefTitle: "Operational decision brief",
+    opsBriefScope: "Marine safety and coastal planning support for Nacala, Beira and Maputo.",
+    opsBriefCurrentLabel: "Current situation", opsBriefFutureLabel: "Future scenario",
+    opsBriefRiskLabel: "Risk, impact and probability", opsBriefConfidenceLabel: "Confidence and uncertainty",
+    opsBriefDecisionLabel: "Users and decisions", opsBriefFeedbackLabel: "Feedback and improvement",
+    opsBriefWaiting: "Waiting for selected location data.",
+    opsBriefCurrent: "{site}: modelled current conditions — waves {wave} m, 10 m wind {wind} km/h, sea-surface temperature {sst} °C and surface current {current} m/s.",
+    opsBriefFuture: "Next 72 h model peaks: waves {wave} m at {waveTime}; wind {wind} km/h and gusts {gust} km/h. Beyond 48 h, use the outlook cautiously.",
+    opsBriefRisk: "{risk} screening band; potential impact severity: {impact}. Potentially affected: port operations and small-vessel users. Event probability is not estimated from this single deterministic forecast.",
+    opsImpactLow: "conditions below demonstration thresholds; risk is not ruled out",
+    opsImpactModerate: "possible delays or disruption to exposed activities",
+    opsImpactHigh: "potentially hazardous conditions requiring local authority assessment",
+    opsBriefConfidence: "Qualitative confidence is limited: this is single-model guidance without local validation. Confidence decreases with lead time; coastal grid mismatch and missing observations are key uncertainties.",
+    opsBriefDecision: "Maritime authorities, ports, small-vessel operators, fishing communities and coastal tourism operators can use this screening to plan, check local observations and consult official notices before operations.",
+    opsBriefFeedback: "After each forecast window, document matched local observations, their source and time in a verification analysis. Compare forecast errors by variable and lead time; review screening bands only when supported by evidence.",
+    opsBriefFeedbackLink: "Record a verification",
+    opsObservationSystem: "Observation system: marine wave height/direction/period, sea-surface temperature, surface current speed/direction and tide-inclusive sea level; weather 10 m wind, gusts and precipitation probability. The page requests current and hourly data and refreshes every 30 minutes; provider model cycles may differ. Values are model estimates at the separate grid coordinates shown above.",
+    opsRecHigh: "Elevated modelled conditions: check official marine warnings and port notices. Defer small-craft activity if local authorities advise; confirm with local observations.",
+    opsRecModerate: "Reassess before departure, check local observations and official notices, and update this forecast close to the operation.",
+    opsRecLow: "Within this dashboard’s indicative screening bands. Continue checking local observations and official marine notices.",
+    opsScenarioSame: "Scenario remains {risk} (baseline {base}).",
+    opsScenarioChanged: "Scenario moves from {base} to {risk}. This is a deterministic stress test, not a probability.",
+    opsScenarioMetrics: "Stress peaks: waves {wave} m · wind {wind} km/h · gusts {gust} km/h.",
+    stationNacala: "Nacala", stationBeira: "Beira", stationMaputo: "Maputo",
+    opsChartDescription: "Hourly wave-height and 10-metre wind model guidance for seven days."
+  },
+  pt: {
+    navHome: "Início", navOperations: "Operação", navCyclones: "Ciclones", navAbout: "Sobre", navResearch: "Pesquisa", navSources: "Fontes de dados", navWorkspace: "Área de trabalho", navContact: "Enviar dados",
+    heroEyebrow: "CIÊNCIA MARINHA · DADOS OCEÂNICOS · CONHECIMENTO COSTEIRO", heroTitle: "Dados oceânicos<br><em>ao serviço da costa.</em>",
+    heroLead: "Sou João Pacule — estudante de mestrado em Oceanografia e licenciado em Geologia Marinha. Exploro o oceano com dados reais e bem documentados.",
+    credentialMSc: "Mestrando · Oceanografia", credentialBSc: "Licenciado · Geologia Marinha", heroCta: "Explorar pesquisas", heroMore: "Conhecer João",
+    visualLive: "OBSERVAÇÃO OCEÂNICA", visualCaption: "Da observação ao conhecimento", visualChip: "Canal de Moçambique", heroBottom: "PESQUISA INDEPENDENTE · MOÇAMBIQUE", scrollHint: "DESLIZE PARA EXPLORAR ↓",
+    aboutLabel: "SOBRE", aboutTitle: "Curiosidade guiada<br>pela evidência.",
+    aboutLead: "Sou João Pacule, atualmente estudante de mestrado em Oceanografia e licenciado em Geologia Marinha.",
+    aboutText: "Marineink Service é o meu espaço para partilhar dados oceânicos e costeiros processados em análises claras e reproduzíveis. Trabalho com observações de satélite, ferramentas geoespaciais e conjuntos de dados marinhos para explorar questões relevantes para a costa de Moçambique.",
+    cycloneLabel: "VIGILÂNCIA DE CICLONES", cycloneTitle: "Vigilância e previsões de ciclones.", cycloneIntro: "Acompanhamento com ligação às fontes oficiais para Moçambique e o sudoeste do Oceano Índico. O Marineink não gera uma previsão independente da trajetória do ciclone.",
+    cycloneFeedLoading: "A carregar o resumo de alertas de ciclones do INAM…", cycloneFeedWaiting: "À espera da primeira atualização automática da fonte.",
+    cycloneFeedPending: "O resumo automático do INAM aguarda a primeira execução do workflow.",
+    cycloneFeedActive: "Foram encontrados {count} alerta(s) CAP ativo(s) do INAM relacionado(s) com ciclones nas entradas mais recentes do feed.",
+    cycloneFeedNone: "Não foi encontrado um alerta CAP ativo especificamente relacionado com ciclones nas entradas mais recentes do feed do INAM. Isto não é uma previsão nem garante ausência de risco.",
+    cycloneFeedPartial: "Não foi possível verificar completamente o feed do INAM; os resultados podem estar incompletos. Confirme diretamente com o INAM.",
+    cycloneFeedStale: "Este resumo do INAM tem mais de três horas. Consulte a fonte oficial para atualizações.",
+    cycloneFeedLoadError: "Não foi possível carregar o resumo publicado do INAM.",
+    cycloneFeedSnapshotTime: "Resumo obtido em {snapshot}; feed do INAM publicado em {published} (UTC).",
+    cycloneRefresh: "Recarregar resumo publicado", cycloneDisclaimerTitle: "Como usar este painel",
+    cycloneDisclaimer: "O resumo horário filtra alertas CAP do INAM relacionados com ciclones. Pode não incluir avisos fora das entradas mais recentes do feed; consulte diretamente o INAM. O RSMC La Réunion e o JTWC publicam os boletins e a orientação de trajetória nas ligações abaixo e são as autoridades para os respetivos produtos.",
+    cycloneUnknownTime: "hora indisponível", cycloneAlertSource: "Abrir alerta original do INAM", cycloneAlertEvent: "Evento", cycloneAlertSeverity: "Gravidade",
+    cycloneAlertUrgency: "Urgência", cycloneAlertCertainty: "Certeza", cycloneAlertAreas: "Áreas",
+    cycloneAlertExpires: "Expira",
+    cycloneHistoryLink: "Abrir o estudo histórico do ciclone Gezani",
+    cycloneInamType: "MOÇAMBIQUE · ALERTAS", cycloneInamText: "Consulte os avisos CAP atuais e o texto original. O site verifica o feed CAP de hora a hora.",
+    cycloneRsmcType: "SUDOESTE DO OCEANO ÍNDICO · RSMC", cycloneRsmcText: "Atividade ciclónica regional, avisos oficiais e informação sobre trajetórias previstas.",
+    cycloneJtwcType: "COMPLEMENTAR · JTWC", cycloneJtwcText: "Avisos e orientação de previsão complementar; compare as estimativas das agências e as horas de emissão.",
+    cycloneIbtracsType: "HISTÓRICO · MELHOR TRAJETO", cycloneIbtracsText: "Use o arquivo multiagência para análises retrospetivas do trajeto, não como orientação de previsão atual.",
+    researchLabel: "PESQUISA E ANÁLISE", researchTitle: "Evidências do oceano.", researchIntro: "Análises publicadas, com os respetivos métodos, fontes de dados e resultados visuais.",
+    gezaniEyebrow: "CASO DE EVENTO · CICLONE TROPICAL GEZANI", gezaniTitle: "Canal de Moçambique, 8–18 de fevereiro de 2026",
+    gezaniIntro: "Reconstrução centrada em Moçambique, baseada no arquivo de melhores trajetos NOAA IBTrACS. A área espacial é 30–42°E, 10–26°S; as posições fora dela são apenas contexto.",
+    gezaniWindowLabel: "Janela de estudo", gezaniWindowValue: "8–18 fev. 2026 (dados de contexto: 1–28 fev.)", gezaniDomainLabel: "Área espacial",
+    gezaniCoastLabel: "Costa de referência", gezaniCoastValue: "Beira · Inhambane/Tofo · Xai-Xai · Maputo",
+    gezaniTrackTitle: "Posições do melhor trajeto dentro da área", gezaniTrackCaption: "Gráfico longitude–latitude com posições IBTrACS selecionadas de seis em seis horas. A linha interrompida indica que o trajeto sai dos limites apresentados.",
+    gezaniSvgTitle: "Gráfico de coordenadas do melhor trajeto de Gezani", gezaniSvgDesc: "Dois segmentos do trajeto entre 30 e 42 graus Este e 10 e 26 graus Sul. O ponto costeiro mais próximo está assinalado em 14 de fevereiro às 00 UTC.",
+    gezaniLongitude: "Longitude", gezaniLatitude: "Latitude", gezaniClosest: "14 fev. 00 UTC · 20 km da costa",
+    gezaniPlotNote: "Gráfico de coordenadas; não mostra a linha de costa nem permite inferir um landfall.",
+    gezaniTimelineTitle: "Cronologia operacional", gezaniPassageTitle: "Aproximação costeira mais próxima registada",
+    gezaniPassageText: "O IBTrACS situa o centro em 24,1°S, 35,7°E, a 20 km de terra. Os campos de vento variam por agência: WMO/RSMC 85 kt; USA 93 kt. Isto sustenta uma passagem próxima, não um landfall confirmado em Moçambique.",
+    gezaniWaveTitle: "Pico das ondas: evidência separada",
+    gezaniWaveText: "O pico de energia das ondas referido para 16 de fevereiro é mantido separado da passagem costeira de 14 de fevereiro. Deve ser verificado com o conjunto de dados de ondas escolhido; o trajeto do ciclone, por si só, não determina as condições das ondas.",
+    gezaniLifecycleTitle: "Trajeto limitado à área de Moçambique",
+    gezaniLifecycleText: "As posições fora de 30–42°E e 10–26°S foram omitidas do gráfico. O IBTrACS v04r01 prossegue até 21 de fevereiro às 18 UTC; este ficheiro não confirma uma data de dissipação em 25 de fevereiro.",
+    gezaniDiagnosticsTitle: "Diagnóstico oceânico: estado dos cálculos",
+    gezaniDiagnosticsText: "Ainda não são publicados valores de SST, velocidade das correntes ou clorofila. Estes devem ser calculados a partir dos produtos diários citados para 1–28 de fevereiro de 2026 e comparados durante a janela do evento antes da interpretação científica.",
+    gezaniPhysicsVars: "— temperatura superficial e correntes U/V; reanálise diária.",
+    gezaniChlVars: "— clorofila-a diária interpolada, global a 2 km; o preenchimento de lacunas pode suavizar sinais de curta duração.",
+    gezaniWaveVars: "— fonte candidata para verificar o momento referido para o pico de energia das ondas; o produto e as variáveis devem ser registados no cálculo.",
+    gezaniCorrectionTitle: "Nota sobre o melhor trajeto",
+    gezaniCorrectionText: "Em Toamasina, a 10 de fevereiro às 18 UTC, o IBTrACS regista 95 kt no campo WMO/RSMC e 89 kt no campo USA. Não classificar como Categoria 4 sem confirmar separadamente a agência e a escala utilizadas.",
+    gezaniSourceLabel: "Fonte do trajeto:", gezaniAccessDate: "consultado em 7 de dezembro de 2026",
+    gezaniCitation: "As coordenadas e os campos de vento por agência são atribuídos ao arquivo; as estimativas das agências e as escalas de média do vento não são diretamente intercambiáveis.",
+    emptyTitle: "As análises estão a ser preparadas.", emptyText: "As análises publicadas aparecerão aqui com fontes de dados, métodos, gráficos e ficheiros.",
+    sourcesLabel: "FONTES DE DADOS", sourcesTitle: "Começar com dados fiáveis.", sourcesIntro: "Explore estes portais para encontrar, descarregar e citar dados para as suas análises.",
+    sourceCds: "Reanálise ERA5 e variáveis climáticas. Consulte a licença e cite o conjunto de dados.",
+    sourceNasa: "Acesso a dados de observação da Terra e gestão de conta para conjuntos NASA.",
+    sourceMarine: "Observações oceânicas e produtos de modelos para análise física e biogeoquímica.",
+    sourceUsgs: "Pesquise e descarregue imagens de satélite e conjuntos de dados geoespaciais.",
+    sourceNote: "Alguns portais exigem uma conta. Registe sempre o nome do produto, versão, período, data de acesso e licença.",
+    workflowLabel: "DOS DADOS AO CONHECIMENTO", workflowTitle: "Um caminho claro<br>da fonte ao resultado.",
+    stepOneTitle: "Fonte", stepOneText: "Escolher e citar um conjunto de dados fidedigno.",
+    stepTwoTitle: "Processamento", stepTwoText: "Documentar métodos, variáveis e período.",
+    stepThreeTitle: "Interpretação", stepThreeText: "Explicar resultados, incertezas e limitações.",
+    stepFourTitle: "Partilha", stepFourText: "Publicar gráficos, mapas, tabelas e ficheiros de apoio.",
+    workspaceLabel: "ÁREA DE PESQUISA", workspaceTitle: "A sua próxima análise<br>começa aqui.",
+    workspaceIntro: "Inicie sessão para adicionar uma análise bilingue e carregar figuras, mapas, tabelas ou ficheiros de dados processados.",
+    privacyNote: "Apenas o proprietário do site pode iniciar sessão. Ficheiros associados a análises publicadas ficam acessíveis publicamente. Não carregue dados privados ou restritos.",
+    backendMissing: "A área de carregamento precisa de configuração do Supabase. Consulte o guia no repositório público.",
+    backendReady: "Supabase ligado. Inicie sessão com a conta do proprietário para gerir análises.",
+    backendLibraryMissing: "Não foi possível carregar o cliente Supabase. Verifique a ligação à internet e atualize a página.",
+    backendConfigInvalid: "Configuração inválida do Supabase: ",
+    loginTitle: "Acesso do proprietário", emailLabel: "Email", passwordLabel: "Palavra-passe", loginButton: "Iniciar sessão com segurança",
+    editorTitle: "Editor de análises", signOut: "Terminar sessão", formBasics: "Detalhes da análise",
+    titleEn: "Título (English)", titlePt: "Título (Português)", periodLabel: "Período", locationLabel: "Área de estudo",
+    summaryEn: "Resumo (English)", summaryPt: "Resumo (Português)", questionEn: "Pergunta de investigação (English)", questionPt: "Pergunta de investigação (Português)",
+    methodsEn: "Dados e métodos (English)", methodsPt: "Dados e métodos (Português)", resultsEn: "Resultados (English)", resultsPt: "Resultados (Português)",
+    sourceNameLabel: "Conjunto de dados / produto", sourceUrlLabel: "URL dos dados", filesLabel: "Figuras, mapas, tabelas e ficheiros de apoio",
+    filesHint: "Até 8 ficheiros, com 50 MB no máximo cada. Os anexos ficam públicos; carregue apenas dados que possa partilhar.",
+    statusLabel: "Visibilidade", draftOption: "Rascunho", publishedOption: "Publicar publicamente", saveAnalysis: "Guardar análise",
+    cancelEdit: "Cancelar edição", myAnalyses: "As minhas análises", footerCredentials: "Mestrando em Oceanografia · Licenciado em Geologia Marinha", existingFiles: "Os anexos existentes serão mantidos ao guardar esta análise.",
+    loginRequired: "Ligue o Supabase e inicie sessão para gerir o seu trabalho.", signedInAs: "Sessão iniciada como ",
+    statusDraft: "Rascunho", statusPublished: "Publicado", edit: "Editar", remove: "Apagar", confirmDelete: "Apagar esta análise e os ficheiros carregados?",
+    questionLabel: "Pergunta de investigação", methodsLabel: "Dados e métodos", findingsLabel: "Resultados",
+    sourcePrefix: "Dados: ", periodPrefix: "Período: ", locationPrefix: "Área de estudo: ", attachmentsLabel: "Ficheiros e figuras",
+    saveSuccess: "Análise guardada.", deleteSuccess: "Análise e ficheiros apagados.", noOwnerRows: "Ainda não há análises na sua área.",
+    loginError: "Falha ao iniciar sessão: ", loadError: "Não foi possível carregar as análises: ", saveError: "Não foi possível guardar a análise: ",
+    deleteError: "Não foi possível apagar a análise: ", fileLimitError: "Escolha até 8 ficheiros, incluindo os anexos existentes.",
+    fileTypeError: "Um ou mais ficheiros têm um formato não permitido.", fileSizeError: "Cada ficheiro deve ter no máximo 50 MB.",
+    secureUrlError: "O link dos dados tem de usar HTTPS.", chooseFilesError: "Selecione um ficheiro permitido antes de guardar.",
+    uploading: "A carregar ficheiros e a guardar a análise…", signInProgress: "A iniciar sessão…",
+    opsLabel: "OCEANOGRAFIA OPERACIONAL", opsTitle: "Canal de Moçambique<br>quadro operacional.",
+    opsIntro: "Triagem meteo-oceanográfica para apoiar o planeamento costeiro e marítimo em Nacala, Beira e Maputo; não é um aviso oficial.",
+    opsLoading: "A carregar dados dos modelos…", opsNotUpdated: "À espera de dados", opsRefresh: "Atualizar dados",
+    opsSevenDay: "PREVISÃO A SETE DIAS", opsSelectLocation: "Selecione uma localização costeira", opsWaveHeight: "Altura significativa das ondas (m)",
+    opsWindSpeed: "Vento a 10 m (km/h)", opsRiskScreen: "TRIAGEM DE RISCO · 72 HORAS", opsAwaiting: "À espera de dados",
+    opsNoAssessment: "SEM AVALIAÇÃO", opsRiskWaiting: "A triagem será apresentada quando os dados de previsão estiverem disponíveis.",
+    opsRecommendation: "Apoio à decisão", opsRecommendationWaiting: "Consulte observações locais e avisos oficiais antes de agir.",
+    opsScenarioKicker: "TESTE DE CENÁRIO", opsScenarioTitle: "Explore um estado do mar mais energético.",
+    opsScenarioIntro: "Aplique aumentos transparentes aos picos previstos de vento e ondas nas próximas 72 horas. É um teste de sensibilidade, não uma previsão.",
+    opsWaveIncrease: "Aumento da altura das ondas", opsWindIncrease: "Aumento da velocidade do vento", opsScenarioOutcome: "Triagem do cenário",
+    opsScenarioWaiting: "À espera da localização selecionada", opsDataNoteTitle: "Dados e limitações",
+    opsDataNote: "As estimativas e previsões dos modelos marinhos não são observações diretas de boias. A precisão costeira de ondas/correntes/nível do mar é limitada; o nível inclui maré e não é sobre-elevação de tempestade. Consulte as coordenadas da grelha mais próxima.",
+    opsRiskMethodTitle: "Método de risco",
+    opsRiskMethod: "Apenas bandas indicativas: atenção elevada com ondas ≥1,25 m ou vento ≥25 km/h ou rajadas ≥35 km/h; alta com ondas ≥2,5 m ou vento ≥40 km/h ou rajadas ≥55 km/h. Não são limites calibrados localmente nem avisos oficiais. Trate 0–48 h como orientação de curto prazo, os dias 3–5 com cautela e além do dia 5 apenas como contexto de cenário; não se indica probabilidade calibrada.",
+    opsSourcesTitle: "Fontes integradas", opsLoaded: "Orientação dos modelos carregada para {count} de 3 locais.",
+    opsPartial: "Dados parciais: {message}", opsFailed: "Não foi possível carregar os dados operacionais: {message}",
+    opsLastModelTime: "Hora do modelo: {time}", opsNoData: "Sem valor atual",
+    opsModelNowcast: "ESTIMATIVA DO MODELO", opsWaveShort: "Ondas", opsWindShort: "Vento a 10 m", opsSstShort: "Temperatura do mar",
+    opsCurrentShort: "Corrente à superfície", opsNoForecast: "Previsão indisponível", opsMarineGrid: "Grelha marinha", opsWeatherGrid: "Grelha meteorológica",
+    opsPeak72: "Pico previsto nas próximas 72 h", opsRiskLow: "BAIXO", opsRiskModerate: "MODERADO", opsRiskHigh: "ELEVADO",
+    opsRiskUnknown: "DESCONHECIDO", opsWavePeak: "Pico de ondas", opsWindPeak: "Pico de vento a 10 m", opsGustPeak: "Pico de rajada",
+    opsSeaLevel: "Nível do mar incl. maré", opsRainChance: "Probabilidade de chuva (contexto)",
+    opsSstRange: "A temperatura superficial do mar modelada difere {range} °C entre os locais disponíveis; é um contraste espacial, não uma anomalia.",
+    opsBriefKicker: "PARECER OPERACIONAL", opsBriefTitle: "Síntese para apoio à decisão",
+    opsBriefScope: "Apoio à segurança marítima e ao planeamento costeiro em Nacala, Beira e Maputo.",
+    opsBriefCurrentLabel: "Situação atual", opsBriefFutureLabel: "Cenário futuro",
+    opsBriefRiskLabel: "Risco, impacto e probabilidade", opsBriefConfidenceLabel: "Confiança e incerteza",
+    opsBriefDecisionLabel: "Utilizadores e decisões", opsBriefFeedbackLabel: "Retroalimentação e melhoria",
+    opsBriefWaiting: "À espera dos dados da localização selecionada.",
+    opsBriefCurrent: "{site}: condições atuais modeladas — ondas {wave} m, vento a 10 m {wind} km/h, temperatura superficial do mar {sst} °C e corrente superficial {current} m/s.",
+    opsBriefFuture: "Picos modelados nas próximas 72 h: ondas {wave} m às {waveTime}; vento {wind} km/h e rajadas {gust} km/h. Use a previsão para além de 48 h com cautela.",
+    opsBriefRisk: "Banda de triagem {risk}; severidade potencial do impacto: {impact}. Possíveis afetados: operações portuárias e utilizadores de pequenas embarcações. Não é estimada a probabilidade do evento com esta previsão determinística única.",
+    opsImpactLow: "condições abaixo das bandas demonstrativas; o risco não é excluído",
+    opsImpactModerate: "possíveis atrasos ou perturbações em atividades expostas",
+    opsImpactHigh: "condições potencialmente perigosas que exigem avaliação das autoridades locais",
+    opsBriefConfidence: "Confiança qualitativa limitada: orientação de um modelo sem validação local. A confiança diminui com o horizonte; a diferença entre grelhas costeiras e a ausência de observações locais são incertezas importantes.",
+    opsBriefDecision: "Autoridades marítimas, portos, operadores de pequenas embarcações, comunidades piscatórias e operadores turísticos costeiros podem usar esta triagem no planeamento, consultando observações locais e avisos oficiais antes das operações.",
+    opsBriefFeedback: "Após cada período de previsão, documente observações locais correspondentes, com a respetiva fonte e hora, numa análise de verificação. Compare os erros por variável e horizonte; reveja as bandas de triagem apenas quando houver evidência suficiente.",
+    opsBriefFeedbackLink: "Registar uma verificação",
+    opsObservationSystem: "Sistema de observação: altura/direção/período das ondas, temperatura superficial do mar, velocidade/direção da corrente e nível do mar com maré; vento a 10 m, rajadas e probabilidade de precipitação. A página solicita dados atuais e horários e atualiza-os a cada 30 minutos; os ciclos dos modelos do fornecedor podem ser diferentes. São estimativas de modelo nas grelhas separadas indicadas acima.",
+    opsRecHigh: "Condições modeladas elevadas: consulte avisos marítimos oficiais e da autoridade portuária. Adie atividade de pequenas embarcações se recomendado pelas autoridades locais; confirme com observações locais.",
+    opsRecModerate: "Reavalie antes da saída, consulte observações locais e avisos oficiais e atualize a previsão perto da operação.",
+    opsRecLow: "Dentro das bandas indicativas deste painel. Continue a acompanhar observações locais e avisos marítimos oficiais.",
+    opsScenarioSame: "O cenário mantém-se {risk} (base {base}).",
+    opsScenarioChanged: "O cenário passa de {base} para {risk}. É um teste determinístico de stress, não uma probabilidade.",
+    opsScenarioMetrics: "Picos no cenário: ondas {wave} m · vento {wind} km/h · rajadas {gust} km/h.",
+    stationNacala: "Nacala", stationBeira: "Beira", stationMaputo: "Maputo",
+    opsChartDescription: "Orientação horária do modelo para ondas e vento a 10 m durante sete dias."
+  }
+};
+
+const menuButton = document.querySelector(".menu-button");
+const navLinks = document.querySelector(".nav-links");
+const languageButton = document.querySelector(".language-toggle");
+let language = "en";
+let cycloneFeedSnapshot = null;
+let cycloneFeedError = "";
+let cycloneFeedLoading = false;
+let client = null;
+let session = null;
+let backendProblem = "";
+let backendProblemDetail = "";
+let analysisBeingEdited = null;
+let existingAssets = [];
+let ownerRows = [];
+const operationalLocations = [
+  { id: "nacala", nameKey: "stationNacala", latitude: -14.54, longitude: 40.67 },
+  { id: "beira", nameKey: "stationBeira", latitude: -19.84, longitude: 34.84 },
+  { id: "maputo", nameKey: "stationMaputo", latitude: -25.97, longitude: 32.58 }
+];
+const operationalData = new Map();
+let selectedOperationalLocation = "beira";
+let operationalLoadInProgress = false;
+let operationalStatusMode = "loading";
+let operationalStatusDetail = "";
+let operationalSuccessCount = 0;
+let operationalModelTime = "";
+
+const backendStatus = document.getElementById("backend-status");
+const loginForm = document.getElementById("login-form");
+const editor = document.getElementById("workspace-editor");
+const publicList = document.getElementById("published-analyses");
+const ownerList = document.getElementById("owner-analyses");
+const analysisForm = document.getElementById("analysis-form");
+
+function t(key) {
+  return translations[language][key] || translations.en[key] || key;
+}
+
+function formatCycloneUtc(value) {
+  const date = new Date(value);
+  if (!Number.isFinite(date.getTime())) return t("cycloneUnknownTime");
+  return `${new Intl.DateTimeFormat(language === "pt" ? "pt-PT" : "en-GB", {
+    dateStyle: "medium",
+    timeStyle: "short",
+    timeZone: "UTC"
+  }).format(date)} UTC`;
+}
+
+function safeInamAlertUrl(value) {
+  try {
+    const url = new URL(value);
+    if (url.protocol === "https:" && url.hostname === "inam.gov.mz") return url.href;
+  } catch {
+    return "";
+  }
+  return "";
+}
+
+function appendAlertDetail(list, labelKey, value) {
+  if (typeof value !== "string" || !value.trim()) return;
+  const row = document.createElement("div");
+  const term = document.createElement("dt");
+  const description = document.createElement("dd");
+  term.textContent = t(labelKey);
+  description.textContent = value.trim().slice(0, 500);
+  row.append(term, description);
+  list.append(row);
+}
+
+function createCycloneAlertCard(alert) {
+  const article = document.createElement("article");
+  article.className = "cyclone-alert-card";
+
+  const event = document.createElement("p");
+  event.className = "cyclone-alert-event";
+  event.textContent = alert.event || "INAM CAP";
+  article.append(event);
+
+  const heading = document.createElement("h3");
+  heading.textContent = alert.headline || alert.title || alert.event || "INAM CAP alert";
+  article.append(heading);
+
+  if (alert.description) {
+    const description = document.createElement("p");
+    description.className = "cyclone-alert-description";
+    description.textContent = alert.description.slice(0, 1800);
+    article.append(description);
+  }
+
+  const details = document.createElement("dl");
+  appendAlertDetail(details, "cycloneAlertSeverity", alert.severity);
+  appendAlertDetail(details, "cycloneAlertUrgency", alert.urgency);
+  appendAlertDetail(details, "cycloneAlertCertainty", alert.certainty);
+  appendAlertDetail(details, "cycloneAlertAreas", Array.isArray(alert.areas) ? alert.areas.join(", ") : "");
+  appendAlertDetail(details, "cycloneAlertExpires", alert.expires ? formatCycloneUtc(alert.expires) : "");
+  if (details.childElementCount) article.append(details);
+
+  const linkUrl = safeInamAlertUrl(alert.web_url);
+  if (linkUrl) {
+    const link = document.createElement("a");
+    link.href = linkUrl;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = t("cycloneAlertSource");
+    article.append(link);
+  }
+  return article;
+}
+
+function renderCycloneWatch() {
+  const status = document.getElementById("cyclone-feed-status");
+  const updated = document.getElementById("cyclone-feed-updated");
+  const list = document.getElementById("cyclone-alert-list");
+  const refresh = document.getElementById("cyclone-refresh");
+  if (!status || !updated || !list || !refresh) return;
+
+  refresh.disabled = cycloneFeedLoading;
+  list.replaceChildren();
+
+  if (cycloneFeedLoading && !cycloneFeedSnapshot) {
+    status.textContent = t("cycloneFeedLoading");
+    updated.textContent = t("cycloneFeedWaiting");
+    return;
+  }
+
+  if (!cycloneFeedSnapshot) {
+    status.textContent = t("cycloneFeedLoadError");
+    updated.textContent = cycloneFeedError || t("cycloneFeedWaiting");
+    const message = document.createElement("p");
+    message.className = "cyclone-feed-placeholder";
+    message.textContent = t("cycloneFeedLoadError");
+    list.append(message);
+    return;
+  }
+
+  const alerts = cycloneFeedSnapshot.alerts;
+  const fetchedAt = Date.parse(cycloneFeedSnapshot.fetched_at || "");
+  const stale = !Number.isFinite(fetchedAt) || Date.now() - fetchedAt > 3 * 60 * 60 * 1000;
+  const statusCode = cycloneFeedSnapshot.status;
+
+  if (statusCode === "pending") {
+    status.textContent = t("cycloneFeedPending");
+  } else if (cycloneFeedError) {
+    status.textContent = t("cycloneFeedLoadError");
+  } else if (stale) {
+    status.textContent = t("cycloneFeedStale");
+  } else if (statusCode === "partial") {
+    status.textContent = t("cycloneFeedPartial");
+  } else if (alerts.length) {
+    status.textContent = t("cycloneFeedActive").replace("{count}", String(alerts.length));
+  } else {
+    status.textContent = t("cycloneFeedNone");
+  }
+
+  if (cycloneFeedSnapshot.fetched_at) {
+    const published = cycloneFeedSnapshot.feed_updated_at
+      ? formatCycloneUtc(cycloneFeedSnapshot.feed_updated_at)
+      : t("cycloneUnknownTime");
+    updated.textContent = t("cycloneFeedSnapshotTime")
+      .replace("{snapshot}", formatCycloneUtc(cycloneFeedSnapshot.fetched_at))
+      .replace("{published}", published);
+    if (cycloneFeedError) updated.textContent += ` ${cycloneFeedError}`;
+  } else {
+    updated.textContent = cycloneFeedError || t("cycloneFeedWaiting");
+  }
+
+  if (alerts.length) {
+    alerts.forEach(alert => list.append(createCycloneAlertCard(alert)));
+  } else {
+    const empty = document.createElement("p");
+    empty.className = "cyclone-feed-placeholder";
+    if (statusCode === "pending") empty.textContent = t("cycloneFeedPending");
+    else if (statusCode === "partial") empty.textContent = t("cycloneFeedPartial");
+    else if (stale) empty.textContent = t("cycloneFeedStale");
+    else empty.textContent = t("cycloneFeedNone");
+    list.append(empty);
+  }
+}
+
+async function loadCycloneFeed() {
+  if (cycloneFeedLoading) return;
+  cycloneFeedLoading = true;
+  cycloneFeedError = "";
+  renderCycloneWatch();
+  const refresh = document.getElementById("cyclone-refresh");
+
+  try {
+    const url = new URL("./data/cyclone-watch.json", window.location.href);
+    url.searchParams.set("refresh", String(Date.now()));
+    const response = await fetch(url, { cache: "no-store" });
+    if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
+    const snapshot = await response.json();
+    if (!snapshot || !["pending", "ok", "partial"].includes(snapshot.status) || !Array.isArray(snapshot.alerts)) {
+      throw new Error("The published INAM snapshot has an unexpected format.");
+    }
+    cycloneFeedSnapshot = snapshot;
+  } catch (error) {
+    cycloneFeedError = error instanceof Error ? error.message : String(error);
+  } finally {
+    cycloneFeedLoading = false;
+    refresh.disabled = false;
+    renderCycloneWatch();
+  }
+}
+
+function setLanguage(nextLanguage) {
+  language = nextLanguage;
+  document.documentElement.lang = language;
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const value = t(element.dataset.i18n);
+    if (element.tagName === "H1" || element.tagName === "H2") element.innerHTML = value;
+    else element.textContent = value;
+  });
+  languageButton.textContent = language === "en" ? "PT" : "EN";
+  languageButton.setAttribute("aria-label", language === "en" ? "Mudar para português" : "Switch to English");
+  menuButton.setAttribute("aria-label", language === "en" ? "Open menu" : "Abrir menu");
+  updateBackendStatus();
+  renderPublicAnalyses();
+  renderOwnerAnalyses();
+  renderOperationalDashboard();
+  renderOperationalStatus();
+  renderCycloneWatch();
+}
+
+function updateBackendStatus() {
+  if (backendProblem === "library") {
+    backendStatus.textContent = t("backendLibraryMissing");
+  } else if (backendProblem === "config") {
+    backendStatus.textContent = t("backendConfigInvalid") + backendProblemDetail;
+  } else if (!client) {
+    backendStatus.textContent = t("backendMissing");
+  } else {
+    backendStatus.textContent = t("backendReady");
+  }
+}
+
+function makeElement(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+  return element;
+}
+
+function emptyPublicState(title = t("emptyTitle"), text = t("emptyText")) {
+  const state = makeElement("div", "empty-state");
+  state.append(makeElement("span", "empty-icon", "↗"), makeElement("h3", "", title), makeElement("p", "", text));
+  publicList.replaceChildren(state);
+}
+
+function activeText(row, englishField, portugueseField) {
+  if (language === "pt") return row[portugueseField] || row[englishField] || "";
+  return row[englishField] || row[portugueseField] || "";
+}
+
+function addMeta(meta, prefix, value) {
+  if (!value) return;
+  meta.append(makeElement("span", "", prefix + value));
+}
+
+function renderAssets(container, assets) {
+  if (!Array.isArray(assets) || !assets.length) return;
+  const section = makeElement("div", "analysis-assets");
+  assets.forEach(asset => {
+    if (!asset || typeof asset.url !== "string" || !/^https:\/\//i.test(asset.url)) return;
+    if (asset.type && asset.type.startsWith("image/") && asset.type !== "image/tiff") {
+      const link = document.createElement("a");
+      link.href = asset.url;
+      link.target = "_blank";
+      link.rel = "noopener";
+      const image = document.createElement("img");
+      image.src = asset.url;
+      image.alt = asset.name || "Analysis figure";
+      image.loading = "lazy";
+      link.append(image);
+      section.append(link);
+    } else {
+      const link = makeElement("a", "asset-link", "↓ " + (asset.name || "Download file"));
+      link.href = asset.url;
+      link.target = "_blank";
+      link.rel = "noopener";
+      section.append(link);
+    }
+  });
+  if (section.childElementCount) {
+    container.append(makeElement("h4", "", t("attachmentsLabel")), section);
+  }
+}
+
+function renderPublicAnalyses(rows = []) {
+  if (!publicList) return;
+  if (!rows.length) {
+    emptyPublicState();
+    return;
+  }
+
+  const cards = rows.map(row => {
+    const card = makeElement("article", "analysis-card");
+    const body = makeElement("div", "analysis-card-body");
+    const meta = makeElement("div", "analysis-card-meta");
+    addMeta(meta, t("periodPrefix"), row.period);
+    addMeta(meta, t("locationPrefix"), row.location);
+    const title = makeElement("h3", "", activeText(row, "title_en", "title_pt"));
+    body.append(meta, title);
+
+    const summary = activeText(row, "summary_en", "summary_pt");
+    if (summary) body.append(makeElement("p", "", summary));
+
+    const question = activeText(row, "question_en", "question_pt");
+    if (question) {
+      const questionBlock = makeElement("p", "analysis-methods");
+      const label = makeElement("strong", "", t("questionLabel") + ": ");
+      questionBlock.append(label, document.createTextNode(question));
+      body.append(questionBlock);
+    }
+
+    const findings = activeText(row, "results_en", "results_pt");
+    if (findings) {
+      const resultBlock = makeElement("p", "");
+      resultBlock.append(makeElement("strong", "", t("findingsLabel") + ": "), document.createTextNode(findings));
+      body.append(resultBlock);
+    }
+
+    const methods = activeText(row, "methods_en", "methods_pt");
+    if (methods) {
+      const methodBlock = makeElement("p", "analysis-methods");
+      methodBlock.append(makeElement("strong", "", t("methodsLabel") + ": "), document.createTextNode(methods));
+      body.append(methodBlock);
+    }
+
+    const sourceUrl = typeof row.source_url === "string" && /^https:\/\//i.test(row.source_url) ? row.source_url : "";
+    if (sourceUrl) {
+      const source = makeElement("a", "source-citation", t("sourcePrefix") + (row.source_name || sourceUrl) + " ↗");
+      source.href = sourceUrl;
+      source.target = "_blank";
+      source.rel = "noopener";
+      body.append(source);
+    }
+    renderAssets(body, row.assets);
+    card.append(body);
+    return card;
+  });
+  publicList.replaceChildren(...cards);
+}
+
+function renderOwnerAnalyses() {
+  if (!ownerList) return;
+  if (!ownerRows.length) {
+    ownerList.replaceChildren(makeElement("p", "form-feedback", t("noOwnerRows")));
+    return;
+  }
+
+  const rows = ownerRows.map(row => {
+    const item = makeElement("div", "owner-analysis");
+    const details = makeElement("div");
+    details.append(
+      makeElement("strong", "", activeText(row, "title_en", "title_pt")),
+      makeElement("small", "", row.status === "published" ? t("statusPublished") : t("statusDraft"))
+    );
+    const actions = makeElement("div", "owner-actions");
+    const edit = makeElement("button", "", t("edit"));
+    edit.type = "button";
+    edit.addEventListener("click", () => startEdit(row));
+    const remove = makeElement("button", "", t("remove"));
+    remove.type = "button";
+    remove.addEventListener("click", () => deleteAnalysis(row));
+    actions.append(edit, remove);
+    item.append(details, actions);
+    return item;
+  });
+  ownerList.replaceChildren(...rows);
+}
+
+async function loadPublishedAnalyses() {
+  if (!client) return;
+  const { data, error } = await client
+    .from("analyses")
+    .select("*")
+    .eq("status", "published")
+    .order("created_at", { ascending: false });
+  if (error) {
+    emptyPublicState(t("loadError"), error.message);
+    return;
+  }
+  renderPublicAnalyses(data || []);
+}
+
+async function loadOwnerAnalyses() {
+  if (!client || !session) return;
+  const { data, error } = await client
+    .from("analyses")
+    .select("*")
+    .eq("user_id", session.user.id)
+    .order("created_at", { ascending: false });
+  if (error) {
+    ownerList.replaceChildren(makeElement("p", "form-feedback error", t("loadError") + error.message));
+    return;
+  }
+  ownerRows = data || [];
+  renderOwnerAnalyses();
+}
+
+function setFeedback(elementId, message, isError = false) {
+  const element = document.getElementById(elementId);
+  element.textContent = message;
+  element.classList.toggle("error", isError);
+}
+
+function updateWorkspace() {
+  const signedIn = Boolean(session);
+  loginForm.hidden = signedIn;
+  editor.hidden = !signedIn;
+  if (signedIn) {
+    document.getElementById("signed-in-user").textContent = t("signedInAs") + session.user.email;
+    loadOwnerAnalyses();
+  } else {
+    ownerRows = [];
+    renderOwnerAnalyses();
+  }
+}
+
+function resetAnalysisForm() {
+  analysisBeingEdited = null;
+  existingAssets = [];
+  analysisForm.reset();
+  document.getElementById("analysis-id").value = "";
+  document.getElementById("cancel-edit").hidden = true;
+  document.getElementById("existing-files").hidden = true;
+  document.getElementById("existing-files").textContent = "";
+}
+
+function startEdit(row) {
+  analysisBeingEdited = row;
+  existingAssets = Array.isArray(row.assets) ? row.assets : [];
+  document.getElementById("analysis-id").value = row.id;
+  document.getElementById("title-en").value = row.title_en || "";
+  document.getElementById("title-pt").value = row.title_pt || "";
+  document.getElementById("period").value = row.period || "";
+  document.getElementById("location").value = row.location || "";
+  document.getElementById("summary-en").value = row.summary_en || "";
+  document.getElementById("summary-pt").value = row.summary_pt || "";
+  document.getElementById("question-en").value = row.question_en || "";
+  document.getElementById("question-pt").value = row.question_pt || "";
+  document.getElementById("methods-en").value = row.methods_en || "";
+  document.getElementById("methods-pt").value = row.methods_pt || "";
+  document.getElementById("results-en").value = row.results_en || "";
+  document.getElementById("results-pt").value = row.results_pt || "";
+  document.getElementById("source-name").value = row.source_name || "";
+  document.getElementById("source-url").value = row.source_url || "";
+  document.getElementById("publish-status").value = row.status || "draft";
+  const existingFiles = document.getElementById("existing-files");
+  existingFiles.textContent = t("existingFiles") + (existingAssets.length ? ` (${existingAssets.length})` : "");
+  existingFiles.hidden = existingAssets.length === 0;
+  document.getElementById("cancel-edit").hidden = false;
+  analysisForm.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+const allowedExtensions = new Set(["png", "jpg", "jpeg", "webp", "tif", "tiff", "pdf", "csv", "xlsx", "nc"]);
+
+function validateFiles(files) {
+  if (files.length + existingAssets.length > 8) return t("fileLimitError");
+  for (const file of files) {
+    const extension = file.name.split(".").pop().toLowerCase();
+    if (!allowedExtensions.has(extension)) return t("fileTypeError");
+    if (file.size > 50 * 1024 * 1024) return t("fileSizeError");
+  }
+  return "";
+}
+
+function safeFileName(name) {
+  return name.normalize("NFKC").replace(/[^a-zA-Z0-9._-]+/g, "-").replace(/^-+|-+$/g, "") || "attachment";
+}
+
+function contentTypeFor(file) {
+  const extension = file.name.split(".").pop().toLowerCase();
+  const types = {
+    png: "image/png",
+    jpg: "image/jpeg",
+    jpeg: "image/jpeg",
+    webp: "image/webp",
+    tif: "image/tiff",
+    tiff: "image/tiff",
+    pdf: "application/pdf",
+    csv: "text/csv",
+    xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    nc: "application/x-netcdf"
+  };
+  return types[extension] || file.type;
+}
+
+function interpolateTranslation(key, values) {
+  return t(key).replace(/\{(\w+)\}/g, (_match, name) => values[name] ?? "");
+}
+
+function formatOperationalNumber(value, digits = 1) {
+  if (!Number.isFinite(value)) return "—";
+  return new Intl.NumberFormat(language === "pt" ? "pt-PT" : "en-GB", {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits
+  }).format(value);
+}
+
+function formatOperationalTime(value) {
+  if (!value) return t("opsNoData");
+  const timestamp = Date.parse(value.endsWith("Z") ? value : `${value}Z`);
+  if (!Number.isFinite(timestamp)) return value;
+  return new Intl.DateTimeFormat(language === "pt" ? "pt-PT" : "en-GB", {
+    timeZone: "Africa/Maputo",
+    dateStyle: "medium",
+    timeStyle: "short"
+  }).format(timestamp);
+}
+
+function formatGridCoordinate(value, positive, negative) {
+  if (!Number.isFinite(value)) return "—";
+  return `${formatOperationalNumber(Math.abs(value), 2)}°${value < 0 ? negative : positive}`;
+}
+
+function formatOperationalGridCoordinates(data) {
+  const marineGrid = `${formatGridCoordinate(data.marine.latitude, "N", "S")}, ${formatGridCoordinate(data.marine.longitude, "E", "W")}`;
+  const weatherGrid = `${formatGridCoordinate(data.weather.latitude, "N", "S")}, ${formatGridCoordinate(data.weather.longitude, "E", "W")}`;
+  return `${t("opsMarineGrid")}: ${marineGrid} · ${t("opsWeatherGrid")}: ${weatherGrid}`;
+}
+
+function getForecastPeaks(data, hours = 72) {
+  if (!data || !data.marine.current || !data.weather.current) return null;
+  const marineStart = Date.parse(`${data.marine.current.time}Z`);
+  const weatherStart = Date.parse(`${data.weather.current.time}Z`);
+  if (!Number.isFinite(marineStart) || !Number.isFinite(weatherStart)) return null;
+  const limit = Math.max(marineStart, weatherStart) + hours * 60 * 60 * 1000;
+
+  function peak(times, values, start) {
+    if (!Array.isArray(times) || !Array.isArray(values)) return null;
+    let result = null;
+    for (let index = 0; index < Math.min(times.length, values.length); index += 1) {
+      const timestamp = Date.parse(`${times[index]}Z`);
+      const value = values[index];
+      if (timestamp >= start && timestamp <= limit && Number.isFinite(value) && (!result || value > result.value)) {
+        result = { value, time: times[index] };
+      }
+    }
+    return result;
+  }
+
+  const wave = peak(data.marine.hourly.time, data.marine.hourly.wave_height, marineStart);
+  const wind = peak(data.weather.hourly.time, data.weather.hourly.wind_speed_10m, weatherStart);
+  const gust = peak(data.weather.hourly.time, data.weather.hourly.wind_gusts_10m, weatherStart);
+  const rain = peak(data.weather.hourly.time, data.weather.hourly.precipitation_probability, weatherStart);
+  return { wave, wind, gust, rain };
+}
+
+function classifyOperationalRisk(peaks) {
+  if (!peaks || !peaks.wave || !peaks.wind || !peaks.gust) return "unknown";
+  if (peaks.wave.value >= 2.5 || peaks.wind.value >= 40 || peaks.gust.value >= 55) return "high";
+  if (peaks.wave.value >= 1.25 || peaks.wind.value >= 25 || peaks.gust.value >= 35) return "moderate";
+  return "low";
+}
+
+function riskLabel(risk) {
+  return t(`opsRisk${risk.charAt(0).toUpperCase()}${risk.slice(1)}`);
+}
+
+function createOperationalMetric(label, value) {
+  const metric = makeElement("div", "ops-metric");
+  metric.append(makeElement("span", "", label), makeElement("strong", "", value));
+  return metric;
+}
+
+function createRiskComponent(label, value) {
+  const row = makeElement("div", "ops-risk-component");
+  row.append(makeElement("span", "", label), makeElement("strong", "", value));
+  return row;
+}
+
+function renderOperationalBrief(site, data, peaks, risk, currentSpeed) {
+  const currentMarine = data.marine.current;
+  const currentWeather = data.weather.current;
+  document.getElementById("ops-brief-current").textContent = interpolateTranslation("opsBriefCurrent", {
+    site: t(site.nameKey),
+    wave: formatOperationalNumber(currentMarine.wave_height),
+    wind: formatOperationalNumber(currentWeather.wind_speed_10m),
+    sst: formatOperationalNumber(currentMarine.sea_surface_temperature),
+    current: formatOperationalNumber(currentSpeed)
+  });
+
+  document.getElementById("ops-brief-future").textContent = peaks
+    ? interpolateTranslation("opsBriefFuture", {
+      wave: peaks.wave ? formatOperationalNumber(peaks.wave.value) : t("opsNoData"),
+      waveTime: peaks.wave ? formatOperationalTime(peaks.wave.time) : t("opsNoData"),
+      wind: peaks.wind ? formatOperationalNumber(peaks.wind.value) : t("opsNoData"),
+      gust: peaks.gust ? formatOperationalNumber(peaks.gust.value) : t("opsNoData")
+    })
+    : t("opsBriefWaiting");
+
+  const impactKey = risk === "high" ? "opsImpactHigh" : risk === "moderate" ? "opsImpactModerate" : risk === "low" ? "opsImpactLow" : "opsNoData";
+  document.getElementById("ops-brief-risk").textContent = risk === "unknown"
+    ? t("opsBriefWaiting")
+    : interpolateTranslation("opsBriefRisk", {
+      risk: riskLabel(risk),
+      impact: t(impactKey)
+    });
+}
+
+function renderOperationalChart(data) {
+  const container = document.getElementById("ops-chart");
+  const times = data.marine.hourly.time;
+  const waveValues = data.marine.hourly.wave_height;
+  const windByTime = new Map(data.weather.hourly.time.map((time, index) => [time, data.weather.hourly.wind_speed_10m[index]]));
+  const points = [];
+  for (let index = 0; index < times.length; index += 6) {
+    const wave = waveValues[index];
+    const wind = windByTime.get(times[index]);
+    if (Number.isFinite(wave) && Number.isFinite(wind)) points.push({ time: times[index], wave, wind });
+  }
+  if (points.length < 2) {
+    container.textContent = t("opsNoForecast");
+    return;
+  }
+
+  const width = 760;
+  const height = 220;
+  const margin = { top: 18, right: 48, bottom: 34, left: 44 };
+  const plotWidth = width - margin.left - margin.right;
+  const plotHeight = height - margin.top - margin.bottom;
+  const maxWave = Math.max(1, Math.ceil(Math.max(...points.map(point => point.wave))));
+  const maxWind = Math.max(20, Math.ceil(Math.max(...points.map(point => point.wind)) / 10) * 10);
+  const x = index => margin.left + (index / (points.length - 1)) * plotWidth;
+  const yWave = value => margin.top + plotHeight - (value / maxWave) * plotHeight;
+  const yWind = value => margin.top + plotHeight - (value / maxWind) * plotHeight;
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+  svg.setAttribute("role", "img");
+  const title = document.createElementNS(svg.namespaceURI, "title");
+  title.textContent = `${t("opsChartDescription")} ${t(data.site.nameKey)}`;
+  svg.append(title);
+
+  function svgText(text, xValue, yValue, anchor = "middle") {
+    const label = document.createElementNS(svg.namespaceURI, "text");
+    label.setAttribute("x", String(xValue));
+    label.setAttribute("y", String(yValue));
+    label.setAttribute("text-anchor", anchor);
+    label.setAttribute("class", "ops-chart-axis");
+    label.textContent = text;
+    svg.append(label);
+  }
+
+  for (let line = 0; line <= 4; line += 1) {
+    const y = margin.top + (line / 4) * plotHeight;
+    const grid = document.createElementNS(svg.namespaceURI, "line");
+    grid.setAttribute("x1", String(margin.left));
+    grid.setAttribute("x2", String(width - margin.right));
+    grid.setAttribute("y1", String(y));
+    grid.setAttribute("y2", String(y));
+    grid.setAttribute("class", "ops-chart-grid");
+    svg.append(grid);
+    svgText(formatOperationalNumber(maxWave * (1 - line / 4), 0), margin.left - 10, y + 3, "end");
+    svgText(formatOperationalNumber(maxWind * (1 - line / 4), 0), width - margin.right + 10, y + 3, "start");
+  }
+
+  const waveLine = document.createElementNS(svg.namespaceURI, "polyline");
+  waveLine.setAttribute("class", "ops-wave-line");
+  waveLine.setAttribute("points", points.map((point, index) => `${x(index)},${yWave(point.wave)}`).join(" "));
+  svg.append(waveLine);
+  const windLine = document.createElementNS(svg.namespaceURI, "polyline");
+  windLine.setAttribute("class", "ops-wind-line");
+  windLine.setAttribute("points", points.map((point, index) => `${x(index)},${yWind(point.wind)}`).join(" "));
+  svg.append(windLine);
+
+  [0, Math.floor((points.length - 1) / 2), points.length - 1].forEach(index => {
+    const date = points[index].time.slice(5, 10);
+    svgText(date, x(index), height - 8);
+  });
+  container.replaceChildren(svg);
+}
+
+function updateOperationalScenario(data) {
+  const waveIncrease = Number(document.getElementById("scenario-wave").value);
+  const windIncrease = Number(document.getElementById("scenario-wind").value);
+  document.getElementById("scenario-wave-value").textContent = `+${waveIncrease}%`;
+  document.getElementById("scenario-wind-value").textContent = `+${windIncrease}%`;
+  const outcome = document.getElementById("ops-scenario-outcome");
+  const detail = document.getElementById("ops-scenario-detail");
+  const peaks = data ? getForecastPeaks(data) : null;
+  const baseline = classifyOperationalRisk(peaks);
+  if (baseline === "unknown") {
+    outcome.textContent = t("opsScenarioWaiting");
+    detail.textContent = "";
+    return;
+  }
+
+  const scenarioPeaks = {
+    wave: { value: peaks.wave.value * (1 + waveIncrease / 100) },
+    wind: { value: peaks.wind.value * (1 + windIncrease / 100) },
+    gust: { value: peaks.gust.value * (1 + windIncrease / 100) }
+  };
+  const scenario = classifyOperationalRisk(scenarioPeaks);
+  outcome.textContent = interpolateTranslation(scenario === baseline ? "opsScenarioSame" : "opsScenarioChanged", {
+    risk: riskLabel(scenario),
+    base: riskLabel(baseline)
+  });
+  detail.textContent = interpolateTranslation("opsScenarioMetrics", {
+    wave: formatOperationalNumber(scenarioPeaks.wave.value),
+    wind: formatOperationalNumber(scenarioPeaks.wind.value),
+    gust: formatOperationalNumber(scenarioPeaks.gust.value)
+  });
+}
+
+function renderOperationalDashboard() {
+  const locationContainer = document.getElementById("ops-locations");
+  if (!locationContainer) return;
+  const cards = [];
+  operationalLocations.forEach(site => {
+    const entry = operationalData.get(site.id);
+    if (!entry || !entry.data) {
+      const unavailable = makeElement("div", "ops-location-card ops-location-unavailable");
+      unavailable.append(
+        makeElement("strong", "", t(site.nameKey)),
+        makeElement("p", "ops-card-coord", entry && entry.error ? entry.error : t("opsNoData"))
+      );
+      cards.push(unavailable);
+      return;
+    }
+
+    const { data } = entry;
+    const currentMarine = data.marine.current;
+    const currentWeather = data.weather.current;
+    const currentSpeed = Number.isFinite(currentMarine.ocean_current_velocity) ? currentMarine.ocean_current_velocity / 3.6 : NaN;
+    const risk = classifyOperationalRisk(getForecastPeaks(data));
+    const card = makeElement("button", "ops-location-card");
+    card.type = "button";
+    card.setAttribute("aria-pressed", String(selectedOperationalLocation === site.id));
+    card.setAttribute("aria-label", `${t(site.nameKey)} — ${t("opsModelNowcast")}`);
+    card.addEventListener("click", () => {
+      selectedOperationalLocation = site.id;
+      renderOperationalDashboard();
+    });
+    const top = makeElement("div", "ops-card-top");
+    top.append(makeElement("strong", "", t(site.nameKey)), makeElement("span", "risk-badge risk-" + risk, riskLabel(risk)));
+    const coordinate = makeElement("p", "ops-card-coord", formatOperationalGridCoordinates(data));
+    const metrics = makeElement("div", "ops-card-metrics");
+    metrics.append(
+      createOperationalMetric(t("opsWaveShort"), `${formatOperationalNumber(currentMarine.wave_height)} m`),
+      createOperationalMetric(t("opsWindShort"), `${formatOperationalNumber(currentWeather.wind_speed_10m)} km/h`),
+      createOperationalMetric(t("opsSstShort"), `${formatOperationalNumber(currentMarine.sea_surface_temperature)} °C`),
+      createOperationalMetric(t("opsCurrentShort"), `${formatOperationalNumber(currentSpeed)} m/s`)
+    );
+    const timestamp = makeElement("div", "ops-card-risk", `${t("opsModelNowcast")} · ${formatOperationalTime(currentMarine.time)}`);
+    card.append(top, coordinate, metrics, timestamp);
+    cards.push(card);
+  });
+  locationContainer.replaceChildren(...cards);
+
+  const selected = operationalData.get(selectedOperationalLocation);
+  if (!selected || !selected.data) {
+    const available = operationalLocations.find(site => operationalData.get(site.id)?.data);
+    if (!available) {
+      document.getElementById("ops-selected-location").textContent = t("opsNoForecast");
+      document.getElementById("ops-grid-coordinate").textContent = "";
+      document.getElementById("ops-chart").textContent = t("opsNoForecast");
+      document.getElementById("ops-risk-heading").textContent = t("opsNoForecast");
+      document.getElementById("ops-risk-badge").className = "risk-badge risk-unknown";
+      document.getElementById("ops-risk-badge").textContent = riskLabel("unknown");
+      document.getElementById("ops-risk-summary").textContent = t("opsRiskWaiting");
+      document.getElementById("ops-risk-components").replaceChildren();
+      document.getElementById("ops-recommendation-text").textContent = t("opsRecommendationWaiting");
+      document.getElementById("ops-brief-current").textContent = t("opsBriefWaiting");
+      document.getElementById("ops-brief-future").textContent = t("opsBriefWaiting");
+      document.getElementById("ops-brief-risk").textContent = t("opsBriefWaiting");
+      updateOperationalScenario(null);
+      return;
+    }
+    selectedOperationalLocation = available.id;
+    renderOperationalDashboard();
+    return;
+  }
+
+  const { site, data } = selected;
+  document.getElementById("ops-selected-location").textContent = t(site.nameKey);
+  document.getElementById("ops-grid-coordinate").textContent = formatOperationalGridCoordinates(data);
+  renderOperationalChart(data);
+
+  const peaks = getForecastPeaks(data);
+  const risk = classifyOperationalRisk(peaks);
+  const badge = document.getElementById("ops-risk-badge");
+  badge.className = `risk-badge risk-${risk}`;
+  badge.textContent = riskLabel(risk);
+  document.getElementById("ops-risk-heading").textContent = `${t(site.nameKey)} · ${t("opsPeak72")}`;
+  const summary = risk === "unknown" ? t("opsRiskWaiting") : `${t("opsRiskScreen")} · ${formatOperationalTime(data.marine.current.time)}`;
+  document.getElementById("ops-risk-summary").textContent = summary;
+
+  const currentMarine = data.marine.current;
+  const currentSpeed = Number.isFinite(currentMarine.ocean_current_velocity) ? currentMarine.ocean_current_velocity / 3.6 : NaN;
+  const components = [];
+  if (peaks) {
+    components.push(
+      createRiskComponent(t("opsWavePeak"), peaks.wave ? `${formatOperationalNumber(peaks.wave.value)} m · ${formatOperationalTime(peaks.wave.time)}` : t("opsNoData")),
+      createRiskComponent(t("opsWindPeak"), peaks.wind ? `${formatOperationalNumber(peaks.wind.value)} km/h · ${formatOperationalTime(peaks.wind.time)}` : t("opsNoData")),
+      createRiskComponent(t("opsGustPeak"), peaks.gust ? `${formatOperationalNumber(peaks.gust.value)} km/h · ${formatOperationalTime(peaks.gust.time)}` : t("opsNoData")),
+      createRiskComponent(t("opsSeaLevel"), Number.isFinite(currentMarine.sea_level_height_msl) ? `${formatOperationalNumber(currentMarine.sea_level_height_msl)} m` : t("opsNoData")),
+      createRiskComponent(t("opsCurrentShort"), Number.isFinite(currentSpeed) ? `${formatOperationalNumber(currentSpeed)} m/s` : t("opsNoData")),
+      createRiskComponent(t("opsRainChance"), peaks.rain ? `${formatOperationalNumber(peaks.rain.value, 0)}% · ${formatOperationalTime(peaks.rain.time)}` : t("opsNoData"))
+    );
+  }
+  document.getElementById("ops-risk-components").replaceChildren(...components);
+  const recommendationKey = risk === "high" ? "opsRecHigh" : risk === "moderate" ? "opsRecModerate" : risk === "low" ? "opsRecLow" : "opsRecommendationWaiting";
+  document.getElementById("ops-recommendation-text").textContent = t(recommendationKey);
+  renderOperationalBrief(site, data, peaks, risk, currentSpeed);
+
+  const temperatures = operationalLocations
+    .map(location => operationalData.get(location.id)?.data?.marine?.current?.sea_surface_temperature)
+    .filter(Number.isFinite);
+  const thermalRange = temperatures.length > 1 ? Math.max(...temperatures) - Math.min(...temperatures) : null;
+  const thermalText = thermalRange === null ? "" : interpolateTranslation("opsSstRange", { range: formatOperationalNumber(thermalRange) });
+  document.getElementById("ops-process-summary").textContent = `${thermalText}${thermalText ? " " : ""}${t("opsCurrentShort")}: ${formatOperationalNumber(currentSpeed)} m/s.`;
+  updateOperationalScenario(data);
+}
+
+function renderOperationalStatus() {
+  const status = document.getElementById("ops-status");
+  if (!status) return;
+  if (operationalStatusMode === "error") {
+    status.textContent = interpolateTranslation("opsFailed", { message: operationalStatusDetail });
+  } else if (operationalStatusMode === "partial") {
+    status.textContent = interpolateTranslation("opsPartial", { message: operationalStatusDetail });
+  } else if (operationalStatusMode === "loaded") {
+    status.textContent = interpolateTranslation("opsLoaded", { count: operationalSuccessCount });
+  } else {
+    status.textContent = t("opsLoading");
+  }
+  const updatedKey = operationalModelTime ? "opsLastModelTime" : operationalStatusMode === "error" ? "opsNoData" : "opsNotUpdated";
+  document.getElementById("ops-updated").textContent = operationalModelTime
+    ? interpolateTranslation(updatedKey, { time: formatOperationalTime(operationalModelTime) })
+    : t(updatedKey);
+}
+
+async function fetchOperationalLocation(site) {
+  const marineUrl = new URL("https://marine-api.open-meteo.com/v1/marine");
+  marineUrl.search = new URLSearchParams({
+    latitude: String(site.latitude),
+    longitude: String(site.longitude),
+    current: "wave_height,wave_direction,wave_period,sea_surface_temperature,ocean_current_velocity,ocean_current_direction,sea_level_height_msl",
+    hourly: "wave_height,wave_direction,wave_period,sea_surface_temperature,ocean_current_velocity,ocean_current_direction,sea_level_height_msl",
+    forecast_days: "7",
+    timezone: "UTC"
+  }).toString();
+  const weatherUrl = new URL("https://api.open-meteo.com/v1/forecast");
+  weatherUrl.search = new URLSearchParams({
+    latitude: String(site.latitude),
+    longitude: String(site.longitude),
+    current: "wind_speed_10m,wind_direction_10m,wind_gusts_10m",
+    hourly: "wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation_probability",
+    forecast_days: "7",
+    timezone: "UTC"
+  }).toString();
+
+  async function getJson(url) {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
+    return response.json();
+  }
+
+  const [marine, weather] = await Promise.all([getJson(marineUrl), getJson(weatherUrl)]);
+  if (!marine.current || !marine.hourly || !weather.current || !weather.hourly) {
+    throw new Error("The data provider returned an incomplete forecast.");
+  }
+  return { site, marine, weather };
+}
+
+async function loadOperationalData() {
+  if (operationalLoadInProgress) return;
+  operationalLoadInProgress = true;
+  const refresh = document.getElementById("ops-refresh");
+  refresh.disabled = true;
+  operationalStatusMode = "loading";
+  operationalStatusDetail = "";
+  renderOperationalStatus();
+
+  const results = await Promise.allSettled(operationalLocations.map(fetchOperationalLocation));
+  const errors = [];
+  let successCount = 0;
+  results.forEach((result, index) => {
+    const site = operationalLocations[index];
+    if (result.status === "fulfilled") {
+      operationalData.set(site.id, { site, data: result.value, error: "" });
+      successCount += 1;
+    } else {
+      const message = result.reason instanceof Error ? result.reason.message : String(result.reason);
+      operationalData.set(site.id, { site, data: null, error: message });
+      errors.push(`${t(site.nameKey)}: ${message}`);
+    }
+  });
+
+  renderOperationalDashboard();
+  if (successCount === 0) {
+    operationalStatusMode = "error";
+    operationalStatusDetail = errors.join(" · ");
+  } else if (errors.length) {
+    operationalStatusMode = "partial";
+    operationalStatusDetail = errors.join(" · ");
+  } else {
+    operationalStatusMode = "loaded";
+    operationalSuccessCount = successCount;
+  }
+
+  operationalModelTime = operationalLocations.map(site => operationalData.get(site.id)?.data?.marine?.current?.time).find(Boolean) || "";
+  renderOperationalStatus();
+  refresh.disabled = false;
+  operationalLoadInProgress = false;
+}
+
+async function uploadFiles(files, analysisId) {
+  const uploaded = [];
+  for (const file of files) {
+    const path = `${session.user.id}/${analysisId}/${crypto.randomUUID()}-${safeFileName(file.name)}`;
+    const { error } = await client.storage.from("analysis-assets").upload(path, file, {
+      cacheControl: "3600",
+      contentType: contentTypeFor(file),
+      upsert: false
+    });
+    if (error) {
+      if (uploaded.length) {
+        const cleanup = await client.storage.from("analysis-assets").remove(uploaded.map(asset => asset.path));
+        if (cleanup.error) throw new Error(`${error.message}; uploaded-file cleanup also failed: ${cleanup.error.message}`);
+      }
+      throw error;
+    }
+    const { data } = client.storage.from("analysis-assets").getPublicUrl(path);
+    uploaded.push({ name: file.name, type: contentTypeFor(file), path, url: data.publicUrl });
+  }
+  return uploaded;
+}
+
+async function deleteAnalysis(row) {
+  if (!window.confirm(t("confirmDelete"))) return;
+  setFeedback("editor-feedback", "");
+
+  const paths = Array.isArray(row.assets) ? row.assets.map(asset => asset.path).filter(Boolean) : [];
+  if (paths.length) {
+    const { error: storageError } = await client.storage.from("analysis-assets").remove(paths);
+    if (storageError) {
+      setFeedback("editor-feedback", t("deleteError") + storageError.message, true);
+      return;
+    }
+  }
+  const { error } = await client.from("analyses").delete().eq("id", row.id).eq("user_id", session.user.id);
+  if (error) {
+    setFeedback("editor-feedback", t("deleteError") + error.message, true);
+    return;
+  }
+  setFeedback("editor-feedback", t("deleteSuccess"));
+  await Promise.all([loadOwnerAnalyses(), loadPublishedAnalyses()]);
+}
+
+function value(id) {
+  return document.getElementById(id).value.trim();
+}
+
+async function saveAnalysis(event) {
+  event.preventDefault();
+  if (!client || !session) {
+    setFeedback("editor-feedback", t("loginRequired"), true);
+    return;
+  }
+
+  const sourceUrl = value("source-url");
+  if (!/^https:\/\//i.test(sourceUrl)) {
+    setFeedback("editor-feedback", t("secureUrlError"), true);
+    return;
+  }
+
+  const files = Array.from(document.getElementById("analysis-files").files || []);
+  const fileError = validateFiles(files);
+  if (fileError) {
+    setFeedback("editor-feedback", fileError, true);
+    return;
+  }
+
+  const rowId = analysisBeingEdited?.id || crypto.randomUUID();
+  const saveButton = analysisForm.querySelector('button[type="submit"]');
+  saveButton.disabled = true;
+  setFeedback("editor-feedback", t("uploading"));
+
+  let newAssets = [];
+  try {
+    newAssets = await uploadFiles(files, rowId);
+    const payload = {
+      user_id: session.user.id,
+      title_en: value("title-en"),
+      title_pt: value("title-pt"),
+      period: value("period") || null,
+      location: value("location") || null,
+      summary_en: value("summary-en"),
+      summary_pt: value("summary-pt"),
+      question_en: value("question-en") || null,
+      question_pt: value("question-pt") || null,
+      methods_en: value("methods-en"),
+      methods_pt: value("methods-pt"),
+      results_en: value("results-en"),
+      results_pt: value("results-pt"),
+      source_name: value("source-name"),
+      source_url: sourceUrl,
+      status: document.getElementById("publish-status").value,
+      assets: [...existingAssets, ...newAssets],
+      updated_at: new Date().toISOString()
+    };
+
+    const result = analysisBeingEdited
+      ? await client.from("analyses").update(payload).eq("id", rowId).eq("user_id", session.user.id).select().single()
+      : await client.from("analyses").insert({ ...payload, id: rowId }).select().single();
+    if (result.error) {
+      if (newAssets.length) {
+        const cleanup = await client.storage.from("analysis-assets").remove(newAssets.map(asset => asset.path));
+        if (cleanup.error) throw new Error(`${result.error.message}; uploaded-file cleanup also failed: ${cleanup.error.message}`);
+      }
+      throw result.error;
+    }
+
+    resetAnalysisForm();
+    setFeedback("editor-feedback", t("saveSuccess"));
+    await Promise.all([loadOwnerAnalyses(), loadPublishedAnalyses()]);
+  } catch (error) {
+    setFeedback("editor-feedback", t("saveError") + error.message, true);
+  } finally {
+    saveButton.disabled = false;
+  }
+}
+
+function initializeBackend() {
+  const projectUrl = window.MARINEINK_SUPABASE_URL;
+  const publicKey = window.MARINEINK_SUPABASE_ANON_KEY;
+  if (!projectUrl || !publicKey) return;
+  if (!window.supabase || typeof window.supabase.createClient !== "function") {
+    backendProblem = "library";
+    return;
+  }
+  try {
+    client = window.supabase.createClient(projectUrl, publicKey);
+  } catch (error) {
+    backendProblem = "config";
+    backendProblemDetail = error.message;
+  }
+}
+
+menuButton.addEventListener("click", () => {
+  const open = navLinks.classList.toggle("open");
+  menuButton.setAttribute("aria-expanded", String(open));
+});
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuButton.setAttribute("aria-expanded", "false");
+  });
+});
+languageButton.addEventListener("click", () => setLanguage(language === "en" ? "pt" : "en"));
+document.getElementById("cyclone-refresh").addEventListener("click", loadCycloneFeed);
+loginForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!client) {
+    setFeedback("login-feedback", t("loginRequired"), true);
+    return;
+  }
+  const submitButton = loginForm.querySelector('button[type="submit"]');
+  submitButton.disabled = true;
+  setFeedback("login-feedback", t("signInProgress"));
+  const { data, error } = await client.auth.signInWithPassword({
+    email: document.getElementById("login-email").value.trim(),
+    password: document.getElementById("login-password").value
+  });
+  submitButton.disabled = false;
+  if (error) {
+    setFeedback("login-feedback", t("loginError") + error.message, true);
+    return;
+  }
+  session = data.session;
+  setFeedback("login-feedback", "");
+  updateWorkspace();
+});
+document.getElementById("sign-out").addEventListener("click", async () => {
+  const { error } = await client.auth.signOut();
+  if (error) {
+    setFeedback("editor-feedback", error.message, true);
+    return;
+  }
+  session = null;
+  updateWorkspace();
+});
+analysisForm.addEventListener("submit", saveAnalysis);
+document.getElementById("cancel-edit").addEventListener("click", resetAnalysisForm);
+document.getElementById("ops-refresh").addEventListener("click", loadOperationalData);
+document.getElementById("scenario-wave").addEventListener("input", () => {
+  updateOperationalScenario(operationalData.get(selectedOperationalLocation)?.data);
+});
+document.getElementById("scenario-wind").addEventListener("input", () => {
+  updateOperationalScenario(operationalData.get(selectedOperationalLocation)?.data);
+});
+
+initializeBackend();
+setLanguage("en");
+loadOperationalData();
+loadCycloneFeed();
+window.setInterval(loadOperationalData, 30 * 60 * 1000);
+window.setInterval(loadCycloneFeed, 15 * 60 * 1000);
+if (client) {
+  client.auth.getSession().then(({ data, error }) => {
+    if (error) {
+      setFeedback("login-feedback", t("loginError") + error.message, true);
+      return;
+    }
+    session = data.session;
+    updateWorkspace();
+  });
+  client.auth.onAuthStateChange((_event, nextSession) => {
+    session = nextSession;
+    updateWorkspace();
+  });
+  loadPublishedAnalyses();
+}
