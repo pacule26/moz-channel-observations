@@ -47,9 +47,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .hero-backdrop { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(180deg, rgba(255,255,255,.62), transparent 58%); }
 .hero-backdrop::before { content: ""; position: absolute; inset: 0; opacity: .46; background-image: linear-gradient(rgba(9,65,91,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(9,65,91,.05) 1px, transparent 1px); background-size: 54px 54px; mask-image: linear-gradient(90deg, transparent 25%, #000 100%); }
 .sun { position: absolute; width: 420px; height: 420px; right: 12%; top: -230px; border: 1px solid rgba(8,104,141,.13); border-radius: 50%; box-shadow: 0 0 0 45px rgba(8,104,141,.035), 0 0 0 90px rgba(8,104,141,.025); }
-.coast { position: absolute; right: -5%; bottom: -60px; width: 73%; height: 340px; border-radius: 58% 0 0 0; transform: rotate(-5deg); }
-.coast-far { right: -10%; bottom: 28px; height: 260px; background: linear-gradient(160deg, rgba(179,218,216,.65), rgba(91,171,185,.46)); clip-path: polygon(0 61%, 11% 44%, 21% 49%, 33% 24%, 46% 41%, 61% 16%, 74% 31%, 89% 19%, 100% 32%, 100% 100%, 0 100%); }
-.coast-near { right: -9%; bottom: -83px; height: 300px; background: linear-gradient(160deg, #e1d3b3 0%, #b8c2ad 28%, #317e94 29%, #0c6987 66%, #075477 100%); clip-path: polygon(0 53%, 12% 39%, 21% 48%, 34% 32%, 46% 45%, 60% 19%, 72% 35%, 86% 22%, 100% 32%, 100% 100%, 0 100%); }
+.coast { position: absolute; right: -5%; bottom: -60px; width: 73%; height: 340px; transform: rotate(-5deg); overflow: visible; }
+.coast-far { right: -10%; bottom: 28px; height: 260px; fill: rgba(91,171,185,.46); }
+.coast-near { right: -9%; bottom: -83px; height: 300px; }
 .sea-lines { position: absolute; right: 0; bottom: 12px; width: 48%; height: 130px; opacity: .48; background: repeating-radial-gradient(ellipse at 70% 100%, transparent 0 22px, rgba(206,245,243,.6) 23px 24px, transparent 25px 42px); }
 .hero-coordinate { position: absolute; right: 4.5%; bottom: 42px; color: rgba(255,255,255,.85); font-size: 9px; line-height: 1.6; letter-spacing: .12em; text-align: right; }
 .hero-content { position: relative; z-index: 1; min-height: 495px; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; }

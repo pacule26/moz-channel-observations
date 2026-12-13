@@ -13,6 +13,7 @@ import cartopy.crs as ccrs
 import cartopy.feature as cfeature
 import matplotlib.pyplot as plt
 import numpy as np
+from shapely.geometry import box, mapping
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,7 +52,7 @@ def _draw_map(ax, snapshot):
     ax.add_feature(cfeature.OCEAN.with_scale("10m"), facecolor="#e7f3f5", zorder=0)
     ax.add_feature(cfeature.LAND.with_scale("10m"), facecolor="#eee9dc", edgecolor="#8c9b91", linewidth=0.4, zorder=1)
     ax.add_feature(cfeature.BORDERS.with_scale("10m"), edgecolor="#a5aaa0", linewidth=0.3, zorder=2)
-    ax.coastlines(resolution="10m", color="#526d66", linewidth=0.75, zorder=3)
+    ax.coastlines(resolution="10m", color="#344f55", linewidth=1.0, zorder=3)
     gridlines = ax.gridlines(
         crs=ccrs.PlateCarree(),
         draw_labels=True,
@@ -169,7 +170,7 @@ def _render_figure(snapshot, output_file, title, grid=None, matrix=None, unit=""
             # Mask interpolated contours over land, then redraw a crisp shoreline.
             axis.add_feature(cfeature.LAND.with_scale("10m"), facecolor="#eee9dc", edgecolor="none", zorder=3.5)
             axis.add_feature(cfeature.BORDERS.with_scale("10m"), edgecolor="#a5aaa0", linewidth=0.3, zorder=4)
-            axis.coastlines(resolution="10m", color="#526d66", linewidth=0.75, zorder=4.5)
+            axis.coastlines(resolution="10m", color="#344f55", linewidth=1.0, zorder=4.5)
             colorbar = figure.colorbar(field, ax=axis, orientation="horizontal", pad=0.08, shrink=0.78)
             colorbar.set_label(unit, fontsize=8)
             colorbar.ax.tick_params(labelsize=7)
@@ -179,6 +180,27 @@ def _render_figure(snapshot, output_file, title, grid=None, matrix=None, unit=""
 
 def render_snapshot(snapshot, output_dir):
     output_dir.mkdir(parents=True, exist_ok=True)
+    bounds = snapshot.get("study_area") or AREA
+    west = float(bounds.get("west", AREA["west"]))
+    east = float(bounds.get("east", AREA["east"]))
+    south = float(bounds.get("south", AREA["south"]))
+    north = float(bounds.get("north", AREA["north"]))
+    study_area = box(west, south, east, north)
+    land_features = []
+    for geometry in cfeature.LAND.with_scale("10m").geometries():
+        clipped = geometry.intersection(study_area)
+        if not clipped.is_empty:
+            land_features.append({
+                "type": "Feature",
+                "properties": {},
+                "geometry": mapping(clipped),
+            })
+    land_path = output_dir / "gezani-land.geojson"
+    land_path.write_text(
+        json.dumps({"type": "FeatureCollection", "features": land_features}),
+        encoding="utf-8",
+    )
+
     output_names = set()
     overview = "gezani_overview.png"
     _render_figure(snapshot, output_dir / overview, "Mozambique Channel · reference locations")
@@ -278,6 +300,8 @@ def run_self_test():
         assert image.startswith(b"\x89PNG\r\n\x1a\n")
         width, height = struct.unpack(">II", image[16:24])
         assert width >= 2400 and height >= 2000
+        land = json.loads((Path(temporary_directory) / "gezani-land.geojson").read_text(encoding="utf-8"))
+        assert land["type"] == "FeatureCollection" and land["features"]
     print("Cartopy map-rendering self-test passed.")
 
 

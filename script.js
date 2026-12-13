@@ -61,7 +61,44 @@ const translations = {
     gezaniAnalysisLoadError: "Could not load the automated ocean analysis.",
     gezaniAnalysisComplete: "Retrieved {date} UTC · Available point/product combinations: {available}/{total}.",
     gezaniAnalysisPartial: "Partial result retrieved {date} UTC · Available point/product combinations: {available}/{total}. Check the per-source gaps below.",
-    gezaniMapTitle: "Spatial distribution · Mozambique Channel", gezaniMapIntro: "Interactive OpenStreetMap and a Cartopy map. Choose a product and phase to view source-grid values across the event.",
+    gezaniMapTitle: "Spatial distribution · Mozambique Channel", gezaniMapIntro: "Interactive OpenStreetMap map. Choose a product and phase to view the filled spatial field across the event.",
+            gezaniAlertTitle: "Alert thresholds · Hs + current",
+        gezaniScenarioTitle: "Future scenario · Conceptual ",
+    gezaniScenarioIntro: "Conceptual scenario, built from the Gezani (Feb 2026) sequence. No new model run: it describes the expected chain of events if a cyclone like Gezani approaches the Sofala–Inhambane–Gaza coast again.",
+    gezaniScenarioT1: "T − 48 h — Approach", gezaniScenarioT1Text: ": wind strengthens offshore; Hs rises first at the outer stations. Fishers: 🟡 Caution.",
+    gezaniScenarioT2: "T − 24 h — Agitation", gezaniScenarioT2Text: ": Hs reaches 3–5 m, current accelerates to 1.0–1.5 m/s. Fishers: 🟠 Alert. Bathers: 🔴 Danger.",
+    gezaniScenarioT3: "T 0 — Peak", gezaniScenarioT3Text: ": in Gezani, Hs_max reached 7.1 m and wave energy 32,000 J/m² in the CYCLONE phase. All groups: 🔴 Danger. Avoid open sea; protect low coastal zones.",
+    gezaniScenarioT4: "T + 24–48 h — Relaxation", gezaniScenarioT4Text: ": Hs falls, but current and turbidity/chlorophyll signals persist. SST cooling becomes visible after passage. Return to sea only after Hs drops below the thresholds above.",
+    gezaniScenarioNote: "Key mechanism: wind → waves → current → SST/chlorophyll response. Waves respond first; the biological and thermal response comes later. That is why the wave alert must come before the SST signal.",
+    gezaniRiskTitle: "Risk assessment",
+    gezaniRiskIntro: "What can happen, to whom, with what probability, severity and confidence — for a Gezani-like event. Confidence is medium: based on reanalysis and phase composites, not real-time forecasting.",
+    gezaniRiskWho: "Who", gezaniRiskWhat: "Hazard", gezaniRiskProb: "Probability", gezaniRiskSev: "Severity", gezaniRiskConf: "Confidence",
+    gezaniRiskFishers: "Fishers (small boats)", gezaniRiskFishersHazard: "Hs > 5 m, current > 1.5 m/s — capsizing / drift",
+    gezaniRiskSailors: "Navigators (ferry / cargo)", gezaniRiskSailorsHazard: "Hs > 6 m, strong cross-current — route delay / cargo shift",
+    gezaniRiskSwimmers: "Bathers", gezaniRiskSwimmersHazard: "Hs > 2.5 m, rip currents — drowning",
+    gezaniRiskCoast: "Coastal communities (Beira, Inhambane, Xai-Xai)", gezaniRiskCoastHazard: "Wave overtopping + strong current in low zones",
+    gezaniRiskHigh: "High during cyclone", gezaniRiskMed: "Medium", gezaniRiskSevHigh: "High", gezaniRiskConfMed: "Medium", gezaniRiskConfLow: "Medium–Low",
+    gezaniRiskNote: "Uncertainty: reanalysis smooths short-lived peaks; local bathymetry and exposure (beach, estuary, port) change the real impact. Treat thresholds as guidance, not as a forecast of exact local values.",
+    gezaniOpinionTitle: "Operational opinion",
+    gezaniOpinionCurrent: "Current situation", gezaniOpinionCurrentText: "Reference state from the Gezani analysis (8–18 Feb 2026): the coast is exposed to fast wave growth during cyclone approach. The system is in monitoring mode — no active cyclone at the time of this assessment. Baseline thresholds above remain valid for the next event.",
+    gezaniOpinionFuture: "Future scenario", gezaniOpinionFutureText: "If a Gezani-like cyclone approaches again: expect Hs 3–5 m within 24 h of approach, peak above 5 m at the coast, and persistent currents after the wind relaxes. Bathers reach 🔴 first, then fishers, then navigators.",
+    gezaniOpinionRec: "Recommendations",
+    gezaniOpinionRec1: "Issue the wave alert at Hs 3 m, not at Hs 5 m — the 3 m level already puts fishers in 🟠 and bathers in 🔴.",
+    gezaniOpinionRec2: "Communicate per group (fishers / navigators / bathers), not one generic message.",
+    gezaniOpinionRec3: "Align every public message with INAM, the official authority.",
+    gezaniOpinionPriority: "Priority actions",
+    gezaniOpinionPri1: "Keep Hs + current monitoring per anchor (Beira, Inhambane, Xai-Xai, Maputo) with the fixed thresholds above.",
+    gezaniOpinionPri2: "Validate thresholds against Dineo (2017) and Gezani (2026) before operational use.",
+    gezaniOpinionPri3: "Set up a fast channel (WhatsApp / radio) for 🟠 and 🔴 levels.",
+    gezaniAlertIntro: "Small guide for sea users. The level is set by the worst of the two values: if either Hs or current reaches a level, that level applies. These are guidance thresholds, not an official warning — INAM remains the official authority.",
+    gezaniAlertRule: "Rule: level = worst(Hs, current) · Check the map above for your area.",
+    gezaniAlertFishers: "🎣 Fishers", gezaniAlertSailors: "🚢 Navigators", gezaniAlertSwimmers: "🏊 Bathers",
+    gezaniAlertLevel: "Level", gezaniAlertCurrent: "Current", gezaniAlertAction: "Action",
+    gezaniAlertGreen: "🟢 Normal", gezaniAlertYellow: "🟡 Caution", gezaniAlertOrange: "🟠 Alert", gezaniAlertRed: "🔴 Danger",
+    gezaniAlertFishersGreen: "Normal activity", gezaniAlertFishersYellow: "Stay near coast, check updates", gezaniAlertFishersOrange: "Avoid open sea", gezaniAlertFishersRed: "Do not go to sea",
+    gezaniAlertSailorsGreen: "Normal navigation", gezaniAlertSailorsYellow: "Reduce speed, secure cargo", gezaniAlertSailorsOrange: "Consider delaying / rerouting", gezaniAlertSailorsRed: "Do not sail, stay in port",
+    gezaniAlertSwimmersGreen: "Safe to swim", gezaniAlertSwimmersYellow: "Swim near shore, watch children", gezaniAlertSwimmersOrange: "Avoid swimming", gezaniAlertSwimmersRed: "Stay out of the water",
+    gezaniAlertNote: "Example: Hs 4 m + current 0.8 m/s → fishers = 🟠 Alert (Hs rules), bathers = 🔴 Danger. Always take the worst value.",
     gezaniMapMode: "Map product", gezaniMapModePhases: "Phase composites", gezaniMapModeDailySst: "Daily maximum SST", gezaniMapModeAnomaly: "SST phase anomalies",
     gezaniMapVariable: "Map variable", gezaniSeriesVariable: "Series variable", gezaniMapDate: "Date", gezaniAnomalyComparison: "Phase comparison",
     gezaniMapAnomalyCyclonePre: "Cyclone minus pre-cyclone", gezaniMapAnomalyPostPre: "Post-cyclone minus pre-cyclone",
@@ -74,9 +111,6 @@ const translations = {
     gezaniMapUnavailable: "This snapshot has no regional data layer yet. The basemap still shows the real Mozambique Channel; run the updated workflow to add source-grid values.",
     gezaniMapLibraryUnavailable: "The interactive basemap could not load. Check the internet connection; no substitute or estimated geography is shown.",
     gezaniMapTileError: "Map tiles could not be loaded from OpenStreetMap. Check the internet connection.",
-    gezaniCartopyMapCaption: "Filled contours at 300 dpi; interpolation is visual only, not added data resolution. Coastlines and borders use Natural Earth.",
-    gezaniCartopyOverviewCaption: "Showing reference locations only: this snapshot has no regional gridded fields. Run the updated data workflow to publish spatial maps.",
-    gezaniCartopyUnavailable: "The Cartopy map image could not be loaded.",
     gezaniMapNoDates: "Daily SST maps are unavailable in this snapshot.",
     gezaniSeriesUnavailable: "Daily series are not included in this snapshot. Run the updated data workflow to generate the chart.",
     gezaniMapCaption: "{source} · {phase} phase · approximate grid spacing {resolution}°.",
@@ -259,7 +293,44 @@ const translations = {
     gezaniAnalysisLoadError: "Não foi possível carregar a análise oceânica automatizada.",
     gezaniAnalysisComplete: "Dados obtidos em {date} UTC · Combinações ponto/produto disponíveis: {available}/{total}.",
     gezaniAnalysisPartial: "Resultado parcial obtido em {date} UTC · Combinações ponto/produto disponíveis: {available}/{total}. Consulte as lacunas por fonte abaixo.",
-    gezaniMapTitle: "Distribuição espacial · Canal de Moçambique", gezaniMapIntro: "OpenStreetMap interativo e mapas Cartopy. Escolha um produto e a fase para ver os valores da grelha da fonte.",
+    gezaniMapTitle: "Distribuição espacial · Canal de Moçambique", gezaniMapIntro: "Mapa interativo OpenStreetMap. Escolha um produto e a fase para ver o campo espacial preenchido.",
+        gezaniAlertTitle: "Limiares de alerta · Hs + corrente",
+        gezaniScenarioTitle: "Cenário futuro · Conceptual ",
+    gezaniScenarioIntro: "Cenário conceptual, construído a partir da sequência do Gezani (Fev 2026). Sem correr modelo novo: descreve a cadeia de eventos esperada se um ciclone como o Gezani se aproximar de novo da costa Sofala–Inhambane–Gaza.",
+    gezaniScenarioT1: "T − 48 h — Aproximação", gezaniScenarioT1Text: ": vento reforça ao largo; Hs sobe primeiro nas estações exteriores. Pescadores: 🟡 Atenção.",
+    gezaniScenarioT2: "T − 24 h — Agitação", gezaniScenarioT2Text: ": Hs atinge 3–5 m, corrente acelera para 1,0–1,5 m/s. Pescadores: 🟠 Alerta. Banhistas: 🔴 Perigo.",
+    gezaniScenarioT3: "T 0 — Pico", gezaniScenarioT3Text: ": no Gezani, Hs_max chegou a 7,1 m e a energia das ondas a 32 000 J/m² na fase CICLONE. Todos os grupos: 🔴 Perigo. Evitar mar aberto; proteger zonas baixas.",
+    gezaniScenarioT4: "T + 24–48 h — Relaxamento", gezaniScenarioT4Text: ": Hs desce, mas corrente e sinais de turbidez/clorofila persistem. O arrefecimento da SST torna-se visível após a passagem. Voltar ao mar só depois de Hs descer abaixo dos limiares acima.",
+    gezaniScenarioNote: "Mecanismo-chave: vento → ondas → corrente → resposta SST/clorofila. As ondas respondem primeiro; a resposta biológica e térmica vem depois. Por isso o alerta de ondas deve vir antes do sinal de SST.",
+    gezaniRiskTitle: "Avaliação de risco",
+    gezaniRiskIntro: "O que pode acontecer, a quem, com que probabilidade, severidade e confiança — para um evento tipo Gezani. Confiança média: com base em reanálise e compósitos por fase, não em previsão em tempo real.",
+    gezaniRiskWho: "Quem", gezaniRiskWhat: "Perigo", gezaniRiskProb: "Probabilidade", gezaniRiskSev: "Severidade", gezaniRiskConf: "Confiança",
+    gezaniRiskFishers: "Pescadores (barcos pequenos)", gezaniRiskFishersHazard: "Hs > 5 m, corrente > 1,5 m/s — capotamento / deriva",
+    gezaniRiskSailors: "Navegadores (ferry / carga)", gezaniRiskSailorsHazard: "Hs > 6 m, corrente cruzada forte — atraso de rota / deslocação de carga",
+    gezaniRiskSwimmers: "Banhistas", gezaniRiskSwimmersHazard: "Hs > 2,5 m, correntes de retorno — afogamento",
+    gezaniRiskCoast: "Comunidades costeiras (Beira, Inhambane, Xai-Xai)", gezaniRiskCoastHazard: "Galgamento de ondas + corrente forte em zonas baixas",
+    gezaniRiskHigh: "Alta durante ciclone", gezaniRiskMed: "Média", gezaniRiskSevHigh: "Alta", gezaniRiskConfMed: "Média", gezaniRiskConfLow: "Média–Baixa",
+    gezaniRiskNote: "Incerteza: a reanálise suaviza picos curtos; a batimetria local e a exposição (praia, estuário, porto) mudam o impacto real. Tratar os limiares como orientação, não como previsão de valores locais exatos.",
+    gezaniOpinionTitle: "Parecer operacional",
+    gezaniOpinionCurrent: "Situação atual", gezaniOpinionCurrentText: "Estado de referência da análise Gezani (8–18 Fev 2026): a costa está exposta a crescimento rápido das ondas durante a aproximação de ciclone. O sistema está em modo de monitorização — sem ciclone ativo no momento desta avaliação. Os limiares acima continuam válidos para o próximo evento.",
+    gezaniOpinionFuture: "Cenário futuro", gezaniOpinionFutureText: "Se um ciclone tipo Gezani se aproximar de novo: esperar Hs 3–5 m dentro de 24 h da aproximação, pico acima de 5 m na costa e correntes persistentes após o vento acalmar. Banhistas atingem 🔴 primeiro, depois pescadores, depois navegadores.",
+    gezaniOpinionRec: "Recomendações",
+    gezaniOpinionRec1: "Emitir o alerta de ondas a Hs 3 m, não a Hs 5 m — o nível 3 m já põe pescadores em 🟠 e banhistas em 🔴.",
+    gezaniOpinionRec2: "Comunicar por grupo (pescadores / navegadores / banhistas), não uma mensagem genérica.",
+    gezaniOpinionRec3: "Alinhar cada mensagem pública com o INAM, a autoridade oficial.",
+    gezaniOpinionPriority: "Ações prioritárias",
+    gezaniOpinionPri1: "Manter monitorização Hs + corrente por âncora (Beira, Inhambane, Xai-Xai, Maputo) com os limiares fixos acima.",
+    gezaniOpinionPri2: "Validar limiares contra Dineo (2017) e Gezani (2026) antes do uso operacional.",
+    gezaniOpinionPri3: "Criar canal rápido (WhatsApp / rádio) para níveis 🟠 e 🔴.",
+    gezaniAlertIntro: "Guia rápido para utilizadores do mar. O nível é dado pelo pior dos dois valores: se Hs ou corrente atingir um nível, vale esse nível. São limiares de orientação, não um aviso oficial — o INAM continua a ser a autoridade oficial.",
+    gezaniAlertRule: "Regra: nível = pior(Hs, corrente) · Confirma a tua zona no mapa acima.",
+    gezaniAlertFishers: "🎣 Pescadores", gezaniAlertSailors: "🚢 Navegadores", gezaniAlertSwimmers: "🏊 Banhistas",
+    gezaniAlertLevel: "Nível", gezaniAlertCurrent: "Corrente", gezaniAlertAction: "Ação",
+    gezaniAlertGreen: "🟢 Normal", gezaniAlertYellow: "🟡 Atenção", gezaniAlertOrange: "🟠 Alerta", gezaniAlertRed: "🔴 Perigo",
+    gezaniAlertFishersGreen: "Atividade normal", gezaniAlertFishersYellow: "Ficar perto da costa, acompanhar atualizações", gezaniAlertFishersOrange: "Evitar mar aberto", gezaniAlertFishersRed: "Não sair para o mar",
+    gezaniAlertSailorsGreen: "Navegação normal", gezaniAlertSailorsYellow: "Reduzir velocidade, segurar carga", gezaniAlertSailorsOrange: "Considerar adiar / desviar rota", gezaniAlertSailorsRed: "Não navegar, ficar no porto",
+    gezaniAlertSwimmersGreen: "Seguro nadar", gezaniAlertSwimmersYellow: "Nadar perto da margem, vigiar crianças", gezaniAlertSwimmersOrange: "Evitar nadar", gezaniAlertSwimmersRed: "Não entrar na água",
+    gezaniAlertNote: "Exemplo: Hs 4 m + corrente 0,8 m/s → pescadores = 🟠 Alerta (Hs manda), banhistas = 🔴 Perigo. Vale sempre o pior valor.",
     gezaniMapMode: "Produto do mapa", gezaniMapModePhases: "Composições por fase", gezaniMapModeDailySst: "SST máxima diária", gezaniMapModeAnomaly: "Anomalias de SST por fase",
     gezaniMapVariable: "Variável do mapa", gezaniSeriesVariable: "Variável da série", gezaniMapDate: "Data", gezaniAnomalyComparison: "Comparação entre fases",
     gezaniMapAnomalyCyclonePre: "Ciclone menos pré-ciclone", gezaniMapAnomalyPostPre: "Pós-ciclone menos pré-ciclone",
@@ -272,9 +343,6 @@ const translations = {
     gezaniMapUnavailable: "Este instantâneo ainda não tem a camada regional de dados. O mapa-base continua a mostrar o Canal de Moçambique real; execute o workflow atualizado para acrescentar valores das grelhas.",
     gezaniMapLibraryUnavailable: "Não foi possível carregar o mapa-base interativo. Verifique a ligação à internet; não será mostrada geografia estimada ou substituta.",
     gezaniMapTileError: "Não foi possível carregar os mosaicos do OpenStreetMap. Verifique a ligação à internet.",
-    gezaniCartopyMapCaption: "Contornos preenchidos a 300 dpi; a interpolação é apenas visual e não aumenta a resolução dos dados. Costas e fronteiras usam Natural Earth.",
-    gezaniCartopyOverviewCaption: "A mostrar apenas os pontos de referência: este instantâneo não tem campos regionais em grelha. Execute o workflow de dados atualizado para publicar mapas espaciais.",
-    gezaniCartopyUnavailable: "Não foi possível carregar a imagem do mapa Cartopy.",
     gezaniMapNoDates: "Os mapas diários de SST não estão disponíveis neste instantâneo.",
     gezaniSeriesUnavailable: "Este instantâneo não inclui séries diárias. Execute o workflow de dados atualizado para gerar o gráfico.",
     gezaniMapCaption: "{source} · fase {phase} · espaçamento aproximado da grelha: {resolution}°.",
@@ -700,64 +768,6 @@ function gezaniCellEdges(axis, index, lowerBound, upperBound) {
   return [Math.max(lowerBound, Math.min(before, after)), Math.min(upperBound, Math.max(before, after))];
 }
 
-function renderGezaniCartopyMap(mode, phase, phaseVariable, dateSelect, anomalySelect) {
-  const image = document.getElementById("gezani-cartopy-map");
-  const caption = document.getElementById("gezani-cartopy-caption");
-  if (!image || !caption) return;
-
-  const overview = "gezani_overview.png";
-  let filename = overview;
-  const snapshot = gezaniOceanSnapshot;
-  if (mode === "daily_sst") {
-    const date = dateSelect.value;
-    if (/^\d{4}-\d{2}-\d{2}$/.test(date) && snapshot?.maps?.era5_sst?.daily_max_c?.[date]) {
-      filename = `gezani_era5_sst_daily_${date}.png`;
-    }
-  } else if (mode === "sst_anomaly") {
-    const comparison = anomalySelect.value;
-    if (
-      ["CYCLONE_MINUS_PRE", "POST_MINUS_PRE"].includes(comparison) &&
-      snapshot?.maps?.era5_sst?.anomalies_c?.[comparison]
-    ) {
-      filename = `gezani_era5_sst_anomaly_${comparison}.png`;
-    }
-  } else if (
-    phaseVariable?.source &&
-    phaseVariable?.mapField &&
-    ["PRE", "CYCLONE", "POST"].includes(phase) &&
-    snapshot?.maps?.[phaseVariable.source]?.phases?.[phase]?.[phaseVariable.mapField]
-  ) {
-    filename = `gezani_${phaseVariable.source}_${phaseVariable.mapField}_${phase}.png`;
-  }
-
-  const isOverview = filename === overview;
-  caption.textContent = t(isOverview ? "gezaniCartopyOverviewCaption" : "gezaniCartopyMapCaption");
-  let altText = phaseVariable?.label || "gezaniMapTitle";
-  let altDetail = phase;
-  if (mode === "daily_sst") {
-    altText = "gezaniDailySst";
-    altDetail = dateSelect.value;
-  } else if (mode === "sst_anomaly") {
-    altText = "gezaniSstAnomaly";
-    altDetail = anomalySelect.value;
-  }
-  image.alt = isOverview ? t("gezaniMapTitle") : `${t(altText)} · ${altDetail}`;
-  image.hidden = false;
-  image.dataset.filename = filename;
-  image.onerror = () => {
-    if (image.dataset.filename !== overview) {
-      image.dataset.filename = overview;
-      image.src = new URL(`./data/maps/${overview}`, window.location.href).href;
-      caption.textContent = t("gezaniCartopyOverviewCaption");
-      return;
-    }
-    image.hidden = true;
-    caption.textContent = t("gezaniCartopyUnavailable");
-  };
-  const imageUrl = new URL(`./data/maps/${filename}`, window.location.href);
-  if (snapshot?.generated_at) imageUrl.searchParams.set("v", snapshot.generated_at);
-  image.src = imageUrl.href;
-}
 
 function renderGezaniMap() {
   const mapElement = document.getElementById("gezani-map");
@@ -775,7 +785,6 @@ function renderGezaniMap() {
   const anomalySelect = document.getElementById("gezani-map-anomaly");
   if (!mapElement || !caption || !legend || !variable || !dateSelect || !anomalySelect) return;
 
-  renderGezaniCartopyMap(mode, phase, phaseVariable, dateSelect, anomalySelect);
   legend.replaceChildren();
   document.getElementById("gezani-map-variable-control").hidden = mode !== "phase";
   document.getElementById("gezani-map-phase-control").hidden = mode !== "phase";
@@ -791,7 +800,7 @@ function renderGezaniMap() {
   if (!gezaniMapInstance) {
     gezaniMapInstance = L.map(mapElement, {
       preferCanvas: true,
-      scrollWheelZoom: false
+      scrollWheelZoom: true
     });
     const tileLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
@@ -807,6 +816,18 @@ function renderGezaniMap() {
     gezaniGridRenderer = L.canvas({ padding: 0.5 });
     gezaniMapInstance.fitBounds([[-26, 30], [-10, 42]], { padding: [8, 8] });
     window.requestAnimationFrame(() => gezaniMapInstance.invalidateSize());
+    // SO coordenadas - nada mais
+    if (!window.__gezaniGraticuleLayer) {
+      window.__gezaniGraticuleLayer = L.layerGroup().addTo(gezaniMapInstance);
+      for (let lat = -26; lat <= -10; lat += 2) {
+        L.polyline([[lat, 30], [lat, 42]], { color: "#8b979e", weight: 0.7, dashArray: "3 4", interactive: false }).addTo(window.__gezaniGraticuleLayer);
+        L.marker([lat, 30.15], { interactive: false, icon: L.divIcon({ className: "gezani-graticule-label", html: `${Math.abs(lat)}°S`, iconSize: [36, 14], iconAnchor: [18, 7] }) }).addTo(window.__gezaniGraticuleLayer);
+      }
+      for (let lon = 30; lon <= 42; lon += 2) {
+        L.polyline([[-26, lon], [-10, lon]], { color: "#8b979e", weight: 0.7, dashArray: "3 4", interactive: false }).addTo(window.__gezaniGraticuleLayer);
+        L.marker([-26.15, lon], { interactive: false, icon: L.divIcon({ className: "gezani-graticule-label", html: `${lon}°E`, iconSize: [36, 14], iconAnchor: [18, 7] }) }).addTo(window.__gezaniGraticuleLayer);
+      }
+    }
   }
 
   if (gezaniMapTileError) {
@@ -899,7 +920,6 @@ function renderGezaniMap() {
       .replace("{resolution}", resolution);
   }
 
-  renderGezaniCartopyMap(mode, phase, phaseVariable, dateSelect, anomalySelect);
   if (!Array.isArray(grid?.latitudes) || !Array.isArray(grid?.longitudes) || !Array.isArray(matrix)) {
     caption.textContent = t("gezaniMapUnavailable");
     return;
@@ -912,10 +932,24 @@ function renderGezaniMap() {
   }
 
   const bounds = gezaniOceanSnapshot.study_area || { west: 30, east: 42, north: -10, south: -26 };
-  const minimum = Math.min(...values);
-  const maximum = Math.max(...values);
-  const anomalyLimit = Math.max(Math.abs(minimum), Math.abs(maximum));
+  // Escalas FIXAS por variavel - iguais em todas as fases/datas, para analise justa
+  const fixedScales = {
+    sst_c: [25, 31], daily_sst_max_c: [25, 31],
+    current_speed_ms: [0, 1.6],
+    chlor_a_mg_m3: [0.01, 100],
+    hs_max_m: [0, 8],
+    wave_energy_max_j_m2: [100, 32000]
+  };
+  let minimum = Math.min(...values);
+  let maximum = Math.max(...values);
+  const fixed = fixedScales[variable.mapField];
+  if (fixed) { minimum = fixed[0]; maximum = fixed[1]; }
+  const isChlorophyll = variable.mapField === "chlor_a_mg_m3";
+  const useLogScale = variable.mapField === "chlor_a_mg_m3" || variable.mapField === "wave_energy_max_j_m2";
+  const anomalyLimit = mode === "sst_anomaly" ? 2.5 : Math.max(Math.abs(minimum), Math.abs(maximum));
 
+  // FALLBACK GARANTIDO: retângulos (versão que já funcionava). Se o overlay
+  // suave falhar, a cor continua visível. A camada suave é desenhada depois, por cima.
   for (let row = 0; row < Math.min(grid.latitudes.length, matrix.length); row += 1) {
     if (!Array.isArray(matrix[row])) continue;
     const [south, north] = gezaniCellEdges(grid.latitudes, row, bounds.south, bounds.north);
@@ -923,19 +957,65 @@ function renderGezaniMap() {
       const value = matrix[row][column];
       if (!Number.isFinite(value)) continue;
       const [west, east] = gezaniCellEdges(grid.longitudes, column, bounds.west, bounds.east);
-      const colour = mode === "sst_anomaly"
-        ? gezaniAnomalyColour(value, anomalyLimit)
-        : gezaniValueColour(value, minimum, maximum);
-      L.rectangle([[south, west], [north, east]], {
-        color: colour,
-        fillColor: colour,
-        fillOpacity: 0.55,
-        weight: 0,
-        renderer: gezaniGridRenderer,
-        interactive: false
-      }).addTo(gezaniGridLayer);
+      const colourValue = fixed ? Math.max(minimum, Math.min(maximum, value)) : value;
+      const colour = mode === "sst_anomaly" ? gezaniAnomalyColour(value, anomalyLimit)
+        : useLogScale ? gezaniValueColour(Math.log10(Math.max(colourValue, minimum)), Math.log10(minimum), Math.log10(maximum))
+        : gezaniValueColour(colourValue, minimum, maximum);
+      L.rectangle([[south, west], [north, east]], { color: colour, weight: 0, fillColor: colour, fillOpacity: 0.88, interactive: false }).addTo(gezaniGridLayer);
     }
   }
+  console.log("[gezani-map] grelha desenhada: retangulos OK, min", minimum, "max", maximum, "celulas", values.length);
+
+  // Cartopy-style smooth field (FAST): direct index + precomputed colour LUT.
+  // The previous version scanned the grid for every pixel and froze the browser,
+  // so only the stations (drawn before the grid) were visible.
+  const canvas = document.createElement("canvas");
+  const W = 360; const H = 480;
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext("2d");
+  const img = ctx.createImageData(W, H);
+  const lats = grid.latitudes; const lons = grid.longitudes;
+  const lat0 = lats[0]; const lon0 = lons[0];
+  const latStep = (lats[lats.length - 1] - lat0) / (lats.length - 1) || 1;
+  const lonStep = (lons[lons.length - 1] - lon0) / (lons.length - 1) || 1;
+  const LUT = [];
+  for (let k = 0; k < 256; k += 1) {
+    const v = useLogScale ? Math.pow(10, Math.log10(minimum) + (Math.log10(maximum) - Math.log10(minimum)) * (k / 255)) : minimum + (maximum - minimum) * (k / 255);
+    const c = mode === "sst_anomaly" ? gezaniAnomalyColour(v, anomalyLimit) : gezaniValueColour(v, minimum, maximum);
+    LUT.push(c.match(/\d+/g).map(Number));
+  }
+  for (let y = 0; y < H; y += 1) {
+    const lat = bounds.north + (bounds.south - bounds.north) * (y / (H - 1));
+    const fy = (lat - lat0) / latStep;
+    const i0 = Math.max(0, Math.min(matrix.length - 2, Math.floor(fy)));
+    const ty = Math.max(0, Math.min(1, fy - i0));
+    for (let x = 0; x < W; x += 1) {
+      const lon = bounds.west + (bounds.east - bounds.west) * (x / (W - 1));
+      const fx = (lon - lon0) / lonStep;
+      const j0 = Math.max(0, Math.min(lons.length - 2, Math.floor(fx)));
+      const tx = Math.max(0, Math.min(1, fx - j0));
+      const idx = (y * W + x) * 4;
+      // Bilinear interpolation, skipping null (land) cells
+      let sv = 0; let sw = 0;
+      const corners = [[0, 0, (1 - ty) * (1 - tx)], [0, 1, (1 - ty) * tx], [1, 0, ty * (1 - tx)], [1, 1, ty * tx]];
+      for (const [di, dj, w] of corners) {
+        const row = matrix[i0 + di];
+        const v = Array.isArray(row) ? row[j0 + dj] : null;
+        if (!Number.isFinite(v)) continue;
+        sv += w * v; sw += w;
+      }
+      if (!sw) { img.data[idx + 3] = 0; continue; }
+      const v = sv / sw;
+      const lutIdx = mode === "sst_anomaly"
+        ? Math.max(0, Math.min(255, Math.round(((v + anomalyLimit) / (2 * anomalyLimit || 1)) * 255)))
+        : useLogScale ? Math.max(0, Math.min(255, Math.round(((Math.log10(Math.max(v, minimum)) - Math.log10(minimum)) / ((Math.log10(maximum) - Math.log10(minimum)) || 1)) * 255)))
+        : Math.max(0, Math.min(255, Math.round(((v - minimum) / ((maximum - minimum) || 1)) * 255)));
+      const [r, g, b] = LUT[lutIdx];
+      img.data[idx] = r; img.data[idx + 1] = g; img.data[idx + 2] = b; img.data[idx + 3] = 235;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  try { const overlay = L.imageOverlay(canvas.toDataURL(), [[bounds.south, bounds.west], [bounds.north, bounds.east]], { opacity: 0.96, interactive: false, zIndex: 500 }).addTo(gezaniGridLayer); overlay.bringToFront(); console.log('[gezani-map] camada suave OK'); } catch (e) { console.warn('[gezani-map] camada suave falhou, ficam os retangulos', e); }
 
   if (mode === "daily_sst") {
     const date = new Intl.DateTimeFormat(language === "pt" ? "pt-PT" : "en-GB", {
@@ -962,7 +1042,7 @@ function renderGezaniMap() {
   const middle = document.createElement("span");
   middle.textContent = mode === "sst_anomaly"
     ? `${formatOceanNumber(0, 2)} ${variable.unit}`
-    : `${formatOceanNumber((minimum + maximum) / 2, 3)} ${variable.unit}`;
+    : useLogScale ? `${formatOceanNumber(Math.sqrt(minimum * maximum), 2)} ${variable.unit}` : `${formatOceanNumber((minimum + maximum) / 2, 3)} ${variable.unit}`;
   const high = document.createElement("span");
   high.textContent = `${formatOceanNumber(mode === "sst_anomaly" ? anomalyLimit : maximum, mode === "sst_anomaly" ? 2 : 3)} ${variable.unit}`;
   labels.append(low, middle, high);

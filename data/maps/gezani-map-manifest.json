@@ -1,5 +1,33 @@
 {
   "files": [
-    "gezani_overview.png"
+    "gezani_chlorophyll_chlor_a_mg_m3_CYCLONE.png",
+    "gezani_chlorophyll_chlor_a_mg_m3_POST.png",
+    "gezani_chlorophyll_chlor_a_mg_m3_PRE.png",
+    "gezani_era5_sst_anomaly_CYCLONE_MINUS_PRE.png",
+    "gezani_era5_sst_anomaly_POST_MINUS_PRE.png",
+    "gezani_era5_sst_daily_2026-02-08.png",
+    "gezani_era5_sst_daily_2026-02-09.png",
+    "gezani_era5_sst_daily_2026-02-10.png",
+    "gezani_era5_sst_daily_2026-02-11.png",
+    "gezani_era5_sst_daily_2026-02-12.png",
+    "gezani_era5_sst_daily_2026-02-13.png",
+    "gezani_era5_sst_daily_2026-02-14.png",
+    "gezani_era5_sst_daily_2026-02-15.png",
+    "gezani_era5_sst_daily_2026-02-16.png",
+    "gezani_era5_sst_daily_2026-02-17.png",
+    "gezani_era5_sst_daily_2026-02-18.png",
+    "gezani_overview.png",
+    "gezani_physical_current_speed_ms_CYCLONE.png",
+    "gezani_physical_current_speed_ms_POST.png",
+    "gezani_physical_current_speed_ms_PRE.png",
+    "gezani_physical_sst_c_CYCLONE.png",
+    "gezani_physical_sst_c_POST.png",
+    "gezani_physical_sst_c_PRE.png",
+    "gezani_waves_hs_max_m_CYCLONE.png",
+    "gezani_waves_hs_max_m_POST.png",
+    "gezani_waves_hs_max_m_PRE.png",
+    "gezani_waves_wave_energy_max_j_m2_CYCLONE.png",
+    "gezani_waves_wave_energy_max_j_m2_POST.png",
+    "gezani_waves_wave_energy_max_j_m2_PRE.png"
   ]
 }

@@ -690,6 +690,8 @@ def analyze_waves(dataset):
             "wave_energy_max_j_m2": wave_energy,
             "mean_wave_period_s": period if period is not None else np.full_like(hs, np.nan),
         },
+        # ERA5 wave data is 0.5°; the merged SST grid inserts 0.25° coordinates.
+        stride=2,
         modes={"hs_max_m": "max", "wave_energy_max_j_m2": "max"},
     )
     era5_sst_maps = build_sst_anomaly_maps(
@@ -925,6 +927,19 @@ def run_self_tests():
         {"sst_c": np.arange(24, dtype=float).reshape(6, 2, 2)},
     )
     assert sample_maps["phases"]["PRE"]["sst_c"][0][0] == 2.0
+    wave_values = np.full((6, 5, 5), np.nan)
+    wave_values[:, ::2, ::2] = np.arange(6, dtype=float)[:, None, None]
+    wave_maps = build_phase_maps(
+        times[:6],
+        np.arange(-20.0, -18.75, 0.25),
+        np.arange(35.0, 36.25, 0.25),
+        {"hs_max_m": wave_values},
+        stride=2,
+        modes={"hs_max_m": "max"},
+    )
+    assert wave_maps["grid"]["resolution_degrees"] == 0.5
+    assert len(wave_maps["phases"]["CYCLONE"]["hs_max_m"]) == 3
+    assert wave_maps["phases"]["CYCLONE"]["hs_max_m"][0] == [3.0, 3.0, 3.0]
     map_sst_times = times[:6]
     map_sst_values = np.asarray([28, 29, 30, 31, 32, 33], dtype=float).reshape(6, 1, 1)
     daily_sst_maps = build_daily_max_maps(

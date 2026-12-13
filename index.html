@@ -352,7 +352,7 @@
             <div class="gezani-visual-grid">
               <section class="gezani-visual-card" aria-labelledby="gezani-map-title">
                 <h5 id="gezani-map-title" data-i18n="gezaniMapTitle">Spatial distribution · Mozambique Channel</h5>
-                <p data-i18n="gezaniMapIntro">Interactive OpenStreetMap and a Cartopy map. Choose a product and phase to view source-grid values across the event.</p>
+                <p data-i18n="gezaniMapIntro">Interactive OpenStreetMap map. Choose a product and phase to view the filled spatial field across the event.</p>
                 <div class="gezani-visual-controls">
                   <label for="gezani-map-mode"><span data-i18n="gezaniMapMode">Map product</span>
                     <select id="gezani-map-mode">
@@ -391,6 +391,77 @@
                 <p id="gezani-map-caption" class="gezani-visual-caption"></p>
                 <div id="gezani-map-legend" class="gezani-map-legend"></div>
               </section>
+              <section class="gezani-alert-card" aria-labelledby="gezani-alert-title">
+                <h5 id="gezani-alert-title" data-i18n="gezaniAlertTitle">Alert thresholds · Hs + current</h5>
+                <p data-i18n="gezaniAlertIntro">Small guide for sea users. The level is set by the worst of the two values: if either Hs or current reaches a level, that level applies. These are guidance thresholds, not an official warning — INAM remains the official authority.</p>
+                <p class="gezani-alert-rule" data-i18n="gezaniAlertRule">Rule: level = worst(Hs, current) · Check the map above for your area.</p>
+                <div class="gezani-alert-grid">
+                  <article class="gezani-alert-user">
+                    <h6 data-i18n="gezaniAlertFishers">🎣 Fishers <span>small boats</span></h6>
+                    <table class="gezani-alert-table"><thead><tr><th data-i18n="gezaniAlertLevel">Level</th><th>Hs</th><th data-i18n="gezaniAlertCurrent">Current</th><th data-i18n="gezaniAlertAction">Action</th></tr></thead><tbody>
+                      <tr class="lvl-green"><td data-i18n="gezaniAlertGreen">🟢 Normal</td><td>&lt; 1,5 m</td><td>&lt; 0,5 m/s</td><td data-i18n="gezaniAlertFishersGreen">Normal activity</td></tr>
+                      <tr class="lvl-yellow"><td data-i18n="gezaniAlertYellow">🟡 Caution</td><td>1,5 – 3 m</td><td>0,5 – 1,0 m/s</td><td data-i18n="gezaniAlertFishersYellow">Stay near coast, check updates</td></tr>
+                      <tr class="lvl-orange"><td data-i18n="gezaniAlertOrange">🟠 Alert</td><td>3 – 5 m</td><td>1,0 – 1,5 m/s</td><td data-i18n="gezaniAlertFishersOrange">Avoid open sea</td></tr>
+                      <tr class="lvl-red"><td data-i18n="gezaniAlertRed">🔴 Danger</td><td>&gt; 5 m</td><td>&gt; 1,5 m/s</td><td data-i18n="gezaniAlertFishersRed">Do not go to sea</td></tr>
+                    </tbody></table>
+                  </article>
+                  <article class="gezani-alert-user">
+                    <h6 data-i18n="gezaniAlertSailors">🚢 Navigators <span>ferry / cargo</span></h6>
+                    <table class="gezani-alert-table"><thead><tr><th data-i18n="gezaniAlertLevel">Level</th><th>Hs</th><th data-i18n="gezaniAlertCurrent">Current</th><th data-i18n="gezaniAlertAction">Action</th></tr></thead><tbody>
+                      <tr class="lvl-green"><td data-i18n="gezaniAlertGreen">🟢 Normal</td><td>&lt; 2 m</td><td>&lt; 0,6 m/s</td><td data-i18n="gezaniAlertSailorsGreen">Normal navigation</td></tr>
+                      <tr class="lvl-yellow"><td data-i18n="gezaniAlertYellow">🟡 Caution</td><td>2 – 4 m</td><td>0,6 – 1,2 m/s</td><td data-i18n="gezaniAlertSailorsYellow">Reduce speed, secure cargo</td></tr>
+                      <tr class="lvl-orange"><td data-i18n="gezaniAlertOrange">🟠 Alert</td><td>4 – 6 m</td><td>1,2 – 1,8 m/s</td><td data-i18n="gezaniAlertSailorsOrange">Consider delaying / rerouting</td></tr>
+                      <tr class="lvl-red"><td data-i18n="gezaniAlertRed">🔴 Danger</td><td>&gt; 6 m</td><td>&gt; 1,8 m/s</td><td data-i18n="gezaniAlertSailorsRed">Do not sail, stay in port</td></tr>
+                    </tbody></table>
+                  </article>
+                  <article class="gezani-alert-user">
+                    <h6 data-i18n="gezaniAlertSwimmers">🏊 Bathers <span>beaches</span></h6>
+                    <table class="gezani-alert-table"><thead><tr><th data-i18n="gezaniAlertLevel">Level</th><th>Hs</th><th data-i18n="gezaniAlertCurrent">Current</th><th data-i18n="gezaniAlertAction">Action</th></tr></thead><tbody>
+                      <tr class="lvl-green"><td data-i18n="gezaniAlertGreen">🟢 Normal</td><td>&lt; 0,8 m</td><td>&lt; 0,3 m/s</td><td data-i18n="gezaniAlertSwimmersGreen">Safe to swim</td></tr>
+                      <tr class="lvl-yellow"><td data-i18n="gezaniAlertYellow">🟡 Caution</td><td>0,8 – 1,5 m</td><td>0,3 – 0,6 m/s</td><td data-i18n="gezaniAlertSwimmersYellow">Swim near shore, watch children</td></tr>
+                      <tr class="lvl-orange"><td data-i18n="gezaniAlertOrange">🟠 Alert</td><td>1,5 – 2,5 m</td><td>0,6 – 1,0 m/s</td><td data-i18n="gezaniAlertSwimmersOrange">Avoid swimming</td></tr>
+                      <tr class="lvl-red"><td data-i18n="gezaniAlertRed">🔴 Danger</td><td>&gt; 2,5 m</td><td>&gt; 1,0 m/s</td><td data-i18n="gezaniAlertSwimmersRed">Stay out of the water</td></tr>
+                    </tbody></table>
+                  </article>
+                </div>
+                <p class="gezani-alert-note" data-i18n="gezaniAlertNote">Example: Hs 4 m + current 0,8 m/s → fishers = 🟠 Alert (Hs rules), bathers = 🔴 Danger. Always take the worst value.</p>
+              </section>
+              <!-- 5.3 Cenario futuro conceptual (Opcao B) -->
+              <section class="gezani-alert-card" aria-labelledby="gezani-scenario-title">
+                <h5 id="gezani-scenario-title" data-i18n="gezaniScenarioTitle">Future scenario · Conceptual (Option B)</h5>
+                <p data-i18n="gezaniScenarioIntro">Conceptual scenario, built from the Gezani (Feb 2026) sequence. No new model run: it describes the expected chain of events if a cyclone like Gezani approaches the Sofala–Inhambane–Gaza coast again.</p>
+                <ol class="gezani-scenario-list">
+                  <li><strong data-i18n="gezaniScenarioT1">T − 48 h — Approach</strong><span data-i18n="gezaniScenarioT1Text">: wind strengthens offshore; Hs rises first at the outer stations. Fishers: 🟡 Caution.</span></li>
+                  <li><strong data-i18n="gezaniScenarioT2">T − 24 h — Agitation</strong><span data-i18n="gezaniScenarioT2Text">: Hs reaches 3–5 m, current accelerates to 1.0–1.5 m/s. Fishers: 🟠 Alert. Bathers: 🔴 Danger.</span></li>
+                  <li><strong data-i18n="gezaniScenarioT3">T 0 — Peak</strong><span data-i18n="gezaniScenarioT3Text">: in Gezani, Hs_max reached 7.1 m and wave energy 32,000 J/m² in the CYCLONE phase. All groups: 🔴 Danger. Avoid open sea; protect low coastal zones.</span></li>
+                  <li><strong data-i18n="gezaniScenarioT4">T + 24–48 h — Relaxation</strong><span data-i18n="gezaniScenarioT4Text">: Hs falls, but current and turbidity/chlorophyll signals persist. SST cooling becomes visible after passage. Return to sea only after Hs drops below the thresholds above.</span></li>
+                </ol>
+                <p class="gezani-alert-note" data-i18n="gezaniScenarioNote">Key mechanism: wind → waves → current → SST/chlorophyll response. Waves respond first; the biological and thermal response comes later. That is why the wave alert must come before the SST signal.</p>
+              </section>
+              <!-- 5.5 Avaliacao de risco -->
+              <section class="gezani-alert-card" aria-labelledby="gezani-risk-title">
+                <h5 id="gezani-risk-title" data-i18n="gezaniRiskTitle">Risk assessment</h5>
+                <p data-i18n="gezaniRiskIntro">What can happen, to whom, with what probability, severity and confidence — for a Gezani-like event. Confidence is medium: based on reanalysis and phase composites, not real-time forecasting.</p>
+                <table class="gezani-alert-table gezani-risk-table"><thead><tr><th data-i18n="gezaniRiskWho">Who</th><th data-i18n="gezaniRiskWhat">Hazard</th><th data-i18n="gezaniRiskProb">Probability</th><th data-i18n="gezaniRiskSev">Severity</th><th data-i18n="gezaniRiskConf">Confidence</th></tr></thead><tbody>
+                  <tr><td data-i18n="gezaniRiskFishers">Fishers (small boats)</td><td data-i18n="gezaniRiskFishersHazard">Hs &gt; 5 m, current &gt; 1.5 m/s — capsizing / drift</td><td data-i18n="gezaniRiskHigh">High during cyclone</td><td data-i18n="gezaniRiskSevHigh">High</td><td data-i18n="gezaniRiskConfMed">Medium</td></tr>
+                  <tr><td data-i18n="gezaniRiskSailors">Navigators (ferry / cargo)</td><td data-i18n="gezaniRiskSailorsHazard">Hs &gt; 6 m, strong cross-current — route delay / cargo shift</td><td data-i18n="gezaniRiskHigh">High during cyclone</td><td data-i18n="gezaniRiskSevHigh">High</td><td data-i18n="gezaniRiskConfMed">Medium</td></tr>
+                  <tr><td data-i18n="gezaniRiskSwimmers">Bathers</td><td data-i18n="gezaniRiskSwimmersHazard">Hs &gt; 2.5 m, rip currents — drowning</td><td data-i18n="gezaniRiskHigh">High during cyclone</td><td data-i18n="gezaniRiskSevHigh">High</td><td data-i18n="gezaniRiskConfMed">Medium</td></tr>
+                  <tr><td data-i18n="gezaniRiskCoast">Coastal communities (Beira, Inhambane, Xai-Xai)</td><td data-i18n="gezaniRiskCoastHazard">Wave overtopping + strong current in low zones</td><td data-i18n="gezaniRiskMed">Medium</td><td data-i18n="gezaniRiskSevHigh">High</td><td data-i18n="gezaniRiskConfLow">Medium–Low</td></tr>
+                </tbody></table>
+                <p class="gezani-alert-note" data-i18n="gezaniRiskNote">Uncertainty: reanalysis smooths short-lived peaks; local bathymetry and exposure (beach, estuary, port) change the real impact. Treat thresholds as guidance, not as a forecast of exact local values.</p>
+              </section>
+              <!-- 5.6 Parecer operacional -->
+              <section class="gezani-alert-card" aria-labelledby="gezani-opinion-title">
+                <h5 id="gezani-opinion-title" data-i18n="gezaniOpinionTitle">Operational opinion</h5>
+                <h6 data-i18n="gezaniOpinionCurrent">Current situation</h6>
+                <p data-i18n="gezaniOpinionCurrentText">Reference state from the Gezani analysis (8–18 Feb 2026): the coast is exposed to fast wave growth during cyclone approach. The system is in monitoring mode — no active cyclone at the time of this assessment. Baseline thresholds above remain valid for the next event.</p>
+                <h6 data-i18n="gezaniOpinionFuture">Future scenario</h6>
+                <p data-i18n="gezaniOpinionFutureText">If a Gezani-like cyclone approaches again: expect Hs 3–5 m within 24 h of approach, peak above 5 m at the coast, and persistent currents after the wind relaxes. Bathers reach 🔴 first, then fishers, then navigators.</p>
+                <h6 data-i18n="gezaniOpinionRec">Recommendations</h6>
+                <ul class="gezani-opinion-list"><li data-i18n="gezaniOpinionRec1">Issue the wave alert at Hs 3 m, not at Hs 5 m — the 3 m level already puts fishers in 🟠 and bathers in 🔴.</li><li data-i18n="gezaniOpinionRec2">Communicate per group (fishers / navigators / bathers), not one generic message.</li><li data-i18n="gezaniOpinionRec3">Align every public message with INAM, the official authority.</li></ul>
+                <h6 data-i18n="gezaniOpinionPriority">Priority actions</h6>
+                <ol class="gezani-opinion-list"><li data-i18n="gezaniOpinionPri1">Keep Hs + current monitoring per anchor (Beira, Inhambane, Xai-Xai, Maputo) with the fixed thresholds above.</li><li data-i18n="gezaniOpinionPri2">Validate thresholds against Dineo (2017) and Gezani (2026) before operational use.</li><li data-i18n="gezaniOpinionPri3">Set up a fast channel (WhatsApp / radio) for 🟠 and 🔴 levels.</li></ol>
+              </section>
               <section class="gezani-visual-card" aria-labelledby="gezani-series-title">
                 <h5 id="gezani-series-title" data-i18n="gezaniSeriesTitle">Event time series</h5>
                 <p data-i18n="gezaniSeriesIntro">Daily series at the four reference points from 8–18 February 2026.</p>
@@ -406,10 +477,6 @@
                 <div id="gezani-series-legend" class="gezani-series-legend"></div>
               </section>
             </div>
-            <figure class="gezani-cartopy-figure">
-              <img id="gezani-cartopy-map" alt="Cartopy map of the Mozambique Channel" loading="lazy">
-              <figcaption id="gezani-cartopy-caption" data-i18n="gezaniCartopyMapCaption">Static map rendered with Cartopy and Natural Earth coastline data.</figcaption>
-            </figure>
             <p class="gezani-visual-note" data-i18n="gezaniVisualNote">Maps show gridded model/reanalysis composites, not direct observations. Product resolution differs, the map has no coastline or bathymetry layer, and shaded values should not be interpreted as exact shoreline conditions.</p>
             <div class="gezani-results-table-wrap">
               <table class="gezani-results-table">

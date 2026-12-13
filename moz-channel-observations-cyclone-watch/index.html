@@ -41,8 +41,27 @@
     <section class="hero">
       <div class="hero-backdrop" aria-hidden="true">
         <div class="sun"></div>
-        <div class="coast coast-far"></div>
-        <div class="coast coast-near"></div>
+        <svg class="coast coast-far" viewBox="0 0 800 260" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="coast-far-gradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#b3dad8" stop-opacity=".65"/>
+              <stop offset="100%" stop-color="#5babb9" stop-opacity=".46"/>
+            </linearGradient>
+          </defs>
+          <path fill="url(#coast-far-gradient)" d="M0 158 C62 116 112 132 172 116 C238 98 286 72 348 96 C418 122 466 68 526 82 C592 96 638 54 704 70 C748 82 776 58 800 82 L800 260 L0 260 Z"/>
+        </svg>
+        <svg class="coast coast-near" viewBox="0 0 800 300" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="coast-near-gradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#e1d3b3"/>
+              <stop offset="28%" stop-color="#b8c2ad"/>
+              <stop offset="29%" stop-color="#317e94"/>
+              <stop offset="66%" stop-color="#0c6987"/>
+              <stop offset="100%" stop-color="#075477"/>
+            </linearGradient>
+          </defs>
+          <path fill="url(#coast-near-gradient)" d="M0 158 C64 112 118 126 178 102 C244 76 294 118 358 86 C424 54 474 92 532 68 C598 42 648 78 706 58 C750 44 778 68 800 56 L800 300 L0 300 Z"/>
+        </svg>
         <div class="sea-lines"></div>
         <div class="hero-coordinate">25°58′ S<br>32°35′ E</div>
       </div>

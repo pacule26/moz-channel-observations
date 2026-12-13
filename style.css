@@ -136,7 +136,7 @@ h1, h2, h3, h4 { font-family: "Manrope", sans-serif; }
 .gezani-analysis-status, .gezani-wave-peak-check { color: var(--navy) !important; font-weight: 700; }
 .gezani-analysis-warnings:empty { display: none; }
 .gezani-analysis-warnings li { color: #805c27; }
-.gezani-visual-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 22px 0; }
+.gezani-visual-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
 .gezani-visual-card { min-width: 0; padding: 18px; border: 1px solid var(--line); background: #fff; }
 .gezani-visual-card h5 { margin: 0 0 6px; color: var(--navy); font-family: "Manrope", sans-serif; font-size: 15px; }
 .gezani-visual-card > p { margin: 0 0 12px; color: var(--muted); font-size: 10px; line-height: 1.65; }
@@ -144,14 +144,11 @@ h1, h2, h3, h4 { font-family: "Manrope", sans-serif; }
 .gezani-visual-controls label, .gezani-series-variable { display: grid; gap: 5px; color: #526d79; font-size: 9px; font-weight: 700; }
 .gezani-visual-controls select, .gezani-series-variable select { max-width: 100%; min-height: 35px; padding: 6px 28px 6px 9px; border: 1px solid #cbd9de; border-radius: 3px; background: #fff; color: var(--navy); font-size: 10px; }
 .gezani-visual-card canvas { display: block; width: 100%; height: auto; border: 1px solid #e1eaed; background: #fff; }
-#gezani-map { width: 100%; min-height: 340px; height: clamp(340px, 42vw, 480px); border: 1px solid #e1eaed; background: #dceef2; }
+#gezani-map { width: 100%; min-height: 520px; height: clamp(520px, 62vw, 680px); border: 1px solid #e1eaed; background: #dceef2; }
 #gezani-map .leaflet-control-attribution { font-size: 8px; }
 #gezani-map .leaflet-control-zoom a { color: var(--navy); }
 .gezani-visual-caption { min-height: 16px; margin: 8px 0 !important; font-size: 9px !important; }
 .gezani-map-legend { display: grid; gap: 6px; }
-.gezani-cartopy-figure { margin: 14px 0 0; }
-.gezani-cartopy-figure img { display: block; width: 100%; height: auto; border: 1px solid #e1eaed; background: #e7f3f5; }
-.gezani-cartopy-figure figcaption { margin-top: 6px; color: var(--muted); font-size: 9px; line-height: 1.6; }
 .gezani-legend-gradient { height: 10px; border-radius: 2px; background: linear-gradient(90deg, #e9f6f8, #4eb1be, #f3cc68, #cb5b43); }
 .gezani-legend-gradient-diverging { background: linear-gradient(90deg, #2166ac, #67a9cf, #f7f7f7, #ef8a62, #b2182b); }
 .gezani-legend-labels { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 8px; }
@@ -469,3 +466,26 @@ footer { padding: 32px 0; background: #07263d; color: white; }
   .form-row { grid-template-columns: 1fr; }
   .footer-grid { align-items: flex-start; flex-direction: column; }
 }
+
+.gezani-graticule-label { background: transparent; border: none; color: #5b6b75; font: 11px/14px sans-serif; text-align: center; text-shadow: 0 0 3px #fff; }
+
+.gezani-alert-card { background:#fff; border:1px solid #dfe7ec; border-radius:14px; padding:18px; margin-top:16px; }
+.gezani-alert-card h5 { margin:0 0 6px; font-size:1.05rem; }
+.gezani-alert-rule { font-weight:700; background:#eef4f7; border-radius:8px; padding:8px 10px; }
+.gezani-alert-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:12px; }
+.gezani-alert-user h6 { margin:0 0 8px; font-size:1rem; }
+.gezani-alert-user h6 span { font-weight:400; color:#5b6b75; font-size:.85rem; }
+.gezani-alert-table { width:100%; border-collapse:collapse; font-size:.85rem; }
+.gezani-alert-table th, .gezani-alert-table td { border:1px solid #dfe7ec; padding:6px 7px; text-align:left; }
+.gezani-alert-table th { background:#f2f6f8; }
+.gezani-alert-table .lvl-green td:first-child { background:#e6f4ea; }
+.gezani-alert-table .lvl-yellow td:first-child { background:#fef7e0; }
+.gezani-alert-table .lvl-orange td:first-child { background:#feefc3; }
+.gezani-alert-table .lvl-red td:first-child { background:#fce8e6; }
+.gezani-alert-note { margin-top:12px; font-size:.9rem; color:#43525c; }
+@media (max-width:900px){ .gezani-alert-grid{ grid-template-columns:1fr; } }
+
+.gezani-scenario-list, .gezani-opinion-list { margin:10px 0; padding-left:20px; line-height:1.5; }
+.gezani-scenario-list li { margin-bottom:8px; }
+.gezani-risk-table td, .gezani-risk-table th { vertical-align:top; }
+.gezani-alert-card h6 { margin:14px 0 4px; font-size:.98rem; }
